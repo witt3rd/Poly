@@ -1,0 +1,1 @@
+UPFan: initial target passed 981 jobs but reported ambiguous PartialProduct open. Qualified the namespace to the same CategoryTheory.UvPoly.PartialProduct that Lean already selected. Existing two sorry tokens and equiv statement/body preserved. Final verification in full clean build.

@@ -1,0 +1,23 @@
+UvPoly migration repair evidence (Lean v4.34.1)
+
+Poly changes:
+- Qualified Functor and two PartialProduct open namespaces to remove ambiguity warnings.
+- verticalNatTrans explicitly annotates the left TwoSquare sides and extracts natTrans from pasted TwoSquare; its component maps are unchanged.
+- isLimitFan.fac_left now uses Over.w explicitly. Uniqueness uses adjunction counit API instead of expanding private/comonad construction details. fac_right retains its previous proof under one declaration-local backward.isDefEq.respectTransparency=false option.
+- proj_snd follows by rfl; its statement is unchanged.
+- comp.exp explicitly supplies the same two pullback projections to exponentiability composition, retaining the two original pullback exponentiability witnesses.
+- Removed redundant HasPullbacks/HasTerminal binders from comp, compFunctorIso, monoidal because both section assumptions already exist. These are Prop-valued assumptions; mathematical requirements remain unchanged. The generated explicit-@ binder arity changes: duplicate instance parameters are removed (do not claim byte-for-byte identical API signatures).
+- No new holes: pre-existing UvPoly.Basic sorry retained. Exact baseline/final stripped audit reports verify count/location separately.
+
+Workflow changes:
+- Initial build uvpoly-initial-build.log exposed ambiguity, TwoSquare inference, fan proof reduction, and exponentiability inference changes.
+- Retesting the final snapshot with the narrower .types=false option did not resolve fac_right (uvpoly-final-option-narrowing.log; correctly positioned before the doc comment); full declaration-local respectTransparency=false resolved it while preserving kernel checking. Parse feedback also required placing the scoped option before the declaration doc comment.
+- Expanding the old forgetAdjStar/comonad implementation no longer normalized uniqueness. Replaced with the public adjunction counit equation, then structural simp and rfl. simp alone left an identical-looking goal; rfl closed its definitional equality in build6.
+- Tested each resulting proof in dependency order through focused builds (build1..6 logs). No unrelated declaration waited for this proof before being repaired.
+
+Verification:
+ELAN_HOME=/data/user_data/shivansg/Poly/.bump-v4.34.1/elan
+PATH=/home/shivansg/.elan/bin:$PATH
+lake -Kenv=dev build Poly.UvPoly.Basic
+Final uvpoly-repair-build-6.log: success, 980 jobs. UvPoly.Basic has only existing sorry warnings; dependency replays report original sorry in Distributivity and PartialProduct. No other warnings/errors.
+Next focused build Poly.UvPoly.Limits Poly.UvPoly.UPIso: Limits passed unchanged; UPIso errors moved to separate repair.

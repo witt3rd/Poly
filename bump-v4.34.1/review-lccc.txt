@@ -1,0 +1,90 @@
+Independent LCCC migration fidelity review
+
+Scope: completed Basic.lean, BeckChevalley.lean, Distributivity.lean against original git HEAD.
+Method: manual complete diff inspection, relevant upstream definitions, and comment/string-aware lexical scan. No production edits or additional build runs performed.
+Result: no fidelity defect found in this source snapshot. Every source declaration name remains. No changed hypotheses/conclusions or dropped data components. No new sorry/admit/axiom/unsafe tokens.
+
+Basic:
+- Qualified Functor namespace only.
+- exponentiableOverMk, monoidalClosed, overLocallyCartesianClosed receive instance_reducible attributes, exposing the same existing bodies to instance elaboration rather than registering additional instances or changing data.
+- ofOverExponentiable changes def to theorem with exactly the same parameters, proposition result and proof body. ExponentiableMorphism is a MorphismProperty, hence Prop-valued. Making a proof opaque does not weaken its statement or replace its witness construction with a placeholder.
+
+BeckChevalley:
+- TwoSquare.mk explicitly wraps exactly the original natural transformations passed to mateEquiv. Upstream Mathlib/CategoryTheory/Functor/TwoSquare.lean defines mk as an abbreviation returning its argument unchanged.
+- One theorem-scoped backward.isDefEq.respectTransparency.types false option permits default transparency when comparing inferred metavariable types. It does not disable kernel checks; it does not escape isCartesian_pullbackForgetTwoSquare.
+- Remaining changes replace projection automation by explicit pullback equations; pullbackMapTwoSquare_app retains the same comparison map. The homMk side-condition proof changed, but its data map and target equation did not.
+- No pre-existing or new lexical holes.
+
+Distributivity:
+- exponentiableMorphism, cellLeftTriangle, cellRightCommSq and paste change def to theorem. Their result types are propositions (MorphismProperty, equality, CommSq, IsCartesian respectively), and parameters/results/bodies are unchanged.
+- mapPullbackAdj_regularMono retains the same chosen fork morphism and regular-mono data; explicit pullback projection lemmas repair only its equations.
+- Three original sorry holes remain in exactly the same declarations and unchanged code lines: isCartesian_cellLeft, cellRight', and pentagonIso. Line shifts reflect four added proof lines above them. This review does not claim those results are proved.
+
+Snapshot hashes and scan:
+{
+  "path": "Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Basic.lean",
+  "sha256": "4a576925309d3dc4810305dc017fa1316feda587aa69d8ef54f0ab585038005d",
+  "baseline_sha256": "8c1b1a0bdbbc40a2a6acc1d46c19b558e9dee6f07e3ec353042226eee0a2fbf1",
+  "baseline_tokens": {
+    "sorry": [],
+    "admit": [],
+    "axiom": [],
+    "unsafe": []
+  },
+  "working_tokens": {
+    "sorry": [],
+    "admit": [],
+    "axiom": [],
+    "unsafe": []
+  },
+  "removed_declarations": [],
+  "added_declarations": []
+}
+{
+  "path": "Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/BeckChevalley.lean",
+  "sha256": "de8bd6ca3bbeb86e2706121bea48cd55477bb6e2308f79dbe06398c4f41cb75d",
+  "baseline_sha256": "9f1c4a4097006450f1b31c65f9a7f1b0bd83e8254caaa98eed4fef231b07b054",
+  "baseline_tokens": {
+    "sorry": [],
+    "admit": [],
+    "axiom": [],
+    "unsafe": []
+  },
+  "working_tokens": {
+    "sorry": [],
+    "admit": [],
+    "axiom": [],
+    "unsafe": []
+  },
+  "removed_declarations": [],
+  "added_declarations": []
+}
+{
+  "path": "Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean",
+  "sha256": "7af7ad21c8a83942985f0a649244778882294e84387e7f7e3f6ab22ce054c6a2",
+  "baseline_sha256": "2402ff76d300e87cf195198b73b329646cfab6658b8c5a4e0a3085e36a5710fa",
+  "baseline_tokens": {
+    "sorry": [
+      117,
+      123,
+      151
+    ],
+    "admit": [],
+    "axiom": [],
+    "unsafe": []
+  },
+  "working_tokens": {
+    "sorry": [
+      121,
+      127,
+      155
+    ],
+    "admit": [],
+    "axiom": [],
+    "unsafe": []
+  },
+  "removed_declarations": [],
+  "added_declarations": []
+}
+
+Limits: source-level fidelity audit, not a formal cross-version equivalence certificate. Parent full project build and exported axiom audit remain necessary.

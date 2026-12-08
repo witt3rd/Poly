@@ -1,0 +1,41 @@
+Poly changes - Poly/ForMathlib/CategoryTheory/Comma/Over/Pullback.lean
+
+Original failures: initial downstream build pullback-repair-build-2.log showed failed
+pullback projection simplifications, binary-product universal-property proofs,
+naturality of sigmaReindexNatIsoTensorLeft/equivOverTerminal/starForgetIsoTensorLeft,
+and default slice-morphism commutativity proofs around star/forgetAdjStar.
+
+Concrete root causes and repairs:
+- Simplifier inference through slice object projections now needs explicit base
+  category normal forms. Use change and exact pullback.lift_fst/lift_snd (and their
+  reassociated versions), retaining the same squares/universal properties.
+- Cartesian tensor objects and chosen binary products are definitionally related,
+  but rewriting mixed expressions failed the new implicit-transparency checks.
+  For sigmaReindexNatIsoTensorLeft, first prove the tensor-left map equals prod.map,
+  change the full equality to one binary-product normal form, and use its projections.
+  This avoids global backward-transparency options.
+- Provide naturality proofs of the two terminal equivalence component isomorphisms
+  explicitly as the unchanged f >> identity = identity >> f identities.
+- Prove a private helper star_obj_hom_eq_fst from prod.lift_fst. Use it explicitly
+  in original homMk commutativity obligations; no global or local simp attribute
+  or suppression is added.
+- Reuse current upstream forgetAdjStar_unit_app_left/forgetAdjStar_counit_app instead
+  of unfolding the full coalgebra equivalence and adjunction internals.
+- Qualify Over.Sigma and CategoryTheory.Functor namespace openings.
+
+Preservation: original public declaration statements and construction data retained;
+only implicit proof arguments and proofs were made explicit. One private projection
+helper added. No sorry/admit/axiom, extra assumptions, or warning-suppression options.
+
+Verification: focused Lean repair pass 5 exited 0, no diagnostics. Removed an unneeded
+local simp attribute, then lake -Kenv=dev build
+Poly.ForMathlib.CategoryTheory.Comma.Over.Pullback passed, 964 jobs, no warnings/errors
+(over-pullback-final-build.log). Earlier focused iterations retained as numbered logs.
+
+Workflow evidence: error-generated sorry warnings occurred downstream of failed proof
+elaboration despite no literal source holes. Repair the first actual errors, then
+recompile before classifying remaining sorry warnings as source placeholders. Final
+module build has no such warnings. Module normal-form grouping was needed where
+constructor/default proofs and naturality used the same changed API.
+
+Verified source SHA256: 505e3729cf74b79d40844c08abb045d0fe3b197c7cc3ff3a18d6f5c711336bc7

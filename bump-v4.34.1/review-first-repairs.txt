@@ -1,0 +1,65 @@
+First repair source/API review (2026-10-10)
+
+Reviewed the current diff against original HEAD aee7df5576a9d996407731c1dffa3b9ccd5be67f
+for the six Lean files listed below. No blocking findings in these changes.
+This is a source review of the recorded snapshot, not confirmation that later edits
+or the full project build have passed.
+
+Statement and behavior preservation:
+- ForMathlib/CategoryTheory/Types: all four theorem statements are unchanged.
+  types_congr_hom / ConcreteCategory.congr_hom correctly replace applying congr_fun
+  to morphisms now represented by TypeCat.Hom structures. They evaluate the same
+  naturality or inverse identities at the original element.
+- Type/Univariate: changed theorem statements are unchanged. sumTotalEquiv.left_inv
+  now destructs the existing sigma/sum constructor and closes by reflexivity.
+  iget_map still uses its original h hypothesis. TypeCat.ofHom wraps exactly the
+  previous functions at functor.map and comp.functor hom/inv components; no data or
+  direction of composition was changed.
+- Elements: original identity/composition assertions are represented with the
+  new F.elementsMk objects and Functor.Elements.homMk morphisms. The explicit
+  objects carry the same X/a, Y/F.map f a, Z/F.map g (F.map f a) data as before.
+  Both eq assumptions and both functoriality proofs remain present.
+- Pullback/IsPullback/Basic: Cones.postcompose -> Cone.postcompose changes an API
+  namespace only; reflect_isPullback statement and proof argument structure remain.
+- NatTrans: qualified open CategoryTheory.Functor resolves an ambiguity warning
+  to the same namespace that Lean previously selected.
+- Widget/CommDiag: {} replaces an empty hash map; Options.set stores the same Nat
+  threshold. Explicit Presentation.Expr import restores registration infrastructure.
+  Pinned ProofWidgets source defines old GraphDisplay as ForceGraphDisplay, so the
+  rename preserves the graph component. Existing graph data and settings are intact.
+
+Hole and trust review:
+- No new sorry, admit, or axiom keywords occur in these source changes.
+- Declaration names and counts match HEAD in all six files.
+- Poly/Type/Univariate has two pre-existing sorry placeholders, unchanged by this
+  snapshot. Several other active and deprecated source files also have pre-existing
+  placeholders and require separate final accounting; this review is not a claim
+  that the repository is hole-free.
+- No warning suppression, removal of a declaration, added theorem assumption, or
+  weakened conclusion was found.
+
+Verification boundaries:
+- Elements and Widget focused Lean checks were independently observed at exit 0.
+- Parent is running the combined incremental build; its result is separate evidence.
+- Browser display was not exercised; widget review establishes source/API equivalence.
+- Full-project transitive axiom inspection remains the parent final-audit task.
+
+Recorded source snapshots:
+Poly/ForMathlib/CategoryTheory/Elements.lean
+  sha256 d3ecec2e16133c09a7eb9afc72710e7582d3b3d5bf411421cb384bccf8159d99
+  placeholder keywords (comments excluded): HEAD 0, reviewed 0
+Poly/ForMathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean
+  sha256 79f6c3412683aa457249a2128f2a21888a4ee09d79d7cd986a27a5f0f078130c
+  placeholder keywords (comments excluded): HEAD 0, reviewed 0
+Poly/ForMathlib/CategoryTheory/NatTrans.lean
+  sha256 dd4269d06b610fdbc07aad541669ea355d6f8736ed2758fed80dea6ce77bb532
+  placeholder keywords (comments excluded): HEAD 0, reviewed 0
+Poly/ForMathlib/CategoryTheory/Types.lean
+  sha256 bec1f30c22b80122144d04d0751cc5954ec580953741931309e04bd96793279e
+  placeholder keywords (comments excluded): HEAD 0, reviewed 0
+Poly/Type/Univariate.lean
+  sha256 856e04db37c6eed53c6fa70ede877bae071966f6a51e4df977d311b97f14b9ce
+  placeholder keywords (comments excluded): HEAD 2, reviewed 2
+Poly/Widget/CommDiag.lean
+  sha256 3c87d0728113d5f6941766fec10277d2b060e182ee87618ea194a690bba091da
+  placeholder keywords (comments excluded): HEAD 0, reviewed 0

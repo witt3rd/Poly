@@ -1,0 +1,14 @@
+Pending full-library gate. Do not run until root signals Poly passed.
+
+cd /data/user_data/shivansg/Poly
+export ELAN_HOME="$PWD/.bump-v4.34.1/elan"
+export PATH="/home/shivansg/.elan/bin:$PATH"
+sha256sum lakefile.lean lean-toolchain lake-manifest.json > .bump-v4.34.1/docs-config-before.sha256
+lake -Kenv=dev exe checkdecls .bump-v4.34.1/blueprint-lean-decls > .bump-v4.34.1/blueprint-checkdecls.log 2>&1
+# Record returned exit code and output. Seven exact source references are in blueprint-declarations.json.
+lake -Kenv=dev build Poly:docs > .bump-v4.34.1/poly-docs-build.log 2>&1
+# Record returned exit code, inspect output artifacts and nonfatal diagnostics.
+sha256sum -c .bump-v4.34.1/docs-config-before.sha256
+
+No lake update, -R flag, dependency changes, website publication or root config edits required.
+The seven-name scratch file was extracted from uncommented blueprint source with recursive input expansion; it is not a freshly rendered leanblueprint web product.

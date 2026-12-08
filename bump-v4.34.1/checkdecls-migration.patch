@@ -1,0 +1,21 @@
+diff --git a/lake-manifest.json b/lake-manifest.json
+index 97ebd59..2f2af5a 100644
+--- a/lake-manifest.json
++++ b/lake-manifest.json
+@@ -1,5 +1,6 @@
+-{"version": "1.1.0",
++{"version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [],
+  "name": "checkdecls",
+- "lakeDir": ".lake"}
++ "lakeDir": ".lake",
++ "fixedToolchain": false}
+diff --git a/lean-toolchain b/lean-toolchain
+index 8259911..ba8ebf2 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.18.0
+\ No newline at end of file
++leanprover/lean4:v4.34.1

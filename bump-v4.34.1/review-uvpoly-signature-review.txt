@@ -1,0 +1,24 @@
+Independent UvPoly.Basic source and signature review (docs_verification)
+
+Reviewed frozen Basic source against original git HEAD. No mathematical fidelity defect found. Original declaration names, data maps, object formulas and all19 literal sorry bodies remain. No new admit, axiom, unsafe or hole introduced. Existing polynomial proof holes are not claimed proved.
+
+Changes inspected:
+- Namespace qualifications choose the originally intended CategoryTheory namespaces.
+- verticalNatTrans gives the same starPullbackIsoStar hom an explicit TwoSquare type and returns natTrans of the same horizontal pasting. TwoSquare constructors/projections are identity abbreviations; the underlying transformation and orientation are unchanged.
+- isLimitFan keeps its original lift and universal-property obligations. New proof steps explicitly use Over.w, the adjunction counit and projection equations. One declaration-scoped backward.isDefEq.respectTransparency false permits elaborator unfolding; it is not kernel-check suppression and does not affect later declarations.
+- proj_snd keeps its statement and is now proved by rfl.
+- comp retains exactly the original p map. Its exp proof explicitly composes the same two exponentiable pullback legs instead of asking typeclass search to infer the composition.
+
+Signature exception requiring explicit final-report accounting:
+comp, compFunctorIso and monoidal originally reintroduced [HasPullbacks C] and [HasTerminal C] already present in their surrounding section. Removing one duplicate of each changes exported implicit API arity. These three signatures are NOT textually identical. Mathematical hypotheses retain the same strength: the new API requires one HasPullbacks and one HasTerminal. Both are Prop abbreviations of HasLimitsOfShape, so duplicate witnesses are definitionally equal by proof irrelevance. Their duplicated assumptions are equivalent to one each; no category data parameter or assumption category was removed. External calls manually passing every @-argument may need to omit the duplicate arguments; ordinary inference-based callers still require the same hypotheses.
+
+Evidence:
+- uvpoly-initial-build.log:128-147 reports TWO HasPullbacks and TWO HasTerminal parameters on each original declaration.
+- uvpoly-signatures.log records checked compiled v4.34.1 types with exactly one each, preserving category/object/polynomial arguments and result formulas. The scratch #check command exited0.
+- uvpoly-binder-audit.log records HasPullbacks C : Prop and HasTerminal C : Prop. Its hole-free examples prove equality of any two proofs of each class by rfl, and constructive equivalence of duplicate/one-each assumptions. The scratch Lean command exited0.
+- I did not reconstruct the old Lean4.28 build to print old binary signatures. Original duplication is established by baseline source and the migration compiler diagnostics.
+- Target build6 passed980 jobs; the eventual clean full build remains separate evidence.
+
+Review scope limits: source/data/signature review does not prove pre-existing sorry declarations or establish cross-version binary compatibility. Parent exported-axiom audit and full-build checks remain separate.
+
+Reviewed SHA256: 447ec9d50f6c47e3ef96519da72adb02c3e5d40e749a7bba5c9b3b5e1b30f56d

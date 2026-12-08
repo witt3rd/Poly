@@ -1,0 +1,15 @@
+LCCC.Basic: six new-version warnings eliminated. Qualified CategoryTheory.Functor;
+marked three class-valued non-instance definitions instance_reducible; changed
+Prop-valued ofOverExponentiable from def to theorem. Names, propositions, and
+data construction bodies preserved. lccc-basic-cleanup.log passes 967 jobs,
+zero warnings. No diagnostic suppression.
+
+Distributivity: mapPullbackAdj_regularMono failed because simplification stopped
+at nested pullback lifts. Added explicit lift_fst/lift_snd and lift_fst_assoc
+lemmas at the projection steps, then removed two unused simplifier arguments.
+Qualified Functor namespace and made four Prop-valued defs theorems:
+exponentiableMorphism, cellLeftTriangle, cellRightCommSq, paste. No statement or
+proof hole changes. distributivity-repair-3.log passes 978 jobs; only three
+pre-existing sorry warnings remain. These are isCartesian_cellLeft, cellRight',
+and pentagonIso. The new elaboration no longer accepts relying on the old
+implicit projection simplification; explicit lemmas suffice without options.

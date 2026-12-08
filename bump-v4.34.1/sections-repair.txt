@@ -1,0 +1,40 @@
+Poly changes - Poly/ForMathlib/CategoryTheory/Comma/Over/Sections.lean
+
+Initial evidence: lccc-initial-build.log reports failures in sectionsMap_comp,
+sectionsCurry, sectionsUncurry, inverse laws, and resulting adjunction naturality.
+The file had zero literal holes originally and still has zero holes.
+
+Changes and reasons:
+- sectionsMap_comp now uses the generic pullback.map_comp law, then functoriality;
+  the old projection simp stopped at the hidden pullback.map abbreviation.
+- sectionsCurry and sectionsUncurry use explicit equations for Over.w, pullback
+  commutativity, product/tensor comparison, and associativity. Construction formulas
+  and all public theorem statements are unchanged.
+- Added private sectionsCurry_snd and sectionsMap_snd lemmas by pullback.lift_snd.
+  The inverse and naturality proofs now work through these two projection lemmas,
+  curry/uncurry laws, and congrArg rather than deeply unfolding proof-carrying lifts.
+- Removed obsolete simp/tactic steps that became unnecessary through the new proofs.
+- No options changed, no warning suppression, no extra assumptions, no declarations
+  removed, no implementation data changed, no sorry/admit/axiom added.
+
+Verification:
+- lake -Kenv=dev build Poly.ForMathlib.CategoryTheory.Comma.Over.Sections: exit 0,
+  965 jobs, no warnings or errors (sections-final-build.log).
+- Subsequent lake -Kenv=dev build Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic:
+  exit 0, 967 jobs. Its six warnings concern one ambiguous Functor opening,
+  four class-definition reducibility warnings, and one defProp warning. No edits
+  to LCCC.Basic were made by this worker; parent notified (lccc-build-after-sections.log).
+
+Workflow evidence:
+Original procedure: repair failed declarations directly, then incrementally build.
+Problem: broad dsimp/simp exposed terms whose semireducible object types were no
+longer accepted by rewriting at implicit transparency; rewriting a terminal map
+inside pullback.lift also produced an ill-typed dependent motive. Changing a local
+variable's type alone did not fix already-elaborated hidden type arguments.
+Revised procedure: retain abstraction boundaries, prove tiny projection lemmas,
+then compose explicit typed equalities. Where calc's Trans synthesis had the same
+implicit-type issue, explicit Eq.trans kept the expected type available.
+Observed result: inverse/naturality checks and the whole Sections module passed
+without changing transparency settings, and LCCC.Basic became buildable immediately.
+
+Verified source SHA256: 291f6b401ef6a1945b89eb379446017c5212fe12c223681d3f402de48986074f

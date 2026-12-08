@@ -1,0 +1,72 @@
+Second independent migration fidelity review
+
+Scope: ten completed files; ongoing Comma/Over/Sections is excluded.
+Method: manual git HEAD-to-working-tree diff review, read relevant upstream Lean/mathlib/ProofWidgets definitions, then comment/string-aware lexical scan for sorry/admit/axiom/unsafe and source declaration names. This review is not a new build or a semantic equivalence proof between toolchains.
+Result: no fidelity defect found in the reviewed snapshot. No source declarations removed. Added only private star_obj_hom_eq_fst helper in Over/Pullback. No new sorry/admit/axiom/unsafe tokens. Existing holes, if any, are listed separately below.
+
+Specific conclusions:
+- Bifunctor/Basic: all statement types and isomorphism components preserved; only naturality proof elaboration changes.
+- Bifunctor/Sigma: TypeCat.ofHom wraps the same functions; F.elementsMk/hom/map_val are the new equivalents of old pair/subtype constructors/projections. Object formulas, map formulas, isomorphism forward/inverse formulas, assumptions and conclusions retained. Four scoped transparency options allow elaborator unfolding; Lean/Meta/ExprDefEq.lean lines 47-61 defines their meaning. They do not disable kernel verification or create axioms. No global option changed.
+- Elements: assumptions/conclusions use new category-of-elements constructors for the same objects, morphisms, equality proofs and functoriality properties.
+- Types: theorem statements unchanged; proofs use ConcreteCategory.congr_hom/types_congr_hom for wrapped functions.
+- PartialProduct: statement/data definitions preserved, proofs use explicit projection equations and upstream simplification lemmas.
+- Comma/Over/Pullback: statements and data components preserved; additional explicit Over.homMk proof arguments are proof fields, and added naturality proofs witness the same chosen components. star_obj_hom_eq_fst is a private proved compatibility helper.
+- Pullback reflection: statement unchanged, Cone.postcompose rename and explicit walking-cospan component equations.
+- NatTrans: only namespace qualification changed.
+- Type/Univariate: original functions remain inside TypeCat.ofHom wrappers; equivalence inverse proof and dependent-if simplification updated. Existing declarations and statements preserved.
+- Widget: force-graph API rename and unchanged input props, empty HashMap notation, and equivalent pretty-print option setter. Upstream old GraphDisplay and new ForceGraphDisplay both render force simulation graphs. Rendering behavior was not browser-tested.
+
+Hashes and lexical audit (snapshot only):
+Poly/Bifunctor/Basic.lean
+  SHA256 ce76a7de727109029a01b31031864065826cb0a0bc4b8fabd4c2c75d756e12ae
+  Baseline tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Working tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Removed declarations []; added []
+Poly/Bifunctor/Sigma.lean
+  SHA256 d561f10f90225a4c836e3b606c5aec2a668c176e2909bd136c46b7a9026e8056
+  Baseline tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Working tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Removed declarations []; added []
+  New scoped options ["set_option backward.isDefEq.respectTransparency.types false in", "set_option backward.isDefEq.respectTransparency.types false in", "set_option backward.isDefEq.respectTransparency false in", "set_option backward.isDefEq.respectTransparency.types false in"]
+Poly/ForMathlib/CategoryTheory/Elements.lean
+  SHA256 d3ecec2e16133c09a7eb9afc72710e7582d3b3d5bf411421cb384bccf8159d99
+  Baseline tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Working tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Removed declarations []; added []
+Poly/ForMathlib/CategoryTheory/Types.lean
+  SHA256 bec1f30c22b80122144d04d0751cc5954ec580953741931309e04bd96793279e
+  Baseline tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Working tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Removed declarations []; added []
+Poly/ForMathlib/CategoryTheory/PartialProduct.lean
+  SHA256 a36afa584d707f71fb004fd4a1d923d21b873eb7f49789598083988c81feeaee
+  Baseline tokens {"sorry": [126], "admit": [], "axiom": [], "unsafe": []}
+  Working tokens {"sorry": [131], "admit": [], "axiom": [], "unsafe": []}
+  Removed declarations []; added []
+Poly/ForMathlib/CategoryTheory/Comma/Over/Pullback.lean
+  SHA256 505e3729cf74b79d40844c08abb045d0fe3b197c7cc3ff3a18d6f5c711336bc7
+  Baseline tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Working tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Removed declarations []; added ["star_obj_hom_eq_fst"]
+Poly/ForMathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean
+  SHA256 959d3217504f04d945a3ddc209d43f865c1d352778bb92d71551f1bdb8fb1fab
+  Baseline tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Working tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Removed declarations []; added []
+Poly/Widget/CommDiag.lean
+  SHA256 3c87d0728113d5f6941766fec10277d2b060e182ee87618ea194a690bba091da
+  Baseline tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Working tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Removed declarations []; added []
+Poly/ForMathlib/CategoryTheory/NatTrans.lean
+  SHA256 dd4269d06b610fdbc07aad541669ea355d6f8736ed2758fed80dea6ce77bb532
+  Baseline tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Working tokens {"sorry": [], "admit": [], "axiom": [], "unsafe": []}
+  Removed declarations []; added []
+Poly/Type/Univariate.lean
+  SHA256 856e04db37c6eed53c6fa70ede877bae071966f6a51e4df977d311b97f14b9ce
+  Baseline tokens {"sorry": [152, 237], "admit": [], "axiom": [], "unsafe": []}
+  Working tokens {"sorry": [152, 237], "admit": [], "axiom": [], "unsafe": []}
+  Removed declarations []; added []
+
+Limits: source-level statement/data review; generated declarations not enumerated here. Parent full-build and axiom/hole audit remain authoritative. No file reviewed here was edited by this reviewer.

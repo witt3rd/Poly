@@ -1,0 +1,25 @@
+UvPoly dependent repair evidence (Lean v4.34.1)
+
+Poly changes:
+- Poly.UvPoly.Limits passes unchanged.
+- UPIso qualifies CategoryTheory.Functor to eliminate ambiguity warning.
+- partProdsOver_obj_map explicitly reduces the dependent-pair bifunctor and category instances before extensionality. After transporting the first projection identity, explicitly restates the pullback lift with named target maps f=x.1, g=P.p so simp can recognize its identity. rfl closes the remaining definitional equality.
+- equiv_app uses rfl to reduce Iso.toEquiv.
+- equiv_naturality_left uses rfl after simp to reduce bundled Type-category hom application.
+- equiv_naturality_right directly invokes partProdsOver_obj_map for the resulting component instead of asking simp to discover it through category instances.
+- All UPIso statements/definitions remain unchanged; zero explicit sorry/admit/axiom, zero scoped options added.
+
+Workflow changes:
+- Initial dependent build found four UPIso proofs incompatible with the bundled Type-category hom reductions while Limits passed. Repair preserved that successful independent result.
+- dsimp +instances revealed Sigma for extensionality. Rewriting the dependent first projection yields HEq first; simp converts it to ordinary equality before change can apply.
+- Merely normalizing pullback fst/snd left hidden target maps encoded through the elements equivalence, so lift_fst_snd failed to match. Named f/g arguments on pullback.lift resolved the match. simp still left definitionally identical composites; rfl completed the proof.
+- Focused seven-iteration logs retain failures and final success; no config mutations or unrelated source edits.
+
+Verification:
+ELAN_HOME=/data/user_data/shivansg/Poly/.bump-v4.34.1/elan
+PATH=/home/shivansg/.elan/bin:$PATH
+lake -Kenv=dev build Poly.UvPoly.Limits Poly.UvPoly.UPIso
+uvpoly-dependents-initial-build.log: Limits built successfully; UPIso failed with four proof errors.
+lake -Kenv=dev build Poly.UvPoly.UPIso
+upiso-repair-build-7.log: success, 986 jobs, UPIso built in8.2seconds; no UPIso warnings. Replayed dependencies only report pre-existing sorry.
+Final UPIso SHA256:6db14712e1d784cb3bcfd83a4b73d70ca2ebf1caca6c6918a03d043e29b2ab18

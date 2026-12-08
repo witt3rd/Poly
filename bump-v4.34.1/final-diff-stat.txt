@@ -1,0 +1,24 @@
+ .gitignore                                         |   1 +
+ Poly/Bifunctor/Basic.lean                          |  19 +++-
+ Poly/Bifunctor/Sigma.lean                          |  96 +++++++++++------
+ .../CategoryTheory/Comma/Over/Pullback.lean        | 114 +++++++++++++++------
+ .../CategoryTheory/Comma/Over/Sections.lean        |  87 +++++++++++-----
+ Poly/ForMathlib/CategoryTheory/Elements.lean       |  20 ++--
+ .../Limits/Shapes/Pullback/IsPullback/Basic.lean   |   8 +-
+ .../LocallyCartesianClosed/Basic.lean              |   9 +-
+ .../LocallyCartesianClosed/BeckChevalley.lean      |  22 ++--
+ .../LocallyCartesianClosed/Distributivity.lean     |  20 ++--
+ Poly/ForMathlib/CategoryTheory/NatTrans.lean       |   2 +-
+ Poly/ForMathlib/CategoryTheory/PartialProduct.lean |  21 ++--
+ Poly/ForMathlib/CategoryTheory/Types.lean          |   8 +-
+ Poly/MvPoly/Basic.lean                             |   2 +-
+ Poly/Type/Univariate.lean                          |  12 +--
+ Poly/UvPoly/Basic.lean                             |  41 +++++---
+ Poly/UvPoly/UPFan.lean                             |   2 +-
+ Poly/UvPoly/UPIso.lean                             |  13 ++-
+ Poly/Widget/CommDiag.lean                          |  11 +-
+ README.md                                          |   2 +-
+ lake-manifest.json                                 |  36 +++----
+ lakefile.lean                                      |   6 +-
+ lean-toolchain                                     |   2 +-
+ 23 files changed, 359 insertions(+), 195 deletions(-)

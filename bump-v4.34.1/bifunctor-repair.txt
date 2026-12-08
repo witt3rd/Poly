@@ -1,0 +1,48 @@
+Bifunctor repairs for Lean v4.34.1
+
+Scope: Poly/Bifunctor/Basic.lean and, after its compiler failure was observed and ownership notified, Poly/Bifunctor/Sigma.lean. No other production files changed by this repair.
+Baseline: aee7df5576a9d996407731c1dffa3b9ccd5be67f.
+Environment: ELAN_HOME=/data/user_data/shivansg/Poly/.bump-v4.34.1/elan, PATH=/home/shivansg/.elan/bin:$PATH. Every Lake invocation for this assignment used -Kenv=dev.
+
+POLY CHANGES
+Basic.lean:
+- comp₂_iso now explicitly unfolds comp₂ before naturality simplification; the same naturality equalities then close its obligations.
+- coyoneda.comp₂_naturality₂_left/right apply the previously repaired elementwise naturality lemmas directly, avoiding implicit coercion-dependent simp matching.
+- Adjunction.coyoneda_iso uses ConcreteCategory.hom_ext to reach pointwise equations and applies the same homEquiv naturality laws.
+
+Sigma.lean:
+- Objects of Functor.Elements are now constructed with F.elementsMk (their underlying object field became implicit).
+- Elements morphisms use .hom/.map_val instead of old .val/.property; object .snd becomes .val.
+- The uncurried dependent-sum functor uses TypeCat.ofHom for its map, with explicit pair projections on the input product-category morphism. The mapping formula is unchanged.
+- Pointwise equality proofs use ConcreteCategory.hom_ext, and dependent reductions use dsimp +instances where the new TypeCat.Fun coercion instance would otherwise block dependent rewriting.
+- The removed FunctorToTypes.naturality name is replaced with NatTrans.naturality_apply.
+- isoCongrLeft/right explicitly unfold relevant dependent object definitions for the inverse and naturality obligations.
+- comp₂_Sigma traverses the bundled Type morphism layer before sigma extensionality.
+- Over.equivalence_Elements updates constructors/projections and closes its unit naturality by the structural reflexivity of the new Elements.Hom representation.
+- Over.forget_iso_Sigma restates both pointwise equations as explicit dependent pairs (including the identity morphisms contributed by Sigma), then uses the original sigma extensionality/dependent rewriting argument. No hypotheses or theorem statements changed.
+
+SCOPED ELABORATION COMPATIBILITY
+No global option or diagnostic suppression was introduced. Four declaration-local options are retained:
+- Sigma.isoCongrLeft: backward.isDefEq.respectTransparency.types false.
+- Sigma.isoCongrRight: backward.isDefEq.respectTransparency.types false.
+- comp₂_Sigma: backward.isDefEq.respectTransparency false.
+- Over.forget_iso_Sigma: backward.isDefEq.respectTransparency.types false.
+These restore definitional unfolding for dependent functor object types and coercion instances during elaboration. They do not disable kernel checking, add axioms, or hide warnings.
+Evidence for necessity: build-3 has explicit implicit-transparency/coercion failures; build-4 with only .types compatibility leaves comp₂_Sigma unsolved; build-5 using the broader declaration-local option for comp₂_Sigma closes it. After a passing version, build-12 removes the option on forget_iso_Sigma and reproduces the type mismatch between Over.mk and equivalence_Elements object types. Build-13 reinstates only .types false there and succeeds.
+
+VERIFICATION
+1. lake -Kenv=dev build Poly.Bifunctor.Basic: exit 0, 636 jobs, no warnings. Log: bifunctor-repair-build-1.log. Original errors extracted to bifunctor-initial-errors.log.
+2. lake -Kenv=dev build Poly.Bifunctor.Sigma: original failure saved as sigma-initial-build.log; incremental attempts saved as sigma-repair-build-1.log through -13.log.
+3. Final Sigma build: sigma-repair-build-13.log, exit 0, 672 jobs, no warnings. It includes Basic as a dependency.
+4. Follow-up lake -Kenv=dev build Poly.UvPoly.UPIso: exit 1 due to distinct prerequisite modules Over.Sections and PartialProduct. UPIso was not reached. Log: after-sigma-upiso-build.log. Parent notified; those modules are owned by other agents.
+5. Explicit hole audit with comments/strings stripped:
+Poly/Bifunctor/Basic.lean: baseline={'sorry': 0, 'admit': 0, 'axiom': 0}, final={'sorry': 0, 'admit': 0, 'axiom': 0}
+Poly/Bifunctor/Sigma.lean: baseline={'sorry': 0, 'admit': 0, 'axiom': 0}, final={'sorry': 0, 'admit': 0, 'axiom': 0}
+
+WORKFLOW CHANGES AND OBSERVED RESULTS
+A. Repairing failed declarations only after whole-project completion would delay independent work. Once Basic dependencies were available, build Basic alone, then its direct dependent Sigma. Result: both branches integrated and compiled while unrelated slice-category repairs continued.
+B. Old one-level extensionality was appropriate for raw functions but stopped at TypeCat.Fun after the Type morphism API changed. Use ConcreteCategory.hom_ext before sigma/naturality proofs. Result: actual pointwise goals became accessible without changing statements.
+C. Blindly adding simp lemmas did not repair dependent coercion type mismatches. Explicitly unfold dependent objects and instances; where current Mathlib also uses compatibility options, scope the smallest effective transparency option to the individual declaration. Result: dependent isomorphism and commutation proofs passed with kernel checks intact.
+D. Aggressive unfolding of all category/function instances in the last proof reached recursion limits (build-7), and simp over nested equivalence applications left dependent casts opaque (build-8). Replace the pointwise goal with an explicit dependent pair equation using change, retaining identity maps so it is definitionally equal; then apply ordinary sigma extensionality. Result: build-11 passed, and build-13 passed with a narrower final compatibility option.
+
+Artifacts: bifunctor-repair.txt, bifunctor-repair.patch, bifunctor-initial-errors.log, bifunctor-repair-build-1.log, sigma-initial-build.log, sigma-repair-build-{1..13}.log, after-sigma-upiso-build.log.

@@ -1,0 +1,25 @@
+Poly changes - Poly/MvPoly/Basic.lean
+
+Initial target build after dependency repairs: PASS, 1185 jobs (mvpoly-initial-build.log).
+No declaration repairs were needed. Qualified the existing Functor namespace open
+as CategoryTheory.Functor to remove its new ambiguous-open warning; this selects
+exactly the namespace Lean was already choosing. No other source change.
+
+Verification:
+- lake -Kenv=dev build Poly.MvPoly.Basic: exit 0, 1185 jobs (mvpoly-final-build.log).
+- Five original declarations emit sorry warnings at lines55,63,79,88,107. These
+  correspond to ten pre-exit literal sorry tokens. Including the existing unelaborated
+  suffix, baseline/current source both contain eleven sorry tokens, no admit/axiom.
+- Existing #exit at line221 remains and emits the same interrupt warning. Lean stops
+  there: the trailing UvPoly alternative-construction draft is NOT verified by this
+  module build. That suffix contains the eleventh literal sorry token. Removing the
+  boundary would expand the elaborated module and is not a routine warning fix.
+- Three original Distributivity sorry warnings are replayed from its dependency.
+- All declarations, statement assumptions, code, and proof bodies are unchanged.
+- No new holes or suppressed warnings. Final source SHA256: 6e4f69f1dbed8a99ed2a985f7b0ed76d185555708fac73d6e2dfd2fcabc74de2
+
+Workflow changes:
+A downstream module may compile immediately after upstream dependency repairs.
+Only refresh its compiler feedback and fix the observed namespace warning; do not
+rewrite otherwise passing declarations. A successful build with #exit must report
+its actual elaboration boundary explicitly.

@@ -1,0 +1,178 @@
+Poly migration to Lean v4.34.1 — code, configuration, and verification
+
+Location: babel-compute-node:/data/user_data/shivansg/Poly
+Baseline: aee7df5576a9d996407731c1dffa3b9ccd5be67f (master), initially clean.
+Original toolchain: leanprover/lean4:v4.28.0-rc1.
+Final status: COMPLETE for the configured/current project scope, with the
+pre-existing proof holes and exclusions listed below. No migration build blockers.
+All final commands returned exit 0 on 2026-10-10. Changes remain uncommitted.
+
+Dependencies and configuration
+- lean-toolchain: leanprover/lean4:v4.34.1.
+- Verified compiler commit: 5045d0056413266e57c625dcd7c365b10e377c52;
+  Lake: 5.0.0-src+5045d00.
+- mathlib: floating upstream changed to release v4.34.1, commit
+  d13f23b723b8a846827a245b89c10fc7d3f11612.
+- Optional doc-gen4: v4.27.0-rc1 changed to v4.34.1, commit
+  953c8992d174b4e56955e01e101d46668c68f2bb. Enabled using -Kenv=dev.
+- checkdecls: upstream lacks a matching release. Recursively migrated commit
+  3d425859e73fcfbef85b9638c2a91708ef4a22d4 (lean4.18.0 tag) and vendored it
+  at vendor/checkdecls as a relative path dependency. Its Lean source/lakefile
+  needed no changes; toolchain and manifest were updated. License and UPSTREAM.md
+  retain provenance, and .gitignore permits its manifest in the deliverable.
+- Root lake-manifest.json records resolved default dependency commits. The
+  verification archive separately preserves the dev manifest and inventories.
+- README now points to sosudo/Poly and states the actual Lean 4.34.1 version.
+- Standalone checkdecls: lake update and build passed (4 jobs, no warnings).
+  Executable smoke tests passed for an existing name and expected error behavior
+  for a missing name, missing file, and missing argument.
+
+Source repairs and why they were needed
+- Poly/Widget/CommDiag.lean: replace removed HashMap.empty and Options.setNat APIs;
+  import the expression presenter explicitly; migrate GraphDisplay to
+  ForceGraphDisplay. Lean compilation passed; interactive browser rendering is
+  not covered by that check.
+- Poly/ForMathlib/CategoryTheory/Types.lean and Poly/Type/Univariate.lean:
+  adapt equality proofs and functions to ConcreteCategory/TypeCat.ofHom; prove
+  sumTotalEquiv.left_inv by sigma destructuring and sum cases; use the current dependent-if simplification lemma.
+- Poly/ForMathlib/CategoryTheory/Elements.lean: replace former sigma/subtype
+  constructors with elementsMk and Functor.Elements.homMk.
+- .../Limits/Shapes/Pullback/IsPullback/Basic.lean: rename Cones.postcompose to
+  Cone.postcompose and expose two naturality equations before simplification.
+- Poly/Bifunctor/Basic.lean and Sigma.lean: expose composition, use explicit
+  naturality/hom extensionality, and update dependent Elements/TypeCat pairs.
+  Sigma retains four declaration-local settings:
+  backward.isDefEq.respectTransparency.types=false on isoCongrLeft, isoCongrRight,
+  forget_iso_Sigma; backward.isDefEq.respectTransparency=false on comp₂_Sigma.
+  Removal/narrowing experiments are
+  recorded; these are elaboration options, not kernel-checking bypasses.
+- .../Comma/Over/Pullback.lean and Sections.lean: replace brittle broad unfolding
+  with explicit projection/identity equations, small private helper lemmas, and
+  typed equality chains; update adjunction API usage.
+- .../PartialProduct.lean: explicitly compose hom-equivalence/projection lemmas
+  and use pullback lift/map equations for categorical structure and hom_ext.
+- .../LocallyCartesianClosed/Basic.lean: mark instance-producing definitions
+  instance_reducible; make the Prop-valued ofOverExponentiable a theorem.
+- .../LocallyCartesianClosed/BeckChevalley.lean: fix continuation indentation,
+  expose TwoSquare.mk mate inputs, and prove pullback equations explicitly.
+  One declaration-local transparency.types=false setting remains on
+  isCartesian_pullbackForgetTwoSquare.
+- .../LocallyCartesianClosed/Distributivity.lean: explicit pullback projection
+  proofs; four Prop-valued definitions become theorems with identical statements
+  and bodies. Their original holes remain.
+- Poly/UvPoly/Basic.lean: type the pasted TwoSquare explicitly and select natTrans;
+  modernize partial-product limit uniqueness through homEquiv_counit and explicit
+  projection equations; provide exponentiability factors for composition.
+  Remove redundant shadowing HasPullbacks/HasTerminal binders on comp,
+  compFunctorIso, and monoidal, retaining the same outer assumptions. This changes
+  redundant implicit API arity, not the mathematical assumptions. Both are Prop
+  classes, so duplicate proofs are definitionally equal by proof irrelevance.
+  isLimitFan retains declaration-local respectTransparency=false; the narrower
+  types-only setting was retested on the final snapshot and still fails fac_right.
+- Poly/UvPoly/UPFan.lean, Poly/MvPoly/Basic.lean, NatTrans.lean, and several modules
+  above: qualify ambiguous namespace opens to the namespace Lean already chose.
+- Poly/UvPoly/UPIso.lean: explicit dependent-pair normalization and direct
+  naturality API use replace simplification that no longer closes the goals.
+- LCCC.Presheaf and UvPoly.Limits required no source repairs after prerequisites
+  were fixed.
+
+Verification discipline
+Repairs were compiled in dependency order and integrated before all unrelated
+branches finished. Per-module records and logs capture initial failures, concrete
+repairs, targeted successful builds, and option-removal experiments. Independent
+reviews checked source changes against the baseline, including statements,
+constructors, assumptions, and proof-hole preservation. No new proof holes or
+source axiom declarations were introduced. The clean gate cleared Poly artifacts
+and freshly compiled all 24 current modules. It retained dependency artifacts:
+the initial official mathlib cache fetch supplied 472/479 requested entries, and
+missing artifacts were built from source. A cold rebuild of every dependency
+repository and the compiler itself was not performed.
+
+Coverage and remaining baseline limitations
+There are 38 original tracked source modules (excluding lakefile.lean):
+22 in the default Poly import closure, 2 additional current modules explicitly
+built (Poly.UvPoly.UPFan and Poly.Widget.CommDiag), and 14 excluded historical/Notes
+modules. The exact sets, baseline commit, and final source hashes are in final-coverage.json.
+Some excluded archive modules already import nonexistent baseline paths.
+
+All 56 original source sorry tokens are unchanged: 35 in elaborated portions of
+the default closure, 1 in the skipped MvPoly.Basic draft after its unchanged #exit,
+2 in supplemental UPFan, and 18 in excluded historical files. No admit or source
+axiom declarations were found. The skipped suffix is byte-identical to baseline.
+Source-token counts are not the same as declaration-level compiler warning counts.
+
+This is a compiler/dependency migration of the project's existing mathematical
+content. A passing build does not complete its pre-existing unfinished proofs.
+The final successful-build warning inventory is recorded below.
+
+Final gates and exact outcomes
+- lake -Kenv=dev clean Poly: PASS. Dependency caches retained.
+- lake -Kenv=dev build Poly Poly.UvPoly.UPFan Poly.Widget.CommDiag checkdecls:
+  PASS, 1,217 jobs, 32.22 seconds. All 24 current Poly modules freshly built.
+  26 warning lines: 25 uses-sorry warnings and one existing #exit warning.
+  No other compiler warnings/errors. Detailed warning locations are in
+  final-clean-dev-build.json/log and verification-summary.json.
+- lake -Kenv=dev build Poly:docs: PASS, 3,920 jobs, approximately 522 seconds.
+  3,690 HTML files generated; all 3,682 manifest entries exist and are nonempty;
+  all 22 expected Poly pages and seven blueprint anchors verified.
+  43 nonfatal upstream documentation-metadata warnings remain: 32 Lean core,
+  5 Qq, 1 importGraph, 5 mathlib. These comprise 41 equation-metadata omissions
+  and 2 Qq declaration-information omissions; zero Poly extraction warnings.
+  Exact diagnostics/ownership are in doc-warnings.txt/json. Generated source
+  links still point to original HEAD until these uncommitted repairs are committed.
+- lake -Kenv=dev exe checkdecls .bump-v4.34.1/blueprint-lean-decls:
+  PASS for all seven exact declarations, no diagnostics. The input was extracted
+  from uncommented blueprint source with recursive input expansion; it was not
+  produced by a fresh blueprint rendering run.
+- Compiler moved to stable data storage; ordinary elan lean/lake versions verified
+  with ELAN_HOME unset. Old task-local location retained as a symlink.
+- MATHLIB_NO_CACHE_ON_UPDATE=1 lake -R update: PASS, no warnings, final default
+  manifest contains 10 dependencies. Dev manifest/inventory retained separately.
+- lake build Poly.UvPoly.UPFan Poly.Widget.CommDiag checkdecls: PASS, 990 jobs.
+  18 replayed uses-sorry warnings, no other warnings/errors.
+- lake build: PASS, 1,207 jobs, final default configuration, ordinary elan.
+  25 replayed warning lines: 24 uses-sorry and the existing #exit warning.
+- git diff --check: PASS.
+- Portable patch replay: git apply --check and git apply against a fresh archive
+  of the baseline commit both PASS; all 103 files in the reconstructed snapshot
+  (original tracked files plus vendored files) match byte for byte.
+  Verification uses its own temporary Git boundary. The final successful replay
+  ran in /tmp after a first /data scratch cleanup error; production was untouched.
+
+Checks not performed
+- Historical/Notes modules outside the configured/current build scope and the
+  draft suffix after the existing #exit were not compiled; exact files are listed
+  in final-coverage.txt/json.
+- The pre-existing incomplete mathematical proofs were not completed. No general
+  transitive-axiom certification or external-consumer compatibility test was run.
+- Full cold rebuilds of the compiler/every dependency repository were not run;
+  the used dependency artifacts were validated by the successful target builds.
+- Interactive widget/browser behavior and visual browser QA were not exercised.
+- Blueprint web/PDF rendering and website deployment were not run. leanblueprint,
+  plastex, and latexmk are absent from this environment; TeX Live 2020 is present.
+  The Lean declaration references were checked separately as described above.
+- No commit, push, or publication was performed.
+
+Environment and delivery
+The initial global v4.34.1 entry was a dangling toolchain link. The verified
+installation now lives in the stable data directory
+/data/user_data/shivansg/lean-toolchains/leanprover--lean4---v4.34.1.
+The ordinary elan registration points there; the former task-local path is a
+compatibility symlink. Removing migration evidence will no longer remove the
+compiler. The source patch uses only the standard version name and can be built
+with a normal elan installation.
+Other global toolchains were untouched. No commit, push, or deployment was made.
+
+Reproduce the final default checks on the remote checkout:
+  cd /data/user_data/shivansg/Poly
+  export PATH=/home/shivansg/.elan/bin:$PATH
+  lake build Poly.UvPoly.UPFan Poly.Widget.CommDiag checkdecls
+  lake build
+
+To enable optional documentation again:
+  MATHLIB_NO_CACHE_ON_UPDATE=1 lake -R -Kenv=dev update doc-gen4
+  lake -Kenv=dev build Poly:docs
+  lake -Kenv=dev exe checkdecls .bump-v4.34.1/blueprint-lean-decls
+The declaration list is evidence extracted from blueprint source, retained on
+the remote checkout and in the verification archive. Return to default with
+MATHLIB_NO_CACHE_ON_UPDATE=1 lake -R update before ordinary default work.

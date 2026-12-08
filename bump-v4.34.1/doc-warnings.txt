@@ -1,0 +1,321 @@
+Documentation warning inventory
+
+{
+  "nonfatal_doc_extraction_warning_count": 43,
+  "by_owner": {
+    "Lean core": 32,
+    "Qq": 5,
+    "importGraph": 1,
+    "mathlib": 5
+  },
+  "by_category": {
+    "equation metadata": 41,
+    "declaration information": 2
+  },
+  "poly_extraction_warning_count": 0,
+  "replayed_compiler_warning_count": 25
+}
+
+Each extraction warning below is nonfatal; equation metadata omissions do not mean Lean compilation failed. Two Qq declaration-information warnings indicate absent metadata entries. Source/compiler sorry and #exit warnings are listed separately. No warning suppression or upstream edit performed.
+
+Lean core | Std.Time.DateTime | Std.Time.DateTime.weekOfYear | log line 36
+WARNING: Failed to calculate equational lemmata for Std.Time.DateTime.weekOfYear: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Std.Time.DateTime.PlainDateTime | Std.Time.PlainDateTime.weekday | log line 39
+WARNING: Failed to calculate equational lemmata for Std.Time.PlainDateTime.weekday: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Std.Time.DateTime.PlainDateTime | Std.Time.PlainDateTime.weekYear | log line 42
+WARNING: Failed to calculate equational lemmata for Std.Time.PlainDateTime.weekYear: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Std.Time.DateTime.PlainDateTime | Std.Time.PlainDateTime.weekOfYear | log line 45
+WARNING: Failed to calculate equational lemmata for Std.Time.PlainDateTime.weekOfYear: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lake.Toml.Decode | Lake.Toml.Value.decodeValueArray | log line 49
+WARNING: Failed to calculate equational lemmata for Lake.Toml.Value.decodeValueArray: (deterministic) timeout at `whnf`, maximum number of heartbeats (5000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lake.Toml.Decode | Lake.Toml.Value.decodeDateTime | log line 52
+WARNING: Failed to calculate equational lemmata for Lake.Toml.Value.decodeDateTime: (deterministic) timeout at `whnf`, maximum number of heartbeats (5000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lake.Toml.Decode | Lake.Toml.Value.decodeTable | log line 55
+WARNING: Failed to calculate equational lemmata for Lake.Toml.Value.decodeTable: (deterministic) timeout at `whnf`, maximum number of heartbeats (5000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lake.Util.String | Lake.lowerHexUInt64 | log line 58
+WARNING: Failed to calculate equational lemmata for Lake.lowerHexUInt64: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lake.Toml.Decode | Lake.Toml.Value.decodeBool | log line 61
+WARNING: Failed to calculate equational lemmata for Lake.Toml.Value.decodeBool: (deterministic) timeout at `whnf`, maximum number of heartbeats (5000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lake.Toml.Decode | Lake.Toml.Value.decodeInt | log line 64
+WARNING: Failed to calculate equational lemmata for Lake.Toml.Value.decodeInt: (deterministic) timeout at `whnf`, maximum number of heartbeats (5000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lake.Toml.Decode | Lake.Toml.Value.decodeFloat | log line 67
+WARNING: Failed to calculate equational lemmata for Lake.Toml.Value.decodeFloat: (deterministic) timeout at `whnf`, maximum number of heartbeats (5000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lake.Toml.Decode | Lake.Toml.Value.decodeString | log line 70
+WARNING: Failed to calculate equational lemmata for Lake.Toml.Value.decodeString: (deterministic) timeout at `whnf`, maximum number of heartbeats (5000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lake.Toml.Decode | Lake.Toml.Value.decodeNat | log line 73
+WARNING: Failed to calculate equational lemmata for Lake.Toml.Value.decodeNat: (deterministic) timeout at `whnf`, maximum number of heartbeats (5000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Elab.ElabRules | Lean.Elab.Command.elabElabRulesAux | log line 77
+WARNING: Failed to calculate equational lemmata for Lean.Elab.Command.elabElabRulesAux: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Compiler.LCNF.Basic | Lean.Compiler.LCNF.CodeDecl.collectUsed | log line 80
+WARNING: Failed to calculate equational lemmata for Lean.Compiler.LCNF.CodeDecl.collectUsed: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `simp`, maximum number of heartbeats (5000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Lean core | Lean.Elab.ConfigEval.DeriveEvalTerm | Lean.Elab.ConfigEval.ensureEvalTerm | log line 86
+WARNING: Failed to calculate equational lemmata for Lean.Elab.ConfigEval.ensureEvalTerm: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Meta.HaveTelescope | Lean.Meta.simpHaveTelescope | log line 89
+WARNING: Failed to calculate equational lemmata for Lean.Meta.simpHaveTelescope: failed to generate equational theorem for `Lean.Meta.simpHaveTelescope`
+m : Type → Type
+inst : Monad m
+inst_1 : MonadLiftT Lean.MetaM m
+inst_2 : MonadControlT Lean.MetaM m
+inst_3 : Lean.Meta.MonadSimp m
+e : Lean.Expr
+⊢ (do
+      let info ← liftM (Lean.Meta.getHaveTelescopeInfo e)
+      if (!info.haveInfo.isEmpty) = true then do
+          let __x ← liftM (info.computeFixedUsed true)
+          let r ← Lean.Meta.simpHaveTelescopeAux✝ info __x.fst __x.snd e 0 (Array.mkEmpty info.haveInfo.size)
+          liftM (Lean.Meta.SimpHaveResult.toResult✝ info.level e r true)
+        else
+          panicWithPosWithDecl "Lean.Meta.HaveTelescope" "Lean.Meta.simpHaveTelescope" 456 2
+            ("assertion violation: " ++ "!info.haveInfo.isEmpty\n  ")) =
+    do
+    let info ← liftM (Lean.Meta.getHaveTelescopeInfo e)
+    if (!info.haveInfo.isEmpty) = true then do
+        let __x ← liftM (info.computeFixedUsed false)
+        let r ← Lean.Meta.simpHaveTelescopeAux✝ info __x.fst __x.snd e 0 (Array.mkEmpty info.haveInfo.size)
+        liftM (Lean.Meta.SimpHaveResult.toResult✝ info.level e r true)
+      else
+        panicWithPosWithDecl "Lean.Meta.HaveTelescope" "Lean.Meta.simpHaveTelescope" 456 2
+          ("assertion violation: " ++ "!info.haveInfo.isEmpty\n  ")
+
+Lean core | Lean.Elab.DocString.Builtin | Lean.Doc.leanRole | log line 114
+WARNING: Failed to calculate equational lemmata for Lean.Doc.leanRole: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.PrettyPrinter.Delaborator.SubExpr | Lean.PrettyPrinter.Delaborator.SubExpr.withBoundedAppFnArgs | log line 117
+WARNING: Failed to calculate equational lemmata for Lean.PrettyPrinter.Delaborator.SubExpr.withBoundedAppFnArgs: failed to generate equational theorem for `Lean.PrettyPrinter.Delaborator.SubExpr.withBoundedAppFnArgs`
+  no progress at goal
+  α : Type
+  m : Type → Type
+  inst✝² : Monad m
+  inst✝¹ : MonadReaderOf Lean.SubExpr m
+  inst✝ : MonadWithReaderOf Lean.SubExpr m
+  maxArgs : Nat
+  xf : m α
+  xa : α → m α
+  r : Nat.below maxArgs :=
+    (Nat.brecOn.go maxArgs (Lean.PrettyPrinter.Delaborator.SubExpr.withBoundedAppFnArgs._f xf xa)).2
+  ⊢ (do
+        let __do_lift ← Lean.PrettyPrinter.Delaborator.SubExpr.getExpr
+        (match (motive := (maxArgs : Nat) → Lean.Expr → Nat.rec PUnit (fun n n_ih => m α ×' n_ih) maxArgs → m α)
+              maxArgs, __do_lift with
+            | maxArgs'.succ, fn.app arg => fun x => do
+              let acc ← Lean.PrettyPrinter.Delaborator.SubExpr.withAppFn x.1
+              Lean.PrettyPrinter.Delaborator.SubExpr.withAppArg (xa acc)
+            | x, x_1 => fun x => xf)
+            r) =
+      do
+      let __do_lift ← Lean.PrettyPrinter.Delaborator.SubExpr.getExpr
+      match maxArgs, __do_lift with
+        | maxArgs'.succ, fn.app arg => do
+          let acc ←
+            Lean.PrettyPrinter.Delaborator.SubExpr.withAppFn
+                (Lean.PrettyPrinter.Delaborator.SubExpr.withBoundedAppFnArgs maxArgs' xf xa)
+          Lean.PrettyPrinter.Delaborator.SubExpr.withAppArg (xa acc)
+        | x, x_1 => xf
+
+Lean core | Lean.Elab.ConfigEval.Basic | Lean.Elab.ConfigEval.ConfigItem.throwInvalidOption | log line 147
+WARNING: Failed to calculate equational lemmata for Lean.Elab.ConfigEval.ConfigItem.throwInvalidOption: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Elab.ConfigEval.DeriveEvalExpr | Lean.Elab.ConfigEval.ensureEvalExpr | log line 150
+WARNING: Failed to calculate equational lemmata for Lean.Elab.ConfigEval.ensureEvalExpr: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Elab.Term.TermElabM | Lean.Elab.Term.mkCoe | log line 153
+WARNING: Failed to calculate equational lemmata for Lean.Elab.Term.mkCoe: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Elab.ConfigEval.DeriveEvalExpr | Lean.Elab.ConfigEval.evalMetaEval | log line 156
+WARNING: Failed to calculate equational lemmata for Lean.Elab.ConfigEval.evalMetaEval: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Elab.ConfigEval.Basic | Lean.Elab.ConfigEval.ConfigItem.throwCannotSetOption | log line 159
+WARNING: Failed to calculate equational lemmata for Lean.Elab.ConfigEval.ConfigItem.throwCannotSetOption: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Meta.Tactic.Grind.SimpUtil | Lean.Meta.Grind.pushNot | log line 162
+WARNING: Failed to calculate equational lemmata for Lean.Meta.Grind.pushNot: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Server.Completion.CompletionCollectors | Lean.Server.Completion.dotIdCompletion | log line 165
+WARNING: Failed to calculate equational lemmata for Lean.Server.Completion.dotIdCompletion: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Syntax | Lean.Syntax.asNode | log line 168
+WARNING: Failed to calculate equational lemmata for Lean.Syntax.asNode: (deterministic) timeout at `whnf`, maximum number of heartbeats (5000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Server.CodeActions.Provider | Lean.CodeAction.holeCodeActionProvider | log line 171
+WARNING: Failed to calculate equational lemmata for Lean.CodeAction.holeCodeActionProvider: failed to generate equality theorems for `match` expression `_private.Lean.Server.CodeActions.Provider.0.Lean.CodeAction.holeCodeActionProvider.match_7`
+case isTrue
+motive✝ : Array (Lean.Elab.ContextInfo × Lean.Elab.TermInfo) → Sort u_1
+x✝¹ : Array (Lean.Elab.ContextInfo × Lean.Elab.TermInfo)
+h_1✝ : (ctx : Lean.Elab.ContextInfo) → (info : Lean.Elab.TermInfo) → motive✝ #[(ctx, info)]
+h_2✝ : (x : Array (Lean.Elab.ContextInfo × Lean.Elab.TermInfo)) → motive✝ x
+x✝ : ∀ (ctx : Lean.Elab.ContextInfo) (info : Lean.Elab.TermInfo), x✝¹ = #[(ctx, info)] → False
+h✝ : x✝¹.size = 1
+⊢ (⋯ ▸ fun h => ⋯ ▸ Prod.casesOn (x✝¹.getLit 0 ⋯ ⋯) fun fst snd => h_1✝ fst snd) ⋯ = h_2✝ x✝¹
+
+Lean core | Lean.Elab.Tactic.Grind.Main | Lean.Elab.Tactic.evalGrindCore | log line 180
+WARNING: Failed to calculate equational lemmata for Lean.Elab.Tactic.evalGrindCore: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Meta.Tactic.TryThis | Lean.Meta.Tactic.TryThis.addRewriteSuggestion | log line 183
+WARNING: Failed to calculate equational lemmata for Lean.Meta.Tactic.TryThis.addRewriteSuggestion: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Level | Lean.Level.collectMVars | log line 186
+WARNING: Failed to calculate equational lemmata for Lean.Level.collectMVars: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Lean core | Lean.Elab.ConfigEval.DeriveEvalExpr | Lean.Elab.ConfigEval.deriveEvalExprUsingMetaEval | log line 189
+WARNING: Failed to calculate equational lemmata for Lean.Elab.ConfigEval.deriveEvalExprUsingMetaEval: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+Qq | Qq.MatchImpl | Qq.Impl.mkIsDefEqResult | log line 438
+WARNING: Failed to calculate equational lemmata for Qq.Impl.mkIsDefEqResult: failed
+
+Qq | Qq.MatchImpl | Qq.Impl.mkLambdaQ | log line 439
+WARNING: Failed to obtain information for: Qq.Impl.mkLambdaQ: failed
+
+Qq | Qq.Match | Qq.Impl.makeMatchCode | log line 456
+WARNING: Failed to calculate equational lemmata for Qq.Impl.makeMatchCode: failed
+
+Qq | Qq.Match | Qq.Impl.withLetHave | log line 457
+WARNING: Failed to obtain information for: Qq.Impl.withLetHave: failed
+
+Qq | Qq.Match | Qq.Impl.mkQqLets | log line 458
+WARNING: Failed to calculate equational lemmata for Qq.Impl.mkQqLets: failed
+
+importGraph | ImportGraph.Tools.FindHome | Lean.Name.findHome | log line 496
+WARNING: Failed to calculate equational lemmata for Lean.Name.findHome: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+mathlib | Mathlib.Tactic.MkIffOfInductiveProp | Mathlib.Tactic.MkIff.nCasesSum | log line 667
+WARNING: Failed to calculate equational lemmata for Mathlib.Tactic.MkIff.nCasesSum: failed to generate equational theorem for `Mathlib.Tactic.MkIff.nCasesSum`
+  failed to generate equality theorems for `match` expression `_private.Mathlib.Tactic.MkIffOfInductiveProp.0.Mathlib.Tactic.MkIff.nCasesSum.match_4`
+  case isTrue
+  motive✝ : Array Lean.Meta.CasesSubgoal → Sort u_1
+  x✝¹ : Array Lean.Meta.CasesSubgoal
+  h_1✝ : (sg1 sg2 : Lean.Meta.CasesSubgoal) → motive✝ #[sg1, sg2]
+  h_2✝ : (x : Array Lean.Meta.CasesSubgoal) → motive✝ x
+  x✝ : ∀ (sg1 sg2 : Lean.Meta.CasesSubgoal), x✝¹ = #[sg1, sg2] → False
+  h✝ : x✝¹.size = 2
+  ⊢ (⋯ ▸ fun h => ⋯ ▸ h_1✝ (x✝¹.getLit 0 ⋯ ⋯) (x✝¹.getLit 1 ⋯ ⋯)) ⋯ = h_2✝ x✝¹
+
+mathlib | Mathlib.Tactic.MkIffOfInductiveProp | Mathlib.Tactic.MkIff.nCasesProd | log line 677
+WARNING: Failed to calculate equational lemmata for Mathlib.Tactic.MkIff.nCasesProd: failed to generate equational theorem for `Mathlib.Tactic.MkIff.nCasesProd`
+  failed to generate equality theorems for `match` expression `_private.Mathlib.Tactic.MkIffOfInductiveProp.0.Mathlib.Tactic.MkIff.nCasesProd.match_5`
+  case isTrue
+  motive✝ : Array Lean.Meta.CasesSubgoal → Sort u_1
+  x✝¹ : Array Lean.Meta.CasesSubgoal
+  h_1✝ : (sg : Lean.Meta.CasesSubgoal) → motive✝ #[sg]
+  h_2✝ : (x : Array Lean.Meta.CasesSubgoal) → motive✝ x
+  x✝ : ∀ (sg : Lean.Meta.CasesSubgoal), x✝¹ = #[sg] → False
+  h✝ : x✝¹.size = 1
+  ⊢ (⋯ ▸ fun h => ⋯ ▸ h_1✝ (x✝¹.getLit 0 ⋯ ⋯)) ⋯ = h_2✝ x✝¹
+
+mathlib | Mathlib.Tactic.ErwQuestion | Mathlib.Tactic.Erw?.logDiffs | log line 778
+WARNING: Failed to calculate equational lemmata for Mathlib.Tactic.Erw?.logDiffs: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+mathlib | Mathlib.Tactic.CategoryTheory.Coherence.Normalize | Mathlib.Tactic.BicategoryLike.eval | log line 799
+WARNING: Failed to calculate equational lemmata for Mathlib.Tactic.BicategoryLike.eval: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)
+
+mathlib | Mathlib.Data.Fin.VecNotation | PiFin.toExpr | log line 1026
+WARNING: Failed to calculate equational lemmata for PiFin.toExpr: failed
+
+Replayed compiler warnings:
+5: warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:114:6: declaration uses `sorry`
+6: warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:126:4: declaration uses `sorry`
+7: warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:152:4: declaration uses `sorry`
+9: warning: Poly/Type/Univariate.lean:144:4: declaration uses `sorry`
+10: warning: Poly/Type/Univariate.lean:236:0: declaration uses `sorry`
+12: warning: Poly/ForMathlib/CategoryTheory/PartialProduct.lean:126:4: declaration uses `sorry`
+14: warning: Poly/UvPoly/Basic.lean:64:4: declaration uses `sorry`
+15: warning: Poly/UvPoly/Basic.lean:66:4: declaration uses `sorry`
+16: warning: Poly/UvPoly/Basic.lean:70:4: declaration uses `sorry`
+17: warning: Poly/UvPoly/Basic.lean:101:4: declaration uses `sorry`
+18: warning: Poly/UvPoly/Basic.lean:217:4: declaration uses `sorry`
+19: warning: Poly/UvPoly/Basic.lean:241:10: declaration uses `sorry`
+20: warning: Poly/UvPoly/Basic.lean:236:0: declaration uses `sorry`
+21: warning: Poly/UvPoly/Basic.lean:249:4: declaration uses `sorry`
+22: warning: Poly/UvPoly/Basic.lean:262:4: declaration uses `sorry`
+23: warning: Poly/UvPoly/Basic.lean:261:2: declaration uses `sorry`
+24: warning: Poly/UvPoly/Basic.lean:261:2: declaration uses `sorry`
+25: warning: Poly/UvPoly/Basic.lean:379:4: declaration uses `sorry`
+26: warning: Poly/UvPoly/Basic.lean:384:9: declaration uses `sorry`
+28: warning: Poly/MvPoly/Basic.lean:55:0: declaration uses `sorry`
+29: warning: Poly/MvPoly/Basic.lean:63:0: declaration uses `sorry`
+30: warning: Poly/MvPoly/Basic.lean:79:4: declaration uses `sorry`
+31: warning: Poly/MvPoly/Basic.lean:88:4: declaration uses `sorry`
+32: warning: Poly/MvPoly/Basic.lean:107:4: declaration uses `sorry`
+33: warning: Poly/MvPoly/Basic.lean:221:0: using 'exit' to interrupt Lean

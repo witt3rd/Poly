@@ -1,0 +1,28 @@
+Beck-Chevalley repair for Lean v4.34.1
+
+Scope: only Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/BeckChevalley.lean changed by this repair.
+Baseline: aee7df5576a9d996407731c1dffa3b9ccd5be67f.
+
+POLY CHANGES
+- Qualified the open Functor namespace to remove an ambiguity warning.
+- Wrapped the unchanged mapIsoSquare.hom and mapForget.inv natural transformations explicitly in TwoSquare.mk before passing them to mateEquiv. This avoids implicit-transparency mismatch at the TwoSquare boundary.
+- isCartesian_pullbackForgetTwoSquare retains its original cartesianness proof with one declaration-local `set_option backward.isDefEq.respectTransparency.types false in`. This is necessary for iso instance synthesis through the wrapped TwoSquare.natTrans expression; no global option/diagnostic disabling was added.
+- Replaced two failed aesop CommSq proofs in pullback.map_isIso_of_pullback_right_of_comm_cube with the defining pullback lift projection equations.
+- Indented the continued `(sq : CommSq h f g k) (A : Over Y)` variable binder. Lean v4.34.1 had treated the old zero-indent line as an unexpected command, causing sq to resolve to the unrelated square lemma and producing a cascade of erroneous parameter errors.
+- pullbackMapTwoSquare_app explicitly proves its Over morphism side condition by pullback projection simplification; expands the same mate formula; and proves underlying pullback-map equality by pullback.hom_ext and lift projection laws, including lift_fst_assoc. Statement and mapping data are preserved.
+
+VERIFICATION
+Environment: ELAN_HOME=/data/user_data/shivansg/Poly/.bump-v4.34.1/elan; PATH=/home/shivansg/.elan/bin:$PATH.
+Command: lake -Kenv=dev build Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley
+Initial compiler feedback: beck-chevalley-initial-build.log (exit 1).
+Repair iterations: beck-chevalley-repair-build-1.log through -6.log.
+Final: beck-chevalley-repair-build-6.log, exit 0, Build completed successfully (968 jobs), no warnings.
+No new proof holes or axioms; comments/strings stripped before source-token audit:
+baseline={'sorry': 0, 'admit': 0, 'axiom': 0}, final={'sorry': 0, 'admit': 0, 'axiom': 0}
+
+WORKFLOW CHANGES / EVIDENCE / RESULTS
+1. Declaration-level repair initially appeared to need changes across many downstream Beck-Chevalley instances. Initial feedback showed a parser error before them at the continued variable binder. Repairing that command restored the intended section variables and removed the cascade, leaving actual independent proof failures.
+2. Direct simp on pullback lift composites did not close a first-projection goal because composition was right-associated. The missing rule was lift_fst_assoc, not a new mathematical lemma. An independent read-only helper verified the rule in a scratch copy. Final focused build confirms the repair.
+3. A scoped types-transparency option was experimentally added to the component theorem (build-5) and had no effect on its remaining projection failure; it was removed before the successful final build. Only the option needed by isCartesian_pullbackForgetTwoSquare remains. The helper independently removed that option in scratch and reproduced the failure; see beck-review-scratch log artifacts.
+
+Artifacts: beck-chevalley-repair.txt, beck-chevalley-repair.patch, beck-chevalley-initial-build.log, beck-chevalley-repair-build-{1..6}.log. Helper scratch evidence is separate and was not integrated as production source.

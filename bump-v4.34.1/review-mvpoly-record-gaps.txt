@@ -1,0 +1,20 @@
+Independent MvPoly / remaining record review
+
+MvPoly/Basic diff: only open CategoryTheory.Functor qualification; no declaration, data, proof, assumption, conclusion, hole or elaboration-boundary change. This resolves the warning by choosing the namespace Lean already selected.
+SHA256: 6e4f69f1dbed8a99ed2a985f7b0ed76d185555708fac73d6e2dfd2fcabc74de2
+Exact source after replacing qualified open with original matches HEAD: True
+HEAD tokens: {"sorry": [60, 63, 84, 93, 113, 114, 115, 117, 118, 119, 244], "admit": [], "axiom": []}
+Working tokens: {"sorry": [60, 63, 84, 93, 113, 114, 115, 117, 118, 119, 244], "admit": [], "axiom": []}
+
+Other source review coverage: second-repairs review covers ten early repair files; review-partialproduct-sections covers completed Sections; review-lccc covers Basic/BeckChevalley/Distributivity. UvPoly is still evolving and requires a final snapshot review after worker completion.
+
+Configuration/readme review: lean-toolchain and dependency pins target v4.34.1; checkdecls is a relative source dependency with retained license and explicit provenance; .gitignore exception permits its empty manifest to be included. README replaces stale Lean4.18 proof-verification claim with accurate Lean4.34.1 build wording. These do not modify mathematical assumptions. Root lake-manifest remains an exact generated dev dependency snapshot, with docgen revisions in docgen-summary.json.
+
+Required final distinctions:
+- Full Poly default build covers 22 root-import-closure modules, not every tracked Lean source file. Sixteen modules lie outside closure: UPFan and Widget, plus fourteen archived/old/notes modules. Say which auxiliary targets actually ran.
+- Source hole total for root closure includes one hole beyond existing MvPoly #exit line221. MvPoly has10 explicit pre-exit sorry tokens in5 warning-bearing declarations, plus one unelaborated suffix sorry. A successful build does not verify the suffix.
+- Whole-source tokens, direct warning-bearing declarations, and exported declarations transitively depending on sorryAx are different quantities. Final report should state each count with scope.
+- Documentation generation imports the same compiled module environment; it does not validate trailing #exit text or absent imports. Seven blueprint names can still all exist despite other proof holes.
+- Final hashes must be compared against recorded review snapshots; changed Uv source and eventual final warning inventory need fresh review.
+- checkdecls tests name existence only; successful name checks are not proof-completeness checks.
+- LaTeX/web blueprint/Jekyll publishing stack remains untested; no installation or deployment authorized by current role.

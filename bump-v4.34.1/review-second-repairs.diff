@@ -1,0 +1,693 @@
+diff --git a/Poly/Bifunctor/Basic.lean b/Poly/Bifunctor/Basic.lean
+index 17503a9..976ad57 100644
+--- a/Poly/Bifunctor/Basic.lean
++++ b/Poly/Bifunctor/Basic.lean
+@@ -39,8 +39,11 @@ theorem comp₂_comp {𝒞' : Type*} [Category 𝒞']
+ def comp₂_iso {F₁ F₂ : 𝒟' ⥤ 𝒟} {P₁ P₂ : 𝒞 ⥤ 𝒟 ⥤ ℰ}
+     (i : F₁ ≅ F₂) (j : P₁ ≅ P₂) : F₁ ⋙₂ P₁ ≅ F₂ ⋙₂ P₂ :=
+   NatIso.ofComponents₂ (fun C D => (j.app C).app (F₁.obj D) ≪≫ (P₂.obj C).mapIso (i.app D))
+-    (fun _ _ => by simp [NatTrans.naturality_app_assoc])
++    (fun _ _ => by
++      dsimp [comp₂]
++      simp [NatTrans.naturality_app_assoc])
+     (fun C f => by
++      dsimp [comp₂]
+       have := congr_arg (P₂.obj C).map (i.hom.naturality f)
+       simp only [map_comp] at this
+       simp [this])
+@@ -70,12 +73,12 @@ theorem comp₂_naturality₂_left (F : 𝒟 ⥤ 𝒞) (P : 𝒞ᵒᵖ ⥤ 𝒟
+     (i : F ⋙₂ coyoneda (C := 𝒞) ⟶ P) (X Y : 𝒞) (Z : 𝒟) (f : X ⟶ Y) (g : Y ⟶ F.obj Z) :
+     -- The `op`s really are a pain. Why can't they be definitional like in Lean 3 :(
+     (i.app <| .op X).app Z (f ≫ g) = (P.map f.op).app Z ((i.app <| .op Y).app Z g) := by
+-  simp [← FunctorToTypes.naturality₂_left]
++  exact FunctorToTypes.naturality₂_left _ _ i f.op g
+ 
+ theorem comp₂_naturality₂_right (F : 𝒟 ⥤ 𝒞) (P : 𝒞ᵒᵖ ⥤ 𝒟 ⥤ Type v)
+     (i : F ⋙₂ coyoneda (C := 𝒞) ⟶ P) (X : 𝒞) (Y Z : 𝒟) (f : X ⟶ F.obj Y) (g : Y ⟶ Z) :
+     (i.app <| .op X).app Z (f ≫ F.map g) = (P.obj <| .op X).map g ((i.app <| .op X).app Y f) := by
+-  simp [← FunctorToTypes.naturality₂_right]
++  exact FunctorToTypes.naturality₂_right _ _ i g f
+ 
+ end coyoneda
+ 
+@@ -87,8 +90,14 @@ variable {𝒟 : Type*} [Category 𝒟]
+ def coyoneda_iso {F : 𝒞 ⥤ 𝒟} {G : 𝒟 ⥤ 𝒞} (A : F ⊣ G) :
+     F.op ⋙ coyoneda (C := 𝒟) ≅ G ⋙₂ coyoneda (C := 𝒞) :=
+   NatIso.ofComponents₂ (fun C D => Equiv.toIso <| A.homEquiv C.unop D)
+-    (fun _ _ => by ext : 1; simp [A.homEquiv_naturality_left])
+-    (fun _ _ => by ext : 1; simp [A.homEquiv_naturality_right])
++    (fun _ f => by
++      apply ConcreteCategory.hom_ext
++      intro g
++      exact A.homEquiv_naturality_left f.unop g)
++    (fun _ f => by
++      apply ConcreteCategory.hom_ext
++      intro g
++      exact A.homEquiv_naturality_right g f)
+ 
+ end Adjunction
+ end CategoryTheory
+diff --git a/Poly/Bifunctor/Sigma.lean b/Poly/Bifunctor/Sigma.lean
+index d453d2d..70e372f 100644
+--- a/Poly/Bifunctor/Sigma.lean
++++ b/Poly/Bifunctor/Sigma.lean
+@@ -45,20 +45,22 @@ a functor `F'` s.t. `F'.Elements ≅ F.Elements × 𝒟`; very awkward.
+ - known concrete instances are `𝒟 ∈ {Type, Cat, Grpd}` -/
+ def Sigma {F : 𝒞 ⥤ Type w} (G : F.Elements ⥤ 𝒟 ⥤ Type v) : 𝒞 ⥤ 𝒟 ⥤ Type (max w v) := by
+   refine curry.obj {
+-    obj := fun (C, D) => (a : F.obj C) × (G.obj ⟨C, a⟩).obj D
+-    map := fun (f, g) ⟨a, b⟩ =>
+-      ⟨F.map f a, (G.map ⟨f, rfl⟩).app _ ((G.obj ⟨_, a⟩).map g b)⟩
++    obj := fun (C, D) => (a : F.obj C) × (G.obj (F.elementsMk C a)).obj D
++    map := fun fg => TypeCat.ofHom fun ⟨a, b⟩ =>
++      ⟨F.map fg.1 a, (G.map ⟨fg.1, rfl⟩).app _ ((G.obj (F.elementsMk _ a)).map fg.2 b)⟩
+     map_id := ?_
+     map_comp := ?_
+   } <;> {
+     intros
+-    ext ⟨a, b⟩ : 1
+-    dsimp
++    apply ConcreteCategory.hom_ext
++    rintro ⟨a, b⟩
++    dsimp +instances
+     congr! 1 with h
+     . simp
+-    . rw! [h]; simp [FunctorToTypes.naturality]
++    . rw! [h]; simp [NatTrans.naturality_apply]
+   }
+ 
++set_option backward.isDefEq.respectTransparency.types false in
+ def Sigma.isoCongrLeft {F₁ F₂ : 𝒞 ⥤ Type w}
+     /- Q: What kind of map `F₂.Elements ⥤ F₁.Elements`
+     could `NatTrans.mapElements i.hom` generalize to?
+@@ -69,38 +71,42 @@ def Sigma.isoCongrLeft {F₁ F₂ : 𝒞 ⥤ Type w}
+   refine NatIso.ofComponents₂
+     (fun C D => Equiv.toIso {
+       toFun := fun ⟨a, b⟩ => ⟨i.hom.app C a, b⟩
+-      invFun := fun ⟨a, b⟩ => ⟨i.inv.app C a, cast (by simp) b⟩
+-      left_inv := fun ⟨_, _⟩ => by simp
+-      right_inv := fun ⟨_, _⟩ => by simp
++      invFun := fun ⟨a, b⟩ => ⟨i.inv.app C a, cast (by simp [NatTrans.mapElements]) b⟩
++      left_inv := fun ⟨_, _⟩ => by simp [Sigma, NatTrans.mapElements]
++      right_inv := fun ⟨_, _⟩ => by simp [Sigma]
+     }) ?_ ?_ <;> {
+       intros
+-      ext : 1
+-      dsimp
++      apply ConcreteCategory.hom_ext
++      rintro ⟨a, b⟩
++      dsimp +instances [Sigma, Equiv.toIso]
+       apply have h := ?_; Sigma.ext h ?_
+-      . simp [FunctorToTypes.naturality]
+-      . dsimp [Sigma] at h ⊢
++      . simp [NatTrans.naturality_apply]
++      . dsimp +instances [Sigma] at h ⊢
+         rw! [← h]
+         simp [NatTrans.mapElements]
+     }
+ 
++set_option backward.isDefEq.respectTransparency.types false in
+ def Sigma.isoCongrRight {F : 𝒞 ⥤ Type w} {G₁ G₂ : F.Elements ⥤ 𝒟 ⥤ Type v} (i : G₁ ≅ G₂) :
+     Sigma G₁ ≅ Sigma G₂ := by
+   refine NatIso.ofComponents₂
+     (fun C D => Equiv.toIso {
+-      toFun := fun ⟨a, b⟩ => ⟨a, (i.hom.app ⟨C, a⟩).app D b⟩
+-      invFun := fun ⟨a, b⟩ => ⟨a, (i.inv.app ⟨C, a⟩).app D b⟩
+-      left_inv := fun ⟨_, _⟩ => by simp
+-      right_inv := fun ⟨_, _⟩ => by simp
++      toFun := fun ⟨a, b⟩ => ⟨a, (i.hom.app (F.elementsMk C a)).app D b⟩
++      invFun := fun ⟨a, b⟩ => ⟨a, (i.inv.app (F.elementsMk C a)).app D b⟩
++      left_inv := fun ⟨_, _⟩ => by simp [Sigma]
++      right_inv := fun ⟨_, _⟩ => by simp [Sigma]
+     }) ?_ ?_ <;> {
+       intros
+-      ext : 1
+-      dsimp
++      apply ConcreteCategory.hom_ext
++      rintro ⟨a, b⟩
++      dsimp +instances [Sigma, Equiv.toIso]
+       apply have h := ?_; Sigma.ext h ?_
+       . simp
+-      . dsimp [Sigma] at h ⊢
+-        simp [FunctorToTypes.naturality₂_left, FunctorToTypes.naturality₂_right]
++      . dsimp +instances [Sigma] at h ⊢
++        simp [FunctorToTypes.naturality₂_left]
+     }
+ 
++set_option backward.isDefEq.respectTransparency false in
+ theorem comp₂_Sigma {𝒟' : Type*} [Category 𝒟']
+     {F : 𝒞 ⥤ Type w} (G : 𝒟' ⥤ 𝒟) (P : F.Elements ⥤ 𝒟 ⥤ Type v) :
+     G ⋙₂ Sigma P = Sigma (G ⋙₂ P) := by
+@@ -110,12 +116,15 @@ theorem comp₂_Sigma {𝒟' : Type*} [Category 𝒟']
+     . intro; simp
+     . intros
+       apply heq_of_eq
+-      ext : 1
+-      apply Sigma.ext <;> simp
++      apply ConcreteCategory.hom_ext
++      intro x
++      apply Sigma.ext <;> simp [comp₂, Sigma]
+   . intros
+     apply heq_of_eq
+-    ext : 3
+-    apply Sigma.ext <;> simp
++    ext D : 2
++    apply ConcreteCategory.hom_ext
++    intro x
++    apply Sigma.ext <;> simp [comp₂, Sigma]
+ 
+ end CategoryTheory.Functor
+ 
+@@ -133,41 +142,60 @@ def equiv_Sigma {A : 𝒞} (X : 𝒞) (U : Over A) : (X ⟶ U.left) ≃ (b : X 
+   invFun p := p.snd.left
+   left_inv _ := by simp
+   right_inv := fun _ => by
+-    dsimp; congr! 1 with h
++    dsimp +instances; congr! 1 with h
+     . simp
+     . rw! [h]; simp
+ 
+ @[simps]
+ def equivalence_Elements (A : 𝒞) : (yoneda.obj A).Elements ≌ (Over A)ᵒᵖ where
+   functor := {
+-    obj := fun x => .op <| Over.mk x.snd
+-    map := fun f => .op <| Over.homMk f.val.unop (by simpa using f.property)
++    obj := fun x => .op <| Over.mk x.val
++    map := fun f => .op <| Over.homMk f.hom.unop (by simpa using f.map_val)
+   }
+   inverse := {
+-    obj := fun U => ⟨.op U.unop.left, U.unop.hom⟩
++    obj := fun U => (yoneda.obj A).elementsMk (.op U.unop.left) U.unop.hom
+     map := fun f => ⟨.op f.unop.left, by simp⟩
+   }
+-  unitIso := NatIso.ofComponents Iso.refl (by simp)
++  unitIso := NatIso.ofComponents Iso.refl (by intro X Y f; simp; rfl)
+   counitIso := NatIso.ofComponents Iso.refl
+     -- TODO: `simp` fails to unify `id_comp`/`comp_id`
+     (fun f => by simp [Category.comp_id f, Category.id_comp f])
+ 
++set_option backward.isDefEq.respectTransparency.types false in
+ /-- For `X ∈ 𝒞` and `f ∈ 𝒞/A`, `𝒞(X, Over.forget f) ≅ Σ(g: X ⟶ A), 𝒞/A(g, f)`. -/
+ def forget_iso_Sigma (A : 𝒞) :
+     Over.forget A ⋙₂ coyoneda (C := 𝒞) ≅
+     Functor.Sigma ((equivalence_Elements A).functor ⋙ coyoneda (C := Over A)) := by
+   refine NatIso.ofComponents₂ (fun X U => Equiv.toIso <| equiv_Sigma X.unop U) ?_ ?_
+   . intros X Y U f
+-    ext : 1
+-    dsimp
++    apply ConcreteCategory.hom_ext
++    intro g
++    change X.unop ⟶ U.left at g
++    dsimp +instances [Functor.comp₂, Functor.Sigma]
++    simp only [Equiv.toIso_hom_hom_apply]
++    change (⟨(f.unop ≫ g) ≫ U.hom, Over.homMk (f.unop ≫ g) rfl⟩ :
++      (b : Y.unop ⟶ A) × (Over.mk b ⟶ U)) =
++      ⟨f.unop ≫ (g ≫ U.hom),
++        (Over.homMk f.unop rfl :
++          Over.mk (f.unop ≫ (g ≫ U.hom)) ⟶ Over.mk (g ≫ U.hom)) ≫
++        Over.homMk g rfl ≫ 𝟙 U⟩
+     apply have h := ?_; Sigma.ext h ?_
+     . simp
+     . dsimp at h ⊢
+       rw! [h]
+       simp
+   . intros X Y U f
+-    ext : 1
+-    dsimp
++    apply ConcreteCategory.hom_ext
++    intro g
++    change U.unop ⟶ X.left at g
++    dsimp +instances [Functor.comp₂, Functor.Sigma]
++    simp only [Equiv.toIso_hom_hom_apply]
++    change (⟨(g ≫ f.left) ≫ Y.hom, Over.homMk (g ≫ f.left) rfl⟩ :
++      (b : U.unop ⟶ A) × (Over.mk b ⟶ Y)) =
++      ⟨𝟙 U.unop ≫ (g ≫ X.hom),
++        (Over.homMk (𝟙 U.unop) rfl :
++          Over.mk (𝟙 U.unop ≫ (g ≫ X.hom)) ⟶ Over.mk (g ≫ X.hom)) ≫
++        Over.homMk g rfl ≫ f⟩
+     apply have h := ?_; Sigma.ext h ?_
+     . simp
+     . dsimp at h ⊢
+diff --git a/Poly/ForMathlib/CategoryTheory/Comma/Over/Pullback.lean b/Poly/ForMathlib/CategoryTheory/Comma/Over/Pullback.lean
+index d5569d6..8ec5e03 100644
+--- a/Poly/ForMathlib/CategoryTheory/Comma/Over/Pullback.lean
++++ b/Poly/ForMathlib/CategoryTheory/Comma/Over/Pullback.lean
+@@ -32,9 +32,13 @@ theorem isCartesian_mapPullbackAdj_counit [HasPullbacks C] {X Y : C} (f : X ⟶
+     (h₁₂ := Over.homMk (V := Over.mk f) (pullback.snd B.hom f) <| by simp)
+     (v₁₃ := Over.mkIdTerminal.from _)
+     (h₂₂ := Over.mkIdTerminal.from _)
+-  case p => ext; simp
++  case p =>
++    ext
++    simp
++    exact pullback.lift_fst ..
+   . apply (Over.forget Y).reflect_isPullback
+     convert (IsPullback.of_hasPullback A.hom f).flip using 1 <;> simp
++    exact pullback.lift_snd ..
+   . apply (Over.forget Y).reflect_isPullback
+     convert (IsPullback.of_hasPullback B.hom f).flip using 1 <;> simp
+ 
+@@ -102,7 +106,7 @@ end Reindex
+ 
+ section BinaryProduct
+ 
+-open Sigma Reindex
++open Over.Sigma Reindex
+ 
+ variable [HasFiniteWidePullbacks C] {X : C}
+ 
+@@ -113,13 +117,21 @@ def isBinaryProductSigmaReindex (Y Z : Over X) :
+   · intro s
+     fapply Over.homMk
+     · exact pullback.lift (s.π.app ⟨.right⟩).left (s.π.app ⟨ .left ⟩).left (by aesop)
+-    · aesop
+-  · rintro s ⟨⟨l⟩|⟨r⟩⟩ <;> apply Over.OverMorphism.ext <;> simp [Reindex.sndProj]
++    · change pullback.lift _ _ _ ≫ pullback.snd Z.hom Y.hom ≫ Y.hom = s.pt.hom
++      rw [pullback.lift_snd_assoc]
++      exact Over.w _
++  · rintro s ⟨⟨l⟩|⟨r⟩⟩ <;> apply Over.OverMorphism.ext
++    · exact pullback.lift_snd ..
++    · exact pullback.lift_fst ..
+   · intro s m h
+     apply Over.OverMorphism.ext
+-    apply pullback.hom_ext <;> simp
+-    · exact congr_arg CommaMorphism.left (h ⟨ .right⟩)
+-    · exact congr_arg CommaMorphism.left (h ⟨ .left ⟩)
++    apply pullback.hom_ext
++    · change m.left ≫ pullback.fst Z.hom Y.hom = pullback.lift _ _ _ ≫ pullback.fst _ _
++      rw [pullback.lift_fst]
++      exact congr_arg CommaMorphism.left (h ⟨ .right⟩)
++    · change m.left ≫ pullback.snd Z.hom Y.hom = pullback.lift _ _ _ ≫ pullback.snd _ _
++      rw [pullback.lift_snd]
++      exact congr_arg CommaMorphism.left (h ⟨ .left ⟩)
+ 
+ /-- The object `(Sigma Y) (Reindex Y Z)` is isomorphic to the binary product `Y × Z`
+ in `Over X`. -/
+@@ -150,7 +162,7 @@ end Over
+ 
+ section TensorLeft
+ 
+-open Over Functor
++open Over CategoryTheory.Functor
+ 
+ variable [HasFiniteWidePullbacks C] {X : C}
+ 
+@@ -160,19 +172,32 @@ def Over.sigmaReindexNatIsoTensorLeft (Y : Over X) :
+     (pullback Y.hom) ⋙ (map Y.hom) ≅ tensorLeft Y := by
+   fapply NatIso.ofComponents
+   · intro Z
+-    simp only [const_obj_obj, Functor.id_obj, comp_obj, Over.pullback]
+     exact sigmaReindexIsoProd Y Z
+   · intro Z Z' f
+-    dsimp
+-    ext1 <;> simp_rw [assoc]
+-    · rw [whiskerLeft_fst]
+-      iterate rw [sigmaReindexIsoProd_hom_comp_fst]
+-      ext
++    have hm : Y ◁ f = Limits.prod.map (𝟙 Y) f := by
++      ext1
++      · simp only [whiskerLeft_fst]
++        exact (Category.comp_id _).symm.trans (Limits.prod.map_fst (𝟙 Y) f).symm
++      · simp only [whiskerLeft_snd]
++        exact (Limits.prod.map_snd (𝟙 Y) f).symm
++    change (map Y.hom).map ((pullback Y.hom).map f) ≫ (sigmaReindexIsoProd Y Z').hom =
++      (sigmaReindexIsoProd Y Z).hom ≫ Y ◁ f
++    rw [hm]
++    change (map Y.hom).map ((pullback Y.hom).map f) ≫ (sigmaReindexIsoProd Y Z').hom =
++      (sigmaReindexIsoProd Y Z).hom ≫ Limits.prod.map (𝟙 Y) f
++    have hf (Z : Over X) : (sigmaReindexIsoProd Y Z).hom ≫ Limits.prod.fst =
++        Reindex.fstProj Y Z := sigmaReindexIsoProd_hom_comp_fst
++    have hs (Z : Over X) : (sigmaReindexIsoProd Y Z).hom ≫ Limits.prod.snd =
++        Reindex.sndProj Y Z := sigmaReindexIsoProd_hom_comp_snd
++    apply Limits.prod.hom_ext
++    · simp only [assoc, hf, Limits.prod.map_fst, Category.comp_id]
++      apply Over.OverMorphism.ext
+       simp
+-    · rw [whiskerLeft_snd]
+-      iterate rw [sigmaReindexIsoProd_hom_comp_snd, ← assoc, sigmaReindexIsoProd_hom_comp_snd]
+-      ext
++      exact pullback.lift_snd ..
++    · rw [assoc, hs, assoc, Limits.prod.map_snd, ← assoc, hs]
++      apply Over.OverMorphism.ext
+       simp [Reindex.sndProj]
++      exact pullback.lift_fst ..
+ 
+ lemma Over.sigmaReindexNatIsoTensorLeft_hom_app
+     {Y : Over X} (Z : Over X) :
+@@ -192,8 +217,15 @@ def Functor.toOverTerminal [HasTerminal C] : C ⥤ Over (⊤_ C) where
+ /-- The slice category over the terminal object is equivalent to the original category. -/
+ def equivOverTerminal [HasTerminal C] : Over (⊤_ C) ≌ C :=
+   CategoryTheory.Equivalence.mk (Over.forget _) (Functor.toOverTerminal C)
+-    (NatIso.ofComponents (fun X => Over.isoMk (Iso.refl _)))
+-    (NatIso.ofComponents (fun X => Iso.refl _))
++    (NatIso.ofComponents (fun X => Over.isoMk (Iso.refl _)) (by
++      intro X Y f
++      ext
++      change f.left ≫ 𝟙 _ = 𝟙 _ ≫ f.left
++      simp))
++    (NatIso.ofComponents (fun X => Iso.refl _) (by
++      intro X Y f
++      change f ≫ 𝟙 _ = 𝟙 _ ≫ f
++      simp))
+ 
+ namespace Over
+ 
+@@ -201,9 +233,17 @@ open CartesianMonoidalCategory
+ 
+ variable {C}
+ 
++private theorem star_obj_hom_eq_fst [HasBinaryProducts C] (I X : C) :
++    ((star I).obj X).hom = prod.fst :=
++  prod.lift_fst ..
++
+ lemma star_map [HasBinaryProducts C] {X : C} {Y Z : C} (f : Y ⟶ Z) :
+-    (star X).map f = Over.homMk (prod.map (𝟙 X) f) (by aesop) := by
+-  simp [star]
++    (star X).map f = Over.homMk (prod.map (𝟙 X) f) (by
++      change prod.map (𝟙 X) f ≫ ((star X).obj Z).hom = ((star X).obj Y).hom
++      rw [star_obj_hom_eq_fst, star_obj_hom_eq_fst]
++      exact (prod.map_fst _ _).trans (Category.comp_id _)) := by
++  apply Over.OverMorphism.ext
++  exact star_map_left X f
+ 
+ /-- Note that the binary products assumption is necessary: the existence of a right adjoint to
+ `Over.forget X` is equivalent to the existence of each binary product `X ⨯ -`.
+@@ -227,7 +267,10 @@ def starForgetIsoTensorLeft [HasFiniteLimits C] (X : C) :
+   · intro Z
+     exact Iso.refl _
+   · intro Z Z' f
+-    simp [whiskerLeftProdMapId]
++    change prod.map (𝟙 X) f ≫ 𝟙 _ = 𝟙 _ ≫ X ◁ f
++    rw [whiskerLeftProdMapId]
++    change prod.map (𝟙 X) f ≫ 𝟙 (X ⨯ Z') = 𝟙 (X ⨯ Z) ≫ prod.map (𝟙 X) f
++    simp
+ 
+ namespace forgetAdjStar
+ 
+@@ -235,21 +278,28 @@ variable [HasBinaryProducts C]
+ 
+ @[simp]
+ theorem unit_app {I : C} (X : Over I): (forgetAdjStar I).unit.app X =
+-    Over.homMk (prod.lift X.hom (𝟙 X.left)) := by
+-  ext
+-  simp [forgetAdjStar, Adjunction.comp, Equivalence.symm]
++    Over.homMk (prod.lift X.hom (𝟙 X.left)) (by
++      change prod.lift X.hom (𝟙 X.left) ≫ ((star I).obj X.left).hom = X.hom
++      rw [star_obj_hom_eq_fst]
++      exact prod.lift_fst ..) := by
++  apply Over.OverMorphism.ext
++  exact Over.forgetAdjStar_unit_app_left I X
+ 
+ @[simp]
+ theorem counit_app {I : C} (X : C) :
+     ((forgetAdjStar I).counit.app X) = prod.snd := by
+-  simp [Over.forgetAdjStar, Adjunction.comp, Equivalence.symm]
++  exact Over.forgetAdjStar_counit_app I X
+ 
+ @[simp]
+ theorem homEquiv_homMk_lift {I : C} {X : Over I} {A : C} {f : X.left ⟶ A} :
+     ((forgetAdjStar I).homEquiv X A) f =
+-    Over.homMk (prod.lift X.hom f) := by
++    Over.homMk (prod.lift X.hom f) (by
++      rw [star_obj_hom_eq_fst]
++      exact prod.lift_fst ..) := by
+   rw [Adjunction.homEquiv_unit, unit_app]
+-  ext
++  apply Over.OverMorphism.ext
++  change prod.lift _ (𝟙 _) ≫ prod.map (𝟙 I) f = prod.lift _ f
++  rw [prod.lift_map]
+   simp
+ 
+ @[simp]
+@@ -261,9 +311,13 @@ theorem homEquiv_left_lift {I : C} {X : Over I} {A : C} {f : X.left ⟶ A} :
+ 
+ theorem homEquiv_lift' {X I : C} {u : X ⟶ I} {A : C} {f : X ⟶ A} :
+     ((forgetAdjStar I).homEquiv (.mk u) A) f =
+-    Over.homMk (prod.lift u f) := by
++    Over.homMk (prod.lift u f) (by
++      rw [star_obj_hom_eq_fst]
++      exact prod.lift_fst ..) := by
+   rw [Adjunction.homEquiv_unit, unit_app]
+-  ext
++  apply Over.OverMorphism.ext
++  change prod.lift _ (𝟙 _) ≫ prod.map (𝟙 I) f = prod.lift _ f
++  rw [prod.lift_map]
+   simp
+ 
+ @[simp]
+diff --git a/Poly/ForMathlib/CategoryTheory/Elements.lean b/Poly/ForMathlib/CategoryTheory/Elements.lean
+index b19ae69..d8038ea 100644
+--- a/Poly/ForMathlib/CategoryTheory/Elements.lean
++++ b/Poly/ForMathlib/CategoryTheory/Elements.lean
+@@ -10,22 +10,22 @@ namespace CategoryTheory.CategoryOfElements
+ variable {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟]
+ variable (F : 𝒞 ⥤ Type*) (G : F.Elements ⥤ 𝒟)
+ 
+--- FIXME(mathlib): `NatTrans.mapElements` and `CategoryOfElements.map` are the same thing
+-
+ @[simp]
+ theorem map_homMk_id {X : 𝒞} (a : F.obj X) (eq : F.map (𝟙 X) a = a) :
+-    -- NOTE: without `α := X ⟶ X`, a bad discrimination tree key involving `⟨X, a⟩.1` is generated.
+-    G.map (Subtype.mk (α := X ⟶ X) (𝟙 X) eq) = 𝟙 (G.obj ⟨X, a⟩) :=
++    G.map (X := F.elementsMk X a) (Y := F.elementsMk X a)
++      (Functor.Elements.homMk (𝟙 X) eq) = 𝟙 (G.obj (F.elementsMk X a)) :=
+   show G.map (𝟙 _) = 𝟙 _ by simp
+ 
+ @[simp]
+ theorem map_homMk_comp {X Y Z : 𝒞} (f : X ⟶ Y) (g : Y ⟶ Z) (a : F.obj X) eq :
+-    G.map (Y := ⟨Z, F.map g (F.map f a)⟩) (Subtype.mk (α := X ⟶ Z) (f ≫ g) eq) =
+-    G.map (X := ⟨X, a⟩) (Y := ⟨Y, F.map f a⟩) (Subtype.mk (α := X ⟶ Y) f rfl) ≫
+-    G.map (Subtype.mk g rfl) := by
+-  set X : F.Elements := ⟨X, a⟩
+-  set Y : F.Elements := ⟨Y, F.map f a⟩
+-  set Z : F.Elements := ⟨Z, F.map g (F.map f a)⟩
++    G.map (X := F.elementsMk X a) (Y := F.elementsMk Z (F.map g (F.map f a)))
++      (Functor.Elements.homMk (f ≫ g) eq) =
++    G.map (X := F.elementsMk X a) (Y := F.elementsMk Y (F.map f a))
++      (Functor.Elements.homMk f rfl) ≫
++    G.map (Functor.Elements.homMk g rfl) := by
++  set X : F.Elements := F.elementsMk X a
++  set Y : F.Elements := F.elementsMk Y (F.map f a)
++  set Z : F.Elements := F.elementsMk Z (F.map g (F.map f a))
+   set f : X ⟶ Y := ⟨f, rfl⟩
+   set g : Y ⟶ Z := ⟨g, rfl⟩
+   show G.map (f ≫ g) = G.map f ≫ G.map g
+diff --git a/Poly/ForMathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean b/Poly/ForMathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean
+index e76ce64..1c8a96d 100644
+--- a/Poly/ForMathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean
++++ b/Poly/ForMathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean
+@@ -22,9 +22,13 @@ theorem reflect_isPullback
+   let i := cospanCompIso F h i
+   apply IsLimit.equivOfNatIsoOfIso i.symm pb.cone _ _ pb.isLimit
+   let j :
+-      ((Cones.postcompose i.symm.hom).obj pb.cone).pt ≅
++      ((Cone.postcompose i.symm.hom).obj pb.cone).pt ≅
+       (F.mapCone <| PullbackCone.mk f g sq.w).pt :=
+     Iso.refl _
+-  apply WalkingCospan.ext j <;> simp +zetaDelta
++  apply WalkingCospan.ext j
++  · change F.map f ≫ 𝟙 _ = 𝟙 _ ≫ F.map f
++    simp
++  · change F.map g ≫ 𝟙 _ = 𝟙 _ ≫ F.map g
++    simp
+ 
+ end CategoryTheory.Functor
+diff --git a/Poly/ForMathlib/CategoryTheory/NatTrans.lean b/Poly/ForMathlib/CategoryTheory/NatTrans.lean
+index fea7cc5..151e0ac 100644
+--- a/Poly/ForMathlib/CategoryTheory/NatTrans.lean
++++ b/Poly/ForMathlib/CategoryTheory/NatTrans.lean
+@@ -19,7 +19,7 @@ variable {K : Type*} [Category K] {D : Type*} [Category D]
+ 
+ namespace NatTrans
+ 
+-open Functor
++open CategoryTheory.Functor
+ 
+ /-- A natural transformation is *cartesian*
+ if all its naturality squares are pullbacks. -/
+diff --git a/Poly/ForMathlib/CategoryTheory/PartialProduct.lean b/Poly/ForMathlib/CategoryTheory/PartialProduct.lean
+index e33d783..7a2a2ac 100644
+--- a/Poly/ForMathlib/CategoryTheory/PartialProduct.lean
++++ b/Poly/ForMathlib/CategoryTheory/PartialProduct.lean
+@@ -21,7 +21,7 @@ noncomputable section
+ 
+ namespace CategoryTheory
+ 
+-open CategoryTheory Category Limits Functor Over
++open CategoryTheory Category Limits CategoryTheory.Functor Over
+ 
+ 
+ variable {C : Type*} [Category C] [HasPullbacks C]
+@@ -66,7 +66,11 @@ def Fan.overPullbackToStar [HasBinaryProducts C] (c : Fan s X)  :
+ @[reassoc (attr := simp)]
+ theorem Fan.overPullbackToStar_snd {c : Fan s X} [HasBinaryProducts C] :
+     (Fan.overPullbackToStar c).left ≫ prod.snd = c.snd := by
+-  simp [Fan.overPullbackToStar, Adjunction.homEquiv, forgetAdjStar.unit_app]
++  change ((forgetAdjStar E).homEquiv ((Over.pullback s).obj c.over) X c.snd).left ≫
++    prod.snd = c.snd
++  exact (congrArg (fun k => k ≫ prod.snd)
++    (forgetAdjStar.homEquiv_left_lift (I := E) (X := (Over.pullback s).obj c.over)
++      (f := c.snd))).trans (prod.lift_snd _ _)
+ 
+ -- note: the reason we use `(Over.pullback s).map` instead of `pullback.map` is that
+ -- we want to readily use lemmas about the adjunction `pullback s ⊣ pushforward s` in `UvPoly`.
+@@ -110,7 +114,8 @@ instance : Category (Fan s X) where
+     rw [← f.w_right, ← g.w_right]
+     simp_rw [← Category.assoc]
+     congr 1
+-    ext <;> simp [pullbackMap]
++    ext <;> simp [pullbackMap, pullback.lift_fst, pullback.lift_snd,
++      pullback.lift_fst_assoc, Category.assoc]
+   ⟩
+   id_comp f := by dsimp; ext; simp
+   comp_id f := by dsimp; ext; simp
+@@ -165,9 +170,7 @@ def overPullbackToStar [HasBinaryProducts C] {W} (f : W ⟶ B) (g : pullback f s
+ theorem overPullbackToStar_prod_snd [HasBinaryProducts C]
+     {W} {f : W ⟶ B} {g : pullback f s ⟶ X} :
+     (overPullbackToStar f g).left ≫ prod.snd = g := by
+-  simp only [overPullbackToStar, Fan.overPullbackToStar, Fan.over]
+-  simp only [forgetAdjStar.homEquiv_left_lift]
+-  aesop
++  exact Fan.overPullbackToStar_snd (c := Fan.mk f g)
+ 
+ abbrev partialProd (c : LimitFan s X) : C := c.cone.pt
+ 
+@@ -197,7 +200,8 @@ theorem partialProd.lift_snd {W} (c : LimitFan s X) (f : W ⟶ B) (g : pullback
+   conv_rhs => arg 2; exact ((isLimit c).fac_right (Fan.mk f g)).symm
+   rw [← pullbackMap_comparison]
+   rw [← Category.assoc]; congr 1
+-  ext <;> simp [pullbackMap]
++  ext <;> simp [pullbackMap, pullback.lift_fst, pullback.lift_snd,
++    pullback.lift_fst_assoc, pullback.map, Category.assoc]
+ 
+ -- theorem hom_lift (h : IsLimit t) {W : C} (m : W ⟶ t.pt) :
+ --     m = h.lift { pt := W, π := { app := fun b => m ≫ t.π.app b } } :=
+@@ -211,5 +215,6 @@ theorem partialProd.hom_ext {W : C} (c : LimitFan s X) {f g : W ⟶ partialProd
+   cases c.isLimit.uniq f' g (by simp [h₁, f']) <| by
+     refine .trans ?_ h₂.symm
+     rw [← Category.assoc]; congr 1
+-    ext <;> simp [pullbackMap, comparison, f']
++    ext <;> simp [pullbackMap, comparison, f', pullback.lift_fst, pullback.lift_snd,
++      pullback.lift_fst_assoc, pullback.map, Category.assoc]
+   exact c.isLimit.uniq f' f rfl rfl
+diff --git a/Poly/ForMathlib/CategoryTheory/Types.lean b/Poly/ForMathlib/CategoryTheory/Types.lean
+index 3eb6659..6043294 100644
+--- a/Poly/ForMathlib/CategoryTheory/Types.lean
++++ b/Poly/ForMathlib/CategoryTheory/Types.lean
+@@ -21,18 +21,18 @@ variable {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟] (F G : 𝒞 ⥤ 
+ 
+ theorem naturality₂_left (σ : F ⟶ G) (f : C₁ ⟶ C₂) (x : (F.obj C₁).obj D₁) :
+     (σ.app C₂).app D₁ ((F.map f).app D₁ x) = (G.map f).app D₁ ((σ.app C₁).app D₁ x) :=
+-  congr_fun (congr_fun (congr_arg NatTrans.app (σ.naturality f)) D₁) x
++  types_congr_hom (congrArg (fun η => η.app D₁) (σ.naturality f)) x
+ 
+ theorem naturality₂_right (σ : F ⟶ G) (f : D₁ ⟶ D₂) (x : (F.obj C₁).obj D₁) :
+     (σ.app C₁).app D₂ ((F.obj C₁).map f x) = (G.obj C₁).map f ((σ.app C₁).app D₁ x) :=
+-  naturality ..
++  ConcreteCategory.congr_hom ((σ.app C₁).naturality f) x
+ 
+ @[simp]
+ theorem hom_inv_id_app_app_apply (α : F ≅ G) (C D) (x) :
+     (α.inv.app C).app D ((α.hom.app C).app D x) = x :=
+-  congr_fun (α.hom_inv_id_app_app C D) x
++  ConcreteCategory.congr_hom (α.hom_inv_id_app_app C D) x
+ 
+ @[simp]
+ theorem inv_hom_id_app_app_apply (α : F ≅ G) (C D) (x) :
+     (α.hom.app C).app D ((α.inv.app C).app D x) = x :=
+-  congr_fun (α.inv_hom_id_app_app C D) x
++  ConcreteCategory.congr_hom (α.inv_hom_id_app_app C D) x
+diff --git a/Poly/Type/Univariate.lean b/Poly/Type/Univariate.lean
+index 0bb4cbe..89fa2aa 100644
+--- a/Poly/Type/Univariate.lean
++++ b/Poly/Type/Univariate.lean
+@@ -98,8 +98,8 @@ def sumTotalEquiv (P Q : Poly) : Total (sum P Q) ≃ Total P ⊕ Total Q where
+     | Sum.inl ⟨b, e⟩ => ⟨Sum.inl b, e⟩
+     | Sum.inr ⟨c, f⟩ => ⟨Sum.inr c, f⟩
+   left_inv := by
+-    simp
+-    aesop_cat
++    rintro ⟨b, e⟩
++    cases b <;> rfl
+   right_inv := by aesop_cat
+ 
+ /-- The bundle associated to a polynomial `P`. -/
+@@ -177,7 +177,7 @@ theorem map_map (f : X → Y) (g : Y → Z) :
+ /-- The associated functor of `P : Poly`. -/
+ def functor : Type u ⥤ Type u where
+   obj X := P X
+-  map {X Y} f := P.map f
++  map {X Y} f := TypeCat.ofHom (P.map f)
+ 
+ variable {P}
+ 
+@@ -189,7 +189,7 @@ def Obj.iget [DecidableEq P.B] {X} [Inhabited X] (x : P X) (i : P.Total) : X :=
+ @[simp]
+ theorem iget_map [DecidableEq P.B] [Inhabited X] [Inhabited Y] (x : P X)
+     (f : X → Y) (i : P.Total) (h : i.1 = x.1) : (P.map f x).iget i = f (x.iget i) := by
+-  simp only [Obj.iget, fst_map, *, dif_pos]
++  simp only [Obj.iget, fst_map, *, dite_eq_left]
+   cases x
+   rfl
+ 
+@@ -224,12 +224,12 @@ def comp.mk {X : Type u} (x : P (Q X)) : Q.comp P X :=
+ /-- Functor composition for polynomial functors in the diagrammatic order. -/
+ def comp.functor : Poly.functor (Q.comp P) ≅ Poly.functor Q ⋙ Poly.functor P where
+   hom := {
+-    app := fun X => fun ⟨b,e⟩ =>
++    app := fun X => TypeCat.ofHom fun ⟨b,e⟩ =>
+     ⟨ b.1, fun x' => ⟨ b.2 x', fun b' => e ⟨x',b'⟩ ⟩⟩
+     naturality := by aesop_cat
+   }
+   inv := {
+-    app X := comp.mk P Q
++    app X := TypeCat.ofHom (comp.mk P Q)
+     naturality := by aesop_cat
+   }
+ 
+diff --git a/Poly/Widget/CommDiag.lean b/Poly/Widget/CommDiag.lean
+index cbb13bf..aca4512 100644
+--- a/Poly/Widget/CommDiag.lean
++++ b/Poly/Widget/CommDiag.lean
+@@ -3,9 +3,10 @@ Copyright (c) 2024 Wojciech Nawrocki. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Wojciech Nawrocki
+ -/
+-import ProofWidgets.Component.GraphDisplay
++import ProofWidgets.Component.ForceGraphDisplay
+ import ProofWidgets.Component.Panel.SelectionPanel
+ import ProofWidgets.Component.Panel.GoalTypePanel
++import ProofWidgets.Presentation.Expr
+ import Mathlib.CategoryTheory.Category.Basic
+ 
+ /-! ## Definitions copied from Mathlib.Tactic.Widget.CommDiag
+@@ -70,9 +71,9 @@ where go (f : Expr) : MetaM (List (Expr × Expr)) := do
+ 
+ structure DiagState where
+   /-- vertex id ↦ object -/
+-  vertices: Std.HashMap Nat Expr := .empty
++  vertices: Std.HashMap Nat Expr := {}
+   /-- morphism `f` ↦ (src, tgt) for every occurrence of `f` -/
+-  edges: Std.HashMap Expr (List (Nat × Nat)) := .empty
++  edges: Std.HashMap Expr (List (Nat × Nat)) := {}
+   freshVertId : Nat := 0
+ 
+ variable {m : Type → Type} [Monad m] [MonadStateOf DiagState m]
+@@ -144,7 +145,7 @@ def addEq [MonadLift MetaM m] (eq : Expr) : m Unit := do
+ 
+ open Jsx in
+ def mkLabel (e : Expr) : MetaM (Nat × Nat × Html) := do
+-  let fmt ← withOptions (·.setNat `pp.deepTerms.threshold 1)
++  let fmt ← withOptions (·.set `pp.deepTerms.threshold (1 : Nat))
+     (toString <$> ppExpr e)
+   let w := min (15 + fmt.length * 6) 100
+   let h := max 20 (20 * (1 + fmt.length / 15))
+@@ -194,7 +195,7 @@ def toHtml [MonadLift MetaM m] : m Html := do
+             <br/>
+           </span>
+       }
+-  return <GraphDisplay
++  return <ForceGraphDisplay
+     vertices={vertices}
+     edges={edges}
+     forces={#[

@@ -1,0 +1,3 @@
+Original broken link: /home/shivansg/.elan/toolchains/leanprover--lean4---v4.34.1 -> /data/user_data/shivansg/unity-bump-poly-20261004-babel/elan/toolchains/leanprover--lean4---v4.34.1
+Repaired target: /data/user_data/shivansg/Poly/.bump-v4.34.1/elan/toolchains/leanprover--lean4---v4.34.1
+Only the dangling v4.34.1 link was changed. Other global toolchains were untouched.

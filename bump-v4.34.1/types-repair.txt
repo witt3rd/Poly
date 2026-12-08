@@ -1,0 +1,29 @@
+Types and type-valued univariate repairs for Lean v4.34.1
+
+Scope: Only Poly/ForMathlib/CategoryTheory/Types.lean and Poly/Type/Univariate.lean changed by this repair.
+Baseline: aee7df5576a9d996407731c1dffa3b9ccd5be67f.
+
+Compiler evidence: initial-build.log and extracted types-initial-errors.log.
+Types.lean failed at original lines 24, 33, 38 because categorical Type morphisms are now bundled, so congr_fun no longer consumes their equality directly; line 28 used the removed naturality shorthand.
+Univariate.lean failed at original lines 180, 227, 232 because raw functions no longer elaborate directly as categorical Type morphisms. The dependent-sum left-inverse proof at line 102 also exhausted aesop search. Original dif_pos at line 192 was deprecated.
+
+Poly changes:
+1. Types.naturality₂_left evaluates the component equality using types_congr_hom. The other three lemmas evaluate their existing categorical equalities using ConcreteCategory.congr_hom. Their statements and underlying categorical equalities are unchanged.
+2. Poly.functor.map and the two components of PolyFunctor.comp.functor explicitly wrap their unchanged functions using TypeCat.ofHom.
+3. sumTotalEquiv.left_inv destructures its sigma argument and cases on the sum constructor, then closes each branch by rfl. This directly establishes the existing left-inverse statement.
+4. iget_map uses dite_eq_left instead of deprecated dif_pos.
+
+Verification:
+Environment: ELAN_HOME=/data/user_data/shivansg/Poly/.bump-v4.34.1/elan, PATH=/home/shivansg/.elan/bin:$PATH.
+Command: lake build Poly.ForMathlib.CategoryTheory.Types Poly.Type.Univariate
+Attempt 1: types-repair-build-1.log, exit 1. Univariate built with its two pre-existing sorry warnings. Generic ConcreteCategory.congr_hom failed to infer the Type category in naturality₂_left.
+Attempt 2: types-repair-build-2.log, exit 0, Build completed successfully (632 jobs). Types built; Univariate replayed. Remaining warnings: exactly the two pre-existing Univariate sorry declarations at lines 144 and 236. No deprecation warning remains.
+No new sorry/admit/axiom introduced; comments/strings stripped before token comparison:
+Poly/ForMathlib/CategoryTheory/Types.lean: baseline={'sorry': 0, 'admit': 0, 'axiom': 0}, final={'sorry': 0, 'admit': 0, 'axiom': 0}
+Poly/Type/Univariate.lean: baseline={'sorry': 2, 'admit': 0, 'axiom': 0}, final={'sorry': 2, 'admit': 0, 'axiom': 0}
+
+Workflow evidence:
+Original tactic/API repair -> generic concrete-category congruence left ambiguous domain inference for a nested natural transformation -> use the Type-specialized types_congr_hom at this boundary -> focused build succeeded.
+The two failed leaf modules were rebuilt as soon as their dependencies were available, without waiting for unrelated errors in the whole project. Their own artifact jobs had already failed in the initial run, avoiding concurrent writes to those targets.
+
+Artifacts: types-initial-errors.log, types-repair-build-1.log, types-repair-build-2.log, types-repair.patch, types-repair.txt (this file).

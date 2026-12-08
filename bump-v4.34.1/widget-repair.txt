@@ -1,0 +1,31 @@
+Poly changes - Poly/Widget/CommDiag.lean
+
+Initial compiler evidence (initial-build.log): DiagState used removed
+Std.HashMap.empty; mkLabel used removed Options.setNat; the expression presenter
+attribute/type were no longer imported transitively by GoalTypePanel; GraphDisplay
+was deprecated in favor of ForceGraphDisplay.
+
+Edits:
+- Initialize both DiagState maps with {}, the current empty-map notation.
+- Replace setNat with polymorphic Options.set and an explicit Nat value, preserving
+  pp.deepTerms.threshold = 1.
+- Import ProofWidgets.Presentation.Expr explicitly, retaining the existing custom
+  ExprPresenter and registration without importing Mathlib's competing presenters.
+- Import and use ForceGraphDisplay. The old GraphDisplay is an alias of this same
+  component; vertices, edges, force settings, details, and labels are unchanged.
+
+Verification:
+- First direct Lean check identified the newly explicit presentation module's olean
+  was not built yet (widget-first-check.log).
+- Built only ProofWidgets.Presentation.Expr; exit 0
+  (widget-presentation-import-build.log).
+- lake env lean Poly/Widget/CommDiag.lean on v4.34.1: exit 0, no warnings or errors
+  (widget-repair.log).
+- No holes, warning suppressions, or mathematical statement changes were added.
+- Browser widget rendering was not exercised by this source/compiler check.
+
+Workflow adjustment:
+Original: repair a module then run it directly with lake env lean.
+Evidence: an added explicit import exists as source but its .olean was absent.
+Revision: build that single imported module before repeating direct Lean checking.
+Result: the focused check passed without waiting for unrelated project modules.

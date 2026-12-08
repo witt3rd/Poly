@@ -1,0 +1,142 @@
+Poly migration to Lean v4.34.1 — workflow change record
+
+Requested procedure
+Change the toolchain and resolve dependencies; recursively migrate dependencies
+without compatible releases; build for compiler feedback; repair declarations in
+dependency order; integrate useful repairs incrementally; finish with a full build
+and an exact account of warnings, holes, blockers, and omitted checks.
+
+1. Validate executable toolchains before dependency resolution
+Evidence: elan listed v4.34.1, but its directory was a dangling symlink into a
+removed earlier migration. The listed version was not an executable compiler.
+Revision: install the official release under Poly/.bump-v4.34.1/elan, verify
+Lean/Lake identities, then repair only the dangling global registration. Before
+final default verification, move the task-owned compiler into the stable data
+directory /data/user_data/shivansg/lean-toolchains, retain a compatibility symlink
+at its former path, and point the global registration directly at the stable copy.
+Result: Lean 4.34.1 (5045d0056413266e57c625dcd7c365b10e377c52) and Lake
+5.0.0-src+5045d00 run through the ordinary elan shims. The old link target is
+recorded. Other toolchains were untouched. Evidence cleanup can no longer remove
+this compiler and recreate the original dangling registration.
+Evidence: toolchain-registration.txt, stable-toolchain-registration.json,
+toolchain install/version logs.
+
+2. Make an unpublished dependency migration portable
+Evidence: mathlib and doc-gen4 have exact v4.34.1 releases; checkdecls does not.
+checkdecls upstream HEAD/tag lean4.18.0 is 3d425859e73fcfbef85b9638c2a91708ef4a22d4.
+Revision: recursively clone, bump, update, build, and smoke-test checkdecls before
+using it in Poly; retain ordinary source under vendor/checkdecls with license and
+upstream provenance, and use a relative Lake path dependency.
+Result: only its toolchain and manifest required changes. Standalone build passed
+4 jobs without warnings; positive and negative executable smoke tests passed.
+No upstream repository publication is needed to reproduce the parent migration.
+Evidence: checkdecls-update.log, checkdecls-initial-build.log,
+checkdecls-smoke.log, checkdecls-migration.patch, checkdecls-upstream.bundle.
+
+3. Treat matching upstream release manifests as compatible dependency sets
+Evidence: exact v4.34.1 mathlib/doc-gen4 releases pin transitive repositories whose
+own toolchain labels may name an earlier release (mostly 4.34.0).
+Revision: retain those release-selected commits and compile the used components
+under root Lean 4.34.1; recurse when no compatible release set exists, as with
+checkdecls. Do not mutate every transitive version label in isolation.
+Result: dependency resolution and compilation succeeded. Exact commits and
+working-tree states are recorded in the dependency inventories. doc-gen4's
+executable built successfully in 194 jobs with no warnings.
+
+4. Audit the actual build scope before interpreting success
+Evidence: the default library target reaches 22 of 38 tracked source modules.
+Two additional current modules are UPFan and CommDiag; 14 are historical/Notes
+files outside the configured import graph. Some archive files already import
+nonexistent modules at baseline. MvPoly.Basic also contains an existing #exit.
+Revision: build the default closure plus both current supplemental modules;
+list historical exclusions; distinguish elaborated source from the skipped draft
+after #exit; scan all tracked source independently for explicit holes.
+Result: the supplemental build exposed widget API failures a default build would
+miss. The final coverage report states the unchanged #exit boundary and exact
+module/hole partitions; no whole-tree or hole-free theorem claim is made.
+Evidence: baseline-source-audit.txt, final-source-audit.txt, final-coverage.txt.
+
+5. Pipeline independent repairs, keeping file ownership disjoint
+Evidence: Lake continued unrelated branches after reporting module failures.
+Revision: begin repairs from actual diagnostics while other branches compile;
+assign disjoint module files; integrate in dependency order and immediately
+refresh downstream feedback. Group shared module API changes when a
+single-declaration edit is not independently testable.
+Result: widget/type repairs progressed during the initial build, then Elements,
+pullback reflection, bifunctors, slice constructions, LCCC, and polynomial modules
+were integrated incrementally. Each useful repair was tested before the next
+relevant dependents; unrelated work did not delay integration.
+Evidence: initial-build.log, incremental build logs, per-module repair records.
+
+6. Serialize Lake configuration changes
+Evidence: I started optional dev dependency resolution while a worker launched
+an integration build. It read a dev configuration before the manifest contained
+doc-gen4 and failed before compilation. This was my coordination error.
+Revision: finish configuration updates before launching workers and use
+-Kenv=dev consistently during that phase. Coordinate final default configuration
+changes after concurrent builds finish.
+Result: the dev update and subsequent integration succeeded. Source failures
+were kept distinct from the configuration race.
+
+7. Repair dependent equations at stable abstraction boundaries
+Evidence: broad simp/dsimp unfolded object expressions but left hidden dependent
+instance arguments in another form; new implicit transparency checks rejected
+rewriting. This occurred in slice, partial-product, Sigma, and mate proofs.
+Revision: state explicit normalized equations, introduce small projection lemmas,
+and compose typed equalities. Use declaration-local elaboration compatibility
+options only where attempts to remove/narrow them fail. Migrate changed APIs
+(TypeCat, Elements, Cone.postcompose, TwoSquare) directly.
+Result: slice and partial-product repairs pass without compatibility options;
+Sigma, Beck-Chevalley, and UvPoly.isLimitFan require declaration-local settings. These affect elaboration,
+not kernel checking. Per-module records describe exact remaining settings and
+experiments. Original mathematical content and explicit hole counts are preserved.
+
+8. Separate source holes from diagnostic placeholders
+Evidence: failed elaboration sometimes emitted uses-sorry warnings even for
+modules with no source sorry token. One source hole is after an existing #exit.
+Revision: mask nested comments/string literals, compare baseline and final source,
+partition by actual compilation scope, and summarize warnings only from successful
+builds. Do not interpret every warning from a failed run as a newly added hole.
+Result: all 56 original source sorry tokens remain unchanged: 35 in elaborated
+parts of the default closure, 1 after #exit, 2 in supplemental UPFan, and 18 in
+excluded historical files. No source admit or axiom declarations were introduced.
+
+9. Give evidence artifacts distinct ownership too
+Evidence: two independent reviewers chose the same UvPoly review filename; the
+second report replaced the first, although no production-source edits overlapped.
+Revision: give each review a distinct filename and restore both reports.
+Result: signature review and supplementary review are retained separately;
+production file ownership remained disjoint throughout the repairs.
+
+Final verification sequence and exact outcomes
+10. Verify rebuilt current sources and a portable final patch
+Evidence: incremental builds may replay cached outputs; source-audit.py defaults
+to the baseline unless --working-tree is explicit. The first patch replay passed
+all 103 file comparisons but failed while cleaning its /data scratch directory
+with Errno 39 (Directory not empty).
+Revision: clear only Poly build outputs, verify all 24 current modules are freshly
+built, explicitly audit the working tree, and replay the complete patch inside an
+independent temporary Git boundary in /tmp. Keep exact command results/logs.
+Result: clean dev build PASS (1,217 jobs, 24 fresh Poly modules); default update
+PASS; supplemental default build PASS (990 jobs); final bare lake build PASS
+(1,207 jobs). Patch check/application and all 103 byte comparisons PASS, including
+temporary cleanup. The first scratch snapshot was subsequently removed.
+
+Final outcomes
+- Direct dependency migration: mathlib/doc-gen4 v4.34.1 releases selected;
+  checkdecls recursively bumped and vendored; all used targets pass on Lean4.34.1.
+- Clean project build: 26 warning lines, all from existing holes or #exit.
+- Default project build: 25 replayed warning lines, same baseline categories.
+- Optional docs build: PASS, 3,920 jobs; 22 Poly pages and all seven blueprint
+  anchors verified. 43 upstream metadata warnings remain, zero Poly extraction
+  warnings. They are retained in an exact warning inventory, not suppressed.
+- Seven blueprint declaration checks: PASS with no diagnostics.
+- Source audit: unchanged 56 source sorry tokens, zero admit/axiom declarations;
+  coverage explicitly distinguishes default, supplemental, skipped, and archived
+  source. The baseline and final snapshots are identified correctly.
+- Exact release/dependency commits, scoped elaboration-option experiments,
+  independent reviews, build logs, and portable patch are retained in evidence.
+- No migration build blockers remain. Original proof incompleteness, excluded
+  historical files, the skipped draft, upstream documentation omissions, and
+  unperformed non-Lean UI/publishing checks remain explicitly reported in the
+  separate Poly change record. No commit, push, or publication was performed.

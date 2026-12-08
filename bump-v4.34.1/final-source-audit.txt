@@ -1,0 +1,446 @@
+Poly tracked-source audit
+Repository: /data/user_data/shivansg/Poly
+Source snapshot: working tree; tracked by index
+Method: nested comments and string literals masked before import/hole scans.
+Counts are explicit source tokens, not transitive axioms or hole-bearing declarations.
+Nearest declaration labels below are textual context, not resolved full Lean names.
+
+Tracked Lean files including lakefile: 39
+Tracked source modules excluding lakefile: 38
+Poly root import closure: 22
+Outside Poly root import closure: 16
+
+ALL TRACKED LEAN FILES
+Notes/HowNameSpacesWorkInLean.lean
+Poly.lean
+Poly/Bifunctor/Basic.lean
+Poly/Bifunctor/Sigma.lean
+Poly/ForMathlib/CategoryTheory/CommSq.lean
+Poly/ForMathlib/CategoryTheory/Comma/Over/Basic.lean
+Poly/ForMathlib/CategoryTheory/Comma/Over/Pullback.lean
+Poly/ForMathlib/CategoryTheory/Comma/Over/Sections.lean
+Poly/ForMathlib/CategoryTheory/Elements.lean
+Poly/ForMathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Basic.lean
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Basic_old.lean
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/BeckChevalley.lean
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/BeckChevalley_old.lean
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Presheaf.lean
+Poly/ForMathlib/CategoryTheory/NatIso.lean
+Poly/ForMathlib/CategoryTheory/NatTrans.lean
+Poly/ForMathlib/CategoryTheory/PartialProduct.lean
+Poly/ForMathlib/CategoryTheory/Types.lean
+Poly/MvPoly/Basic.lean
+Poly/Type/Univariate.lean
+Poly/UvPoly/Basic.lean
+Poly/UvPoly/Limits.lean
+Poly/UvPoly/UPFan.lean
+Poly/UvPoly/UPIso.lean
+Poly/Widget/CommDiag.lean
+Poly/deprecated/Basic.lean
+Poly/deprecated/Exponentiable.lean
+Poly/deprecated/ForMathlib.lean
+Poly/deprecated/LCCC.lean
+Poly/deprecated/LCCC/Basic.lean
+Poly/deprecated/LCCC/BeckChevalley.lean
+Poly/deprecated/LCCC/Presheaf.lean
+Poly/deprecated/LCCC/Presheaf_test.lean
+Poly/deprecated/LawvereTheory.lean
+Poly/deprecated/PartialProduct.lean
+Poly/deprecated/Slice.lean
+lakefile.lean
+
+POLY ROOT IMPORT CLOSURE
+Poly
+Poly.Bifunctor.Basic
+Poly.Bifunctor.Sigma
+Poly.ForMathlib.CategoryTheory.CommSq
+Poly.ForMathlib.CategoryTheory.Comma.Over.Basic
+Poly.ForMathlib.CategoryTheory.Comma.Over.Pullback
+Poly.ForMathlib.CategoryTheory.Comma.Over.Sections
+Poly.ForMathlib.CategoryTheory.Elements
+Poly.ForMathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Presheaf
+Poly.ForMathlib.CategoryTheory.NatIso
+Poly.ForMathlib.CategoryTheory.NatTrans
+Poly.ForMathlib.CategoryTheory.PartialProduct
+Poly.ForMathlib.CategoryTheory.Types
+Poly.MvPoly.Basic
+Poly.Type.Univariate
+Poly.UvPoly.Basic
+Poly.UvPoly.Limits
+Poly.UvPoly.UPIso
+
+OUTSIDE POLY ROOT IMPORT CLOSURE
+Notes.HowNameSpacesWorkInLean
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic_old
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley_old
+Poly.UvPoly.UPFan
+Poly.Widget.CommDiag
+Poly.deprecated.Basic
+Poly.deprecated.Exponentiable
+Poly.deprecated.ForMathlib
+Poly.deprecated.LCCC
+Poly.deprecated.LCCC.Basic
+Poly.deprecated.LCCC.BeckChevalley
+Poly.deprecated.LCCC.Presheaf
+Poly.deprecated.LCCC.Presheaf_test
+Poly.deprecated.LawvereTheory
+Poly.deprecated.PartialProduct
+Poly.deprecated.Slice
+
+LOCAL IMPORT EDGES
+Notes.HowNameSpacesWorkInLean -> 
+Poly -> Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic, Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley, Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity, Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Presheaf, Poly.Type.Univariate, Poly.UvPoly.Limits, Poly.UvPoly.UPIso, Poly.MvPoly.Basic
+Poly.Bifunctor.Basic -> Poly.ForMathlib.CategoryTheory.NatIso, Poly.ForMathlib.CategoryTheory.Types
+Poly.Bifunctor.Sigma -> Poly.ForMathlib.CategoryTheory.Elements, Poly.ForMathlib.CategoryTheory.Comma.Over.Basic, Poly.Bifunctor.Basic
+Poly.ForMathlib.CategoryTheory.CommSq -> 
+Poly.ForMathlib.CategoryTheory.Comma.Over.Basic -> 
+Poly.ForMathlib.CategoryTheory.Comma.Over.Pullback -> Poly.ForMathlib.CategoryTheory.Comma.Over.Basic, Poly.ForMathlib.CategoryTheory.NatTrans, Poly.ForMathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+Poly.ForMathlib.CategoryTheory.Comma.Over.Sections -> Poly.ForMathlib.CategoryTheory.Comma.Over.Pullback
+Poly.ForMathlib.CategoryTheory.Elements -> 
+Poly.ForMathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic -> Poly.ForMathlib.CategoryTheory.CommSq
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic -> Poly.ForMathlib.CategoryTheory.Comma.Over.Sections
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic_old -> Poly.ForMathlib.CategoryTheory.Comma.Over.Sections
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley -> Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley_old -> Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity -> Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic, Poly.ForMathlib.CategoryTheory.NatTrans, Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Presheaf -> Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
+Poly.ForMathlib.CategoryTheory.NatIso -> 
+Poly.ForMathlib.CategoryTheory.NatTrans -> 
+Poly.ForMathlib.CategoryTheory.PartialProduct -> Poly.ForMathlib.CategoryTheory.Comma.Over.Pullback
+Poly.ForMathlib.CategoryTheory.Types -> 
+Poly.MvPoly.Basic -> Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic, Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley, Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
+Poly.Type.Univariate -> 
+Poly.UvPoly.Basic -> Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley, Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity, Poly.ForMathlib.CategoryTheory.PartialProduct, Poly.ForMathlib.CategoryTheory.NatTrans
+Poly.UvPoly.Limits -> Poly.UvPoly.Basic
+Poly.UvPoly.UPFan -> Poly.UvPoly.Basic
+Poly.UvPoly.UPIso -> Poly.UvPoly.Basic, Poly.Bifunctor.Sigma
+Poly.Widget.CommDiag -> 
+Poly.deprecated.Basic -> Poly.deprecated.ForMathlib
+Poly.deprecated.Exponentiable -> 
+Poly.deprecated.ForMathlib -> 
+Poly.deprecated.LCCC -> 
+Poly.deprecated.LCCC.Basic -> Poly.Basic
+Poly.deprecated.LCCC.BeckChevalley -> Poly.Exponentiable
+Poly.deprecated.LCCC.Presheaf -> 
+Poly.deprecated.LCCC.Presheaf_test -> 
+Poly.deprecated.LawvereTheory -> 
+Poly.deprecated.PartialProduct -> Poly.ForMathlib.CategoryTheory.Comma.Over.Pullback
+Poly.deprecated.Slice -> 
+
+HOLE TOKEN LOCATIONS AND COUNTS
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean [in Poly closure: True] sorry@121, sorry@127, sorry@155
+Poly/ForMathlib/CategoryTheory/PartialProduct.lean [in Poly closure: True] sorry@131
+Poly/MvPoly/Basic.lean [in Poly closure: True] sorry@60, sorry@63, sorry@84, sorry@93, sorry@113, sorry@114, sorry@115, sorry@117, sorry@118, sorry@119, sorry@244
+Poly/Type/Univariate.lean [in Poly closure: True] sorry@152, sorry@237
+Poly/UvPoly/Basic.lean [in Poly closure: True] sorry@64, sorry@67, sorry@73, sorry@101, sorry@218, sorry@242, sorry@245, sorry@250, sorry@264, sorry@265, sorry@266, sorry@267, sorry@382, sorry@386, sorry@387, sorry@388, sorry@389, sorry@390, sorry@391
+Poly/UvPoly/UPFan.lean [in Poly closure: False] sorry@27, sorry@32
+Poly/deprecated/Basic.lean [in Poly closure: False] sorry@384, sorry@385, sorry@387, sorry@388, sorry@392
+Poly/deprecated/Exponentiable.lean [in Poly closure: False] sorry@133
+Poly/deprecated/LCCC.lean [in Poly closure: False] sorry@152, sorry@153, sorry@169, sorry@170
+Poly/deprecated/PartialProduct.lean [in Poly closure: False] sorry@124, sorry@204, sorry@249, sorry@268, sorry@272, sorry@274, sorry@278, sorry@284
+ALL: sorry=56, admit=0, axiom=0
+POLY CLOSURE: sorry=36, admit=0, axiom=0
+OUTSIDE CLOSURE: sorry=20, admit=0, axiom=0
+
+IMPORT-CLOSURE SOURCE HOLE CONTEXT (INCLUDING ANY POST-#exit SOURCE)
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:121 sorry; nearest declaration at line 114:
+  114: lemma isCartesian_cellLeft : IsCartesian (cellLeft f u) := by
+  115:   unfold IsCartesian
+  116:   simp only [id_obj, mk_left, comp_obj, pullback_obj_left, Functor.comp_map]
+  ...
+  120:   simp only [id_obj, mk_left] at α u
+  121:   sorry
+  122: 
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:127 sorry; nearest declaration at line 126:
+  126: def cellRight' : pushforward (g f u) ⋙ map (v f u)
+  127:   ≅ map (w f u) ⋙ pushforward f := sorry
+  128: 
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:155 sorry; nearest declaration at line 152:
+  152: def pentagonIso : map u ⋙ pushforward f ≅
+  153:   pullback (e f u) ⋙ pushforward (g f u) ⋙ map (v f u) := by
+  154:   have := isCartesian_of_isPullback_to_terminal (pasteCell f u)
+  ...
+  155:   letI : IsIso ((pasteCell f u).app (⊤_ Over ((𝟭 (Over B)).obj (Over.mk u)).left)) := sorry
+  156:   have := isIso_of_isCartesian (pasteCell f u) (paste f u)
+Poly/ForMathlib/CategoryTheory/PartialProduct.lean:131 sorry; nearest declaration at line 126:
+  126: def Fan.ext {c c' : Fan s X} (e : c.pt ≅ c'.pt)
+  127:     (h₁ : e.hom ≫ c'.fst = c.fst)
+  128:     (h₂ : pullbackMap e.hom ≫ c'.snd = c.snd) :
+  ...
+  130:   hom := ⟨e.hom, h₁, h₂⟩
+  131:   inv := ⟨e.inv, by simp [Iso.inv_comp_eq, h₁] , by sorry⟩
+  132: 
+Poly/MvPoly/Basic.lean:60 sorry; nearest declaration at line 55:
+  55: example [HasInitial C] {X Y : C} (f : Y ⟶ X) :
+  56:     IsPullback (initial.to Y) (𝟙 _) f (initial.to X) where
+  57:       w := by aesop
+  ...
+  59:         refine ⟨?_⟩
+  60:         sorry
+  61: 
+Poly/MvPoly/Basic.lean:63 sorry; nearest declaration at line 63:
+  63: instance [HasInitial C] (X : C) : ExponentiableMorphism (initial.to X) := sorry
+  64:   -- functor := {
+  65:   --   obj := sorry
+Poly/MvPoly/Basic.lean:84 sorry; nearest declaration at line 79:
+  79: def sum {I O : C} [HasBinaryCoproducts C] (P Q : MvPoly I O) : MvPoly I O where
+  80:   E := P.E ⨿ Q.E
+  81:   B := P.B ⨿ Q.B
+  ...
+  83:   p := coprod.map P.p Q.p
+  84:   exp := sorry
+  85:   o := coprod.desc P.o Q.o
+Poly/MvPoly/Basic.lean:93 sorry; nearest declaration at line 88:
+  88: def prod {I O : C} [HasBinaryProducts C] [FinitaryExtensive C] (P Q : MvPoly I O) : MvPoly I O where
+  89:   E := (pullback (P.p ≫ P.o) Q.o) ⨿ (pullback P.o (Q.p ≫ Q.o))
+  90:   B := pullback P.o Q.o
+  ...
+  92:   p := coprod.desc (pullback.map _ _ _ _ P.p (𝟙 _) (𝟙 _) (by aesop) (by aesop)) (pullback.map _ _ _ _ (𝟙 _) Q.p (𝟙 _) (by aesop) (by aesop))
+  93:   exp := sorry -- by extensivity -- PreservesPullbacksOfInclusions
+  94:   o := pullback.fst (P.o) Q.o ≫ P.o
+Poly/MvPoly/Basic.lean:113 sorry; nearest declaration at line 107:
+  107: def idApplyIso (q : X ⟶ I) : (id I).apply (Over.mk q) ≅ Over.mk q where
+  108:   hom := by
+  109:     simp [apply]
+  ...
+  112:         dsimp
+  113:         sorry
+  114:       right := sorry
+Poly/MvPoly/Basic.lean:114 sorry; nearest declaration at line 107:
+  107: def idApplyIso (q : X ⟶ I) : (id I).apply (Over.mk q) ≅ Over.mk q where
+  108:   hom := by
+  109:     simp [apply]
+  ...
+  113:         sorry
+  114:       right := sorry
+  115:       w := sorry
+Poly/MvPoly/Basic.lean:115 sorry; nearest declaration at line 107:
+  107: def idApplyIso (q : X ⟶ I) : (id I).apply (Over.mk q) ≅ Over.mk q where
+  108:   hom := by
+  109:     simp [apply]
+  ...
+  114:       right := sorry
+  115:       w := sorry
+  116:     }
+Poly/MvPoly/Basic.lean:117 sorry; nearest declaration at line 107:
+  107: def idApplyIso (q : X ⟶ I) : (id I).apply (Over.mk q) ≅ Over.mk q where
+  108:   hom := by
+  109:     simp [apply]
+  ...
+  116:     }
+  117:   inv := sorry
+  118:   hom_inv_id := sorry
+Poly/MvPoly/Basic.lean:118 sorry; nearest declaration at line 107:
+  107: def idApplyIso (q : X ⟶ I) : (id I).apply (Over.mk q) ≅ Over.mk q where
+  108:   hom := by
+  109:     simp [apply]
+  ...
+  117:   inv := sorry
+  118:   hom_inv_id := sorry
+  119:   inv_hom_id := sorry
+Poly/MvPoly/Basic.lean:119 sorry; nearest declaration at line 107:
+  107: def idApplyIso (q : X ⟶ I) : (id I).apply (Over.mk q) ≅ Over.mk q where
+  108:   hom := by
+  109:     simp [apply]
+  ...
+  118:   hom_inv_id := sorry
+  119:   inv_hom_id := sorry
+  120: 
+Poly/MvPoly/Basic.lean:244 sorry; nearest declaration at line 241:
+  241: def functorIsoFunctor' [HasBinaryProducts C] (P : UvPoly E B) : P.functor ≅ P.functor' := by
+  242:   unfold functor' auxFunctor functor MvPoly.functor toMvPoly
+  243:   simp
+  ...
+  244:   sorry
+  245: 
+Poly/Type/Univariate.lean:152 sorry; nearest declaration at line 144:
+  144: def sumEquiv : (P.sum Q) X ≃ P X ⊕ Q X where
+  145:   toFun := fun ⟨b, x⟩ => match b with
+  146:     | Sum.inl b => Sum.inl ⟨b, x⟩
+  ...
+  151:   left_inv := by
+  152:     sorry
+  153:   right_inv := by
+Poly/Type/Univariate.lean:237 sorry; nearest declaration at line 236:
+  236: example : (Poly.functor Q ⋙ Poly.functor P).obj PUnit = P Q.B := by
+  237:   sorry
+  238: 
+Poly/UvPoly/Basic.lean:64 sorry; nearest declaration at line 64:
+  64: def const [HasInitial C] (S : C) : UvPoly (⊥_ C) S := ⟨initial.to S, sorry⟩
+  65: 
+  66: def smul (S : C) (P : UvPoly E B) : UvPoly (S ⨯ E) (S ⨯ B) :=
+Poly/UvPoly/Basic.lean:67 sorry; nearest declaration at line 66:
+  66: def smul (S : C) (P : UvPoly E B) : UvPoly (S ⨯ E) (S ⨯ B) :=
+  67:   ⟨prod.map (𝟙 S) P.p, sorry⟩
+  68: 
+Poly/UvPoly/Basic.lean:73 sorry; nearest declaration at line 70:
+  70: def prod {E' B'} (P : UvPoly E B) (Q : UvPoly E' B') [HasBinaryCoproducts C] :
+  71:     UvPoly ((E ⨯ B') ⨿ (B ⨯ E')) (B ⨯ B') where
+  72:   p := coprod.desc (prod.map P.p (𝟙 B')) (prod.map (𝟙 B) Q.p)
+  ...
+  73:   exp := sorry -- perhaps we need extra assumptions on `C` to prove this, e.g. `C` is lextensive?
+  74: 
+Poly/UvPoly/Basic.lean:101 sorry; nearest declaration at line 101:
+  101: def idApplyIso (X : C) : (id B) @ X ≅ B ⨯ X := sorry
+  102: 
+  103: variable {B}
+Poly/UvPoly/Basic.lean:218 sorry; nearest declaration at line 217:
+  217: def comp {E B F D N M : C} {P : UvPoly E B} {Q : UvPoly F D} {R : UvPoly N M}
+  218:     (f : Hom P Q) (g : Hom Q R) : Hom P R := sorry
+  219: 
+Poly/UvPoly/Basic.lean:242 sorry; nearest declaration at line 236:
+  236: instance : Category (UvPoly.Total C) where
+  237:   Hom P Q := UvPoly.Hom P.poly Q.poly
+  238:   id P := UvPoly.Hom.id P.poly
+  ...
+  241:     simp [UvPoly.Hom.comp]
+  242:     sorry
+  243:   comp_id := by
+Poly/UvPoly/Basic.lean:245 sorry; nearest declaration at line 236:
+  236: instance : Category (UvPoly.Total C) where
+  237:   Hom P Q := UvPoly.Hom P.poly Q.poly
+  238:   id P := UvPoly.Hom.id P.poly
+  ...
+  244:     simp [UvPoly.Hom.comp]
+  245:     sorry
+  246:   assoc := by
+Poly/UvPoly/Basic.lean:250 sorry; nearest declaration at line 249:
+  249: def Total.ofHom {E' B' : C} (P : UvPoly E B) (Q : UvPoly E' B') (α : P.Hom Q) :
+  250:     Total.of P ⟶ Total.of Q := sorry
+  251: 
+Poly/UvPoly/Basic.lean:264 sorry; nearest declaration at line 262:
+  262: def smul_eq_prod_const [HasBinaryCoproducts C] [HasInitial C] (S : C) (P : Total C) :
+  263:     S • P ≅ Total.of ((const S).prod P.poly) where
+  264:   hom := sorry
+Poly/UvPoly/Basic.lean:265 sorry; nearest declaration at line 262:
+  262: def smul_eq_prod_const [HasBinaryCoproducts C] [HasInitial C] (S : C) (P : Total C) :
+  263:     S • P ≅ Total.of ((const S).prod P.poly) where
+  264:   hom := sorry
+  ...
+  265:   inv := sorry
+  266:   hom_inv_id := sorry
+Poly/UvPoly/Basic.lean:266 sorry; nearest declaration at line 262:
+  262: def smul_eq_prod_const [HasBinaryCoproducts C] [HasInitial C] (S : C) (P : Total C) :
+  263:     S • P ≅ Total.of ((const S).prod P.poly) where
+  264:   hom := sorry
+  ...
+  265:   inv := sorry
+  266:   hom_inv_id := sorry
+  267:   inv_hom_id := sorry
+Poly/UvPoly/Basic.lean:267 sorry; nearest declaration at line 262:
+  262: def smul_eq_prod_const [HasBinaryCoproducts C] [HasInitial C] (S : C) (P : Total C) :
+  263:     S • P ≅ Total.of ((const S).prod P.poly) where
+  264:   hom := sorry
+  ...
+  266:   hom_inv_id := sorry
+  267:   inv_hom_id := sorry
+  268: 
+Poly/UvPoly/Basic.lean:382 sorry; nearest declaration at line 379:
+  379: def compFunctorIso
+  380:     {E B D C : C} (P : UvPoly E B) (Q : UvPoly D C) :
+  381:     P.functor ⋙ Q.functor ≅ (comp P Q).functor := by
+  ...
+  382:   sorry
+  383: 
+Poly/UvPoly/Basic.lean:386 sorry; nearest declaration at line 384:
+  384: instance monoidal : MonoidalCategory (UvPoly.Total C) where
+  385:   tensorObj X Y := ⟨comp X.poly Y.poly⟩
+  386:   whiskerLeft X Y₁ Y₂ := sorry
+Poly/UvPoly/Basic.lean:387 sorry; nearest declaration at line 384:
+  384: instance monoidal : MonoidalCategory (UvPoly.Total C) where
+  385:   tensorObj X Y := ⟨comp X.poly Y.poly⟩
+  386:   whiskerLeft X Y₁ Y₂ := sorry
+  ...
+  387:   whiskerRight := sorry
+  388:   tensorUnit := sorry
+Poly/UvPoly/Basic.lean:388 sorry; nearest declaration at line 384:
+  384: instance monoidal : MonoidalCategory (UvPoly.Total C) where
+  385:   tensorObj X Y := ⟨comp X.poly Y.poly⟩
+  386:   whiskerLeft X Y₁ Y₂ := sorry
+  ...
+  387:   whiskerRight := sorry
+  388:   tensorUnit := sorry
+  389:   associator := sorry
+Poly/UvPoly/Basic.lean:389 sorry; nearest declaration at line 384:
+  384: instance monoidal : MonoidalCategory (UvPoly.Total C) where
+  385:   tensorObj X Y := ⟨comp X.poly Y.poly⟩
+  386:   whiskerLeft X Y₁ Y₂ := sorry
+  ...
+  388:   tensorUnit := sorry
+  389:   associator := sorry
+  390:   leftUnitor := sorry
+Poly/UvPoly/Basic.lean:390 sorry; nearest declaration at line 384:
+  384: instance monoidal : MonoidalCategory (UvPoly.Total C) where
+  385:   tensorObj X Y := ⟨comp X.poly Y.poly⟩
+  386:   whiskerLeft X Y₁ Y₂ := sorry
+  ...
+  389:   associator := sorry
+  390:   leftUnitor := sorry
+  391:   rightUnitor := sorry
+Poly/UvPoly/Basic.lean:391 sorry; nearest declaration at line 384:
+  384: instance monoidal : MonoidalCategory (UvPoly.Total C) where
+  385:   tensorObj X Y := ⟨comp X.poly Y.poly⟩
+  386:   whiskerLeft X Y₁ Y₂ := sorry
+  ...
+  390:   leftUnitor := sorry
+  391:   rightUnitor := sorry
+  392: 
+
+LEAN V4.34.1 LAKE DEFAULT-COVERAGE EVIDENCE
+/data/user_data/shivansg/Poly/.bump-v4.34.1/elan/toolchains/leanprover--lean4---v4.34.1/src/lean/lake/Lake/Config/LeanLibConfig.lean
+28:   srcDir : FilePath := "."
+29: 
+30:   /--
+31:   The root module(s) of the library.
+32:   Submodules of these roots (e.g., `Lib.Foo` of `Lib`) are considered
+33:   part of the library.
+34:   Defaults to a single root of the target's name.
+35:   -/
+36:   roots : Array Name := #[name]
+37: 
+38:   /--
+39:   An `Array` of module `Glob`s to build for the library.
+40:   Defaults to a `Glob.one` of each of the library's  `roots`.
+41: 
+42:   Submodule globs build every source file within their directory.
+43:   Local imports of glob'ed files (i.e., fellow modules of the workspace) are
+44:   also recursively built.
+45:   -/
+46:   globs : Array Glob := roots.map Glob.one
+84:   /--
+85:   An `Array` of library facets to build on a bare `lake build` of the library.
+86:   For example, `#[LeanLib.sharedFacet]` will build the shared library facet.
+87:   -/
+88:   defaultFacets : Array Name := #[LeanLib.leanArtsFacet]
+/data/user_data/shivansg/Poly/.bump-v4.34.1/elan/toolchains/leanprover--lean4---v4.34.1/src/lean/lake/Lake/Build/Library.lean
+32: /--
+33: Collect the local modules of a library.
+34: That is, the modules from `getModuleArray` plus their local transitive imports.
+35: -/
+36: partial def LeanLib.recCollectLocalModules
+37:   (self : LeanLib) : FetchM (Job (Array Module))
+38: := ensureJob do
+39:   let mut col : ModuleCollection := {}
+40:   for mod in (← self.getModuleArray) do
+41:     col ← go mod col (viaImport := false)
+42:   if col.hasErrors then
+43:     -- This is not considered a fatal error because we want the modules
+44:     -- built to provide better error categorization in the monitor.
+45:     logError s!"{self.name}: some modules have bad imports or could not be read"
+46:   return Job.pure col.mods
+67: def LeanLib.recBuildLean
+68:   (self : LeanLib) : FetchM (Job Unit)
+69: := do
+70:   let mods ← (← self.modules.fetch).await
+71:   mods.foldlM (init := Job.nil) fun job mod => do
+72:     return job.mix <| ← mod.leanArts.fetch
+73: 
+74: /-- The `LibraryFacetConfig` for the builtin `leanArtsFacet`. -/
+75: public def LeanLib.leanArtsFacetConfig : LibraryFacetConfig leanArtsFacet :=
+76:   mkFacetJobConfig LeanLib.recBuildLean

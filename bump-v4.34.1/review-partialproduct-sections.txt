@@ -1,0 +1,38 @@
+Source fidelity review of PartialProduct and Sections (2026-10-10)
+
+Compared current source diffs to original commit aee7df5576a9d996407731c1dffa3b9ccd5be67f.
+No blocking findings. No original public theorem or definition signature changed.
+
+PartialProduct:
+- Fan.overPullbackToStar_snd still asserts the same second-projection equality.
+  The new proof applies the existing homEquiv_left_lift identity and prod.lift_snd.
+- overPullbackToStar_prod_snd is the same general theorem instantiated at Fan.mk f g.
+- Added pullback projection/map/associativity simp rules appear only in proof bodies
+  of category composition and universal-property lemmas. Category data, cone data,
+  assumptions, projection conditions, and conclusions are unchanged.
+- Functor namespace qualification selects the same namespace as before.
+- Existing Fan.ext inverse right-commutativity sorry remains unchanged. It is the
+  sole source hole in this module and explains the warning in partial-product-repair-3.log.
+
+Sections:
+- sectionsCurry still constructs the same pullback lift, and sectionsUncurry still
+  uses the same product/tensor comparison followed by uncurry. Only obligations differ.
+- coreHomEquiv still pairs those two maps, with unchanged inverse and naturality laws.
+- Two private projection lemmas were added; their proofs are pullback.lift_snd.
+- Explicit equality chains preserve directions of composition and use precisely the
+  original curry/uncurry, iso cancellation, and pullback identities. No assumptions added.
+- Zero literal source holes, no suppressions, and no changed global settings.
+
+Verification observed:
+- PartialProduct target build: success, 965 jobs, one original Fan.ext sorry warning.
+- Sections target build: success, 965 jobs, no warnings.
+- Separate final axiom/dependency audit remains needed to report effects of existing
+  repository-wide placeholders; these two target builds alone do not establish that.
+
+Snapshots:
+Poly/ForMathlib/CategoryTheory/PartialProduct.lean
+  SHA256 a36afa584d707f71fb004fd4a1d923d21b873eb7f49789598083988c81feeaee
+  Hole keywords excluding comments: original 1; reviewed 1
+Poly/ForMathlib/CategoryTheory/Comma/Over/Sections.lean
+  SHA256 291f6b401ef6a1945b89eb379446017c5212fe12c223681d3f402de48986074f
+  Hole keywords excluding comments: original 0; reviewed 0

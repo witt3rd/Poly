@@ -1,0 +1,17 @@
+PartialProduct migration repair
+- Qualified CategoryTheory.Functor namespace to remove ambiguous-open warning.
+- Fan.overPullbackToStar_snd: replaced broad unfolding of the adjunction with the
+  homEquiv_left_lift theorem, congrArg after projection, and prod.lift_snd.
+  rewrite alone failed due to implicit-transparency type mismatch; explicit
+  congrArg plus equality transitivity compiles with no compatibility option.
+- overPullbackToStar_prod_snd now directly reuses the Fan theorem.
+- Fan category composition, partialProd.lift_snd and partialProd.hom_ext use
+  explicit pullback projection/association lemmas and unfold pullback.map where
+  needed. This repairs simplifier progress without changing statements.
+- A first attempt to use guessed map_fst/map_snd lemma names failed; the source
+  exposes pullback.map via pullback.lift, whose projection lemmas suffice.
+Verification: partial-product-repair-3.log: lake -Kenv=dev build
+Poly.ForMathlib.CategoryTheory.PartialProduct passed (965 jobs). The sole warning
+is the pre-existing sorry in Fan.ext; source hole count remains one.
+No new declarations, axioms, holes, or compatibility options. Final full build
+will also verify the subsequent line-wrapping-only cleanup.

@@ -1,0 +1,10 @@
+Presheaf migration check
+Command: ELAN_HOME=$PWD/.bump-v4.34.1/elan PATH=/home/shivansg/.elan/bin:$PATH lake -Kenv=dev build Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Presheaf
+Result: exit 0; Built Presheaf (2.8s); Build completed successfully (978 jobs).
+Log: .bump-v4.34.1/presheaf-initial.log
+Production edits: none required. Presheaf itself emitted no warnings/errors.
+Replayed warnings: six existing current LCCC.Basic warnings (ambiguous Functor open; three class reducibility declarations plus one further class declaration; defProp), being handled independently by parent. These do not arise from Presheaf.
+Source statement/data fidelity: source unchanged from HEAD, all four declarations retained (Psh, monoidalClosedOver, locallyCartesianClosed, final anonymous exponentiable instance).
+No holes or axioms present in source.
+Presheaf SHA256: 4a6e369b1e59d12e4ae02cabc9f7be0cc61bbf378ce0b31da1a814005285a25a
+Unchanged from HEAD: True

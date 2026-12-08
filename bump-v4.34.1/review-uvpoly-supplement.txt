@@ -1,0 +1,40 @@
+Independent read-only UvPoly source review
+
+Baseline: aee7df5576a9d996407731c1dffa3b9ccd5be67f
+
+Poly/UvPoly/Basic.lean
+sha256: 447ec9d50f6c47e3ef96519da72adb02c3e5d40e749a7bba5c9b3b5e1b30f56d
+Baseline/current explicit hole tokens: 19/19
+Token lists equal: True
+
+Poly/UvPoly/UPFan.lean
+sha256: 48f57a124038c588798d14a0ff55c4d1269e8a7b0c55a1e59ed17bb189267495
+Baseline/current explicit hole tokens: 2/2
+Token lists equal: True
+
+Poly/UvPoly/UPIso.lean
+sha256: 6db14712e1d784cb3bcfd83a4b73d70ca2ebf1caca6c6918a03d043e29b2ab18
+Baseline/current explicit hole tokens: 0/0
+Token lists equal: True
+
+UvPoly.Basic:
+- Namespace qualification selects the same intended Functor and PartialProduct APIs.
+- verticalNatTrans's four TwoSquare sides are now explicit, and natTrans is extracted from the same pasted square. No component map or mathematical hypothesis was replaced.
+- The partial-product fan and its lift datum are unchanged. fac_left states the existing Over morphism equation directly. Uniqueness uses the public adjunction counit identity instead of unfolding the adjunction implementation; its quantified statement is unchanged.
+- proj_snd is the same equation, now closed by definitional equality.
+- comp.p is byte-for-byte the same two pullback projections composed. Its exponentiability proof uses the same pullback witnesses with explicit projection types and composition.
+- comp, compFunctorIso, and monoidal remove repeated HasPullbacks/HasTerminal binders while outer section constraints remain. Mathematical assumptions are unchanged, but explicit instance-parameter arity can change; this is an API normalization, not a claim of identical elaborated signatures. uvpoly-initial-build.log lines128–147 reports two HasPullbacks and two HasTerminal parameters for each declaration, whereas uvpoly-signatures.log from the current compiler shows one of each. The duplicate assumptions are Prop-valued; uvpoly-binder-audit.log verifies their proof-irrelevant equality and equivalent logical strength. External explicit-@ callers supplying duplicated witnesses must omit them. No original Lean4.28 binary signatures were printed; see review-uvpoly-signature-review.txt.
+- The only added option is scoped to isLimitFan: backward.isDefEq.respectTransparency=false. It changes elaboration compatibility, not kernel trust or warning suppression. uvpoly-final-option-narrowing.log independently confirms that the narrower .types=false on the final source fails fac_right with an implicit-transparency type mismatch. Earlier build2 also had a parser error, so the clean scratch run is the reliable narrowing evidence.
+- uvpoly-repair-build-6.log reports success (980 jobs). Its warnings are the existing source sorry warnings and dependency replays; it has no compiler error or unrelated warning.
+
+UPFan:
+- The only source edit is qualifying the opened namespace as CategoryTheory.UvPoly.PartialProduct. All declarations, bodies, assumptions, and original hole tokens remain unchanged.
+
+UPIso (final frozen source independently reviewed):
+- All declaration statements and data definitions are unchanged.
+- partProdsOver_obj_map explicitly unfolds the functor-instance/Sigma presentation and exposes the pullback identity map with explicit f/g indices before simp and rfl. The map equation remains unchanged.
+- equiv_app now closes the existing definitional equality by rfl; naturality_left closes the remaining definitional equality by rfl.
+- naturality_right uses the previously proved partProdsOver_obj_map instead of asking simp to reconstruct the same fact.
+- No compatibility options or source holes were added. upiso-repair-build-7.log reports success (986 jobs), no UPIso warnings; only existing dependency sorry warnings were replayed.
+
+Scope: this review reads the exact source diff and existing logs; it does not rerun a build or change production files. Whole-project success and exact supplemental coverage require the parent final gate.

@@ -1,0 +1,64 @@
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:117:  sorry
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:123:  ≅ map (w f u) ⋙ pushforward f := sorry
+Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:151:  letI : IsIso ((pasteCell f u).app (⊤_ Over ((𝟭 (Over B)).obj (Over.mk u)).left)) := sorry
+Poly/ForMathlib/CategoryTheory/PartialProduct.lean:126:  inv := ⟨e.inv, by simp [Iso.inv_comp_eq, h₁] , by sorry⟩
+Poly/MvPoly/Basic.lean:20:-- TODO: there are various `sorry`-carrying proofs in below which require instances of
+Poly/MvPoly/Basic.lean:60:        sorry
+Poly/MvPoly/Basic.lean:63:instance [HasInitial C] (X : C) : ExponentiableMorphism (initial.to X) := sorry
+Poly/MvPoly/Basic.lean:65:  --   obj := sorry
+Poly/MvPoly/Basic.lean:66:  --   map := sorry
+Poly/MvPoly/Basic.lean:68:  -- adj := sorry
+Poly/MvPoly/Basic.lean:84:  exp := sorry
+Poly/MvPoly/Basic.lean:93:  exp := sorry -- by extensivity -- PreservesPullbacksOfInclusions
+Poly/MvPoly/Basic.lean:113:        sorry
+Poly/MvPoly/Basic.lean:114:      right := sorry
+Poly/MvPoly/Basic.lean:115:      w := sorry
+Poly/MvPoly/Basic.lean:117:  inv := sorry
+Poly/MvPoly/Basic.lean:118:  hom_inv_id := sorry
+Poly/MvPoly/Basic.lean:119:  inv_hom_id := sorry
+Poly/MvPoly/Basic.lean:244:  sorry
+Poly/Type/Univariate.lean:152:    sorry
+Poly/Type/Univariate.lean:237:  sorry
+Poly/UvPoly/Basic.lean:31:-- TODO: there are various `sorry`-carrying proofs in below which require instances of
+Poly/UvPoly/Basic.lean:64:def const [HasInitial C] (S : C) : UvPoly (⊥_ C) S := ⟨initial.to S, sorry⟩
+Poly/UvPoly/Basic.lean:67:  ⟨prod.map (𝟙 S) P.p, sorry⟩
+Poly/UvPoly/Basic.lean:73:  exp := sorry -- perhaps we need extra assumptions on `C` to prove this, e.g. `C` is lextensive?
+Poly/UvPoly/Basic.lean:101:def idApplyIso (X : C) : (id B) @ X ≅ B ⨯ X := sorry
+Poly/UvPoly/Basic.lean:217:    (f : Hom P Q) (g : Hom Q R) : Hom P R := sorry
+Poly/UvPoly/Basic.lean:241:    sorry
+Poly/UvPoly/Basic.lean:244:    sorry
+Poly/UvPoly/Basic.lean:249:    Total.of P ⟶ Total.of Q := sorry
+Poly/UvPoly/Basic.lean:263:  hom := sorry
+Poly/UvPoly/Basic.lean:264:  inv := sorry
+Poly/UvPoly/Basic.lean:265:  hom_inv_id := sorry
+Poly/UvPoly/Basic.lean:266:  inv_hom_id := sorry
+Poly/UvPoly/Basic.lean:375:  sorry
+Poly/UvPoly/Basic.lean:379:  whiskerLeft X Y₁ Y₂ := sorry
+Poly/UvPoly/Basic.lean:380:  whiskerRight := sorry
+Poly/UvPoly/Basic.lean:381:  tensorUnit := sorry
+Poly/UvPoly/Basic.lean:382:  associator := sorry
+Poly/UvPoly/Basic.lean:383:  leftUnitor := sorry
+Poly/UvPoly/Basic.lean:384:  rightUnitor := sorry
+Poly/UvPoly/UPFan.lean:27:    · sorry
+Poly/UvPoly/UPFan.lean:32:    · sorry
+Poly/deprecated/Basic.lean:384:    obj := fun X => sorry
+Poly/deprecated/Basic.lean:385:    map := sorry
+Poly/deprecated/Basic.lean:387:  hom_inv_id := sorry
+Poly/deprecated/Basic.lean:388:  inv_hom_id := sorry
+Poly/deprecated/Basic.lean:392:  sorry -- I can't seem to infer that the inverse equivalence used above is an equivalence.
+Poly/deprecated/Exponentiable.lean:133:  · simp; sorry
+Poly/deprecated/Exponentiable.lean:139:--   sorry
+Poly/deprecated/Exponentiable.lean:143:--   sorry
+Poly/deprecated/LCCC.lean:152:            · sorry
+Poly/deprecated/LCCC.lean:153:            · sorry
+Poly/deprecated/LCCC.lean:169:    rightAdj := sorry
+Poly/deprecated/LCCC.lean:170:    adj := sorry
+Poly/deprecated/PartialProduct.lean:124:  inv := ⟨e.inv, by simp [Iso.inv_comp_eq, h₁] , by sorry⟩
+Poly/deprecated/PartialProduct.lean:204:  sorry
+Poly/deprecated/PartialProduct.lean:249:  sorry
+Poly/deprecated/PartialProduct.lean:268:  sorry
+Poly/deprecated/PartialProduct.lean:272:instance hasPartialProduct.id [HasBinaryProduct B X] : HasPartialProduct (𝟙 B) X := by sorry
+Poly/deprecated/PartialProduct.lean:274:def partialProd.id [HasBinaryProduct B X] : partialProd (𝟙 B) X ≅ B ⨯ X := sorry
+Poly/deprecated/PartialProduct.lean:278:  sorry
+Poly/deprecated/PartialProduct.lean:284:  sorry
+Poly/deprecated/Slice.lean:90:--   sorry

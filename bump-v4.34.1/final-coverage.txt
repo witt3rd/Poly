@@ -1,0 +1,80 @@
+Final source coverage audit
+
+Baseline: aee7df5576a9d996407731c1dffa3b9ccd5be67f
+Original source modules: 38 (lakefile excluded).
+Module partition: default=22, supplemental=2, excluded=14
+Default import closure unchanged from baseline: True
+
+Explicit source sorry tokens (comments/strings masked):
+- default_before_exit: 35
+- default_skipped_tail: 1
+- supplemental: 2
+- excluded: 18
+- total: 56
+Admit: 0; axiom: 0.
+Every original source file hole count unchanged: True
+
+#exit coverage:
+- Poly/MvPoly/Basic.lean:221; baseline line 221; exit and suffix byte-identical: True; skipped holes: 1
+
+Review of source-audit.py:
+- Nested-comment/string masking and import traversal fit these current sources.
+- Its import-closure token total includes post-#exit source. Its heading now says
+  IMPORT-CLOSURE SOURCE HOLE CONTEXT (INCLUDING ANY POST-#exit SOURCE).
+  This supplement separates the 35 elaborated default tokens from one skipped token.
+- Its outside-closure set has 16 modules; two supplemental modules leave 14 excluded.
+- This is source coverage, not a declaration/axiom dependency or compiler-success audit.
+- It scans git-tracked files. Vendor is currently untracked; this supplement anchors
+  primary inventory to the original commit and records vendor source/config separately.
+- No Lean source, Lake configuration, or dependency source was changed by this audit.
+
+Separate vendor inventory:
+- vendor/checkdecls/Main.lean: source module, 0 source hole tokens
+- vendor/checkdecls/lakefile.lean: package config, 0 source hole tokens
+
+DEFAULT MODULES (22)
+Poly
+Poly.Bifunctor.Basic
+Poly.Bifunctor.Sigma
+Poly.ForMathlib.CategoryTheory.CommSq
+Poly.ForMathlib.CategoryTheory.Comma.Over.Basic
+Poly.ForMathlib.CategoryTheory.Comma.Over.Pullback
+Poly.ForMathlib.CategoryTheory.Comma.Over.Sections
+Poly.ForMathlib.CategoryTheory.Elements
+Poly.ForMathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Presheaf
+Poly.ForMathlib.CategoryTheory.NatIso
+Poly.ForMathlib.CategoryTheory.NatTrans
+Poly.ForMathlib.CategoryTheory.PartialProduct
+Poly.ForMathlib.CategoryTheory.Types
+Poly.MvPoly.Basic
+Poly.Type.Univariate
+Poly.UvPoly.Basic
+Poly.UvPoly.Limits
+Poly.UvPoly.UPIso
+
+SUPPLEMENTAL MODULES (2)
+Poly.UvPoly.UPFan
+Poly.Widget.CommDiag
+
+EXCLUDED MODULES (14)
+Notes.HowNameSpacesWorkInLean
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic_old
+Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley_old
+Poly.deprecated.Basic
+Poly.deprecated.Exponentiable
+Poly.deprecated.ForMathlib
+Poly.deprecated.LCCC
+Poly.deprecated.LCCC.Basic
+Poly.deprecated.LCCC.BeckChevalley
+Poly.deprecated.LCCC.Presheaf
+Poly.deprecated.LCCC.Presheaf_test
+Poly.deprecated.LawvereTheory
+Poly.deprecated.PartialProduct
+Poly.deprecated.Slice
+
+Machine-readable locations, source hashes, and counts: final-coverage.json
+Rerun: python3 .bump-v4.34.1/final-coverage-audit.py
