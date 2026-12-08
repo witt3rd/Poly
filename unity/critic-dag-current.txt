@@ -1,0 +1,391 @@
+{
+  "source": "regex",
+  "chunks": [
+    {
+      "id": "isCartesian_cellLeft",
+      "title": "isCartesian_cellLeft",
+      "summary": "Prove lemma isCartesian_cellLeft.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "lemma isCartesian_cellLeft : IsCartesian (cellLeft f u)",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "lemma",
+      "declarations": [
+        "isCartesian_cellLeft"
+      ],
+      "lean_decl": "isCartesian_cellLeft",
+      "lean_file": "Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean",
+      "lean_decl_lines": [
+        114,
+        121
+      ]
+    },
+    {
+      "id": "cellRight'",
+      "title": "cellRight'",
+      "summary": "Prove def cellRight'.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "def cellRight' : pushforward (g f u) \u22d9 map (v f u)\n  \u2245 map (w f u) \u22d9 pushforward f",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "cellRight'"
+      ],
+      "lean_decl": "cellRight'",
+      "lean_file": "Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean",
+      "lean_decl_lines": [
+        126,
+        127
+      ]
+    },
+    {
+      "id": "pentagonIso",
+      "title": "pentagonIso",
+      "summary": "Prove def pentagonIso.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "def pentagonIso : map u \u22d9 pushforward f \u2245\n  pullback (e f u) \u22d9 pushforward (g f u) \u22d9 map (v f u)",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "pentagonIso"
+      ],
+      "lean_decl": "pentagonIso",
+      "lean_file": "Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean",
+      "lean_decl_lines": [
+        152,
+        159
+      ]
+    },
+    {
+      "id": "Poly/ForMathlib/CategoryTheory/PartialProduct.lean:Fan.ext",
+      "title": "Fan.ext",
+      "summary": "Prove def Fan.ext.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "def Fan.ext {c c' : Fan s X} (e : c.pt \u2245 c'.pt)\n    (h\u2081 : e.hom \u226b c'.fst = c.fst)\n    (h\u2082 : pullbackMap e.hom \u226b c'.snd = c.snd) :\n    c \u2245 c'",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "Poly/ForMathlib/CategoryTheory/PartialProduct.lean:Fan.ext"
+      ],
+      "lean_decl": "Poly/ForMathlib/CategoryTheory/PartialProduct.lean:Fan.ext",
+      "lean_file": "Poly/ForMathlib/CategoryTheory/PartialProduct.lean",
+      "lean_decl_lines": [
+        126,
+        131
+      ]
+    },
+    {
+      "id": "id",
+      "title": "id",
+      "summary": "Prove def id.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "@[simps!]\ndef id (I : C) : MvPoly I I",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "id"
+      ],
+      "lean_decl": "id",
+      "lean_file": "Poly/MvPoly/Basic.lean",
+      "lean_decl_lines": [
+        51,
+        72
+      ]
+    },
+    {
+      "id": "sum",
+      "title": "sum",
+      "summary": "Prove def sum.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "def sum {I O : C} [HasBinaryCoproducts C] (P Q : MvPoly I O) : MvPoly I O",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "sum"
+      ],
+      "lean_decl": "sum",
+      "lean_file": "Poly/MvPoly/Basic.lean",
+      "lean_decl_lines": [
+        81,
+        89
+      ]
+    },
+    {
+      "id": "sumEquiv",
+      "title": "sumEquiv",
+      "summary": "Prove def sumEquiv.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "def sumEquiv : (P.sum Q) X \u2243 P X \u2295 Q X",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "sumEquiv"
+      ],
+      "lean_decl": "sumEquiv",
+      "lean_file": "Poly/Type/Univariate.lean",
+      "lean_decl_lines": [
+        144,
+        156
+      ]
+    },
+    {
+      "id": "comp.functor",
+      "title": "comp.functor",
+      "summary": "Prove def comp.functor.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "def comp.functor : Poly.functor (Q.comp P) \u2245 Poly.functor Q \u22d9 Poly.functor P",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "comp.functor"
+      ],
+      "lean_decl": "comp.functor",
+      "lean_file": "Poly/Type/Univariate.lean",
+      "lean_decl_lines": [
+        225,
+        242
+      ]
+    },
+    {
+      "id": "Poly/UvPoly/Basic.lean:const",
+      "title": "const",
+      "summary": "Prove def const.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "def const [HasInitial C] (S : C) : UvPoly (\u22a5_ C) S",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "Poly/UvPoly/Basic.lean:const"
+      ],
+      "lean_decl": "Poly/UvPoly/Basic.lean:const",
+      "lean_file": "Poly/UvPoly/Basic.lean",
+      "lean_decl_lines": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "Poly/UvPoly/Basic.lean:smul",
+      "title": "smul",
+      "summary": "Prove def smul.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "def smul (S : C) (P : UvPoly E B) : UvPoly (S \u2a2f E) (S \u2a2f B)",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "Poly/UvPoly/Basic.lean:smul"
+      ],
+      "lean_decl": "Poly/UvPoly/Basic.lean:smul",
+      "lean_file": "Poly/UvPoly/Basic.lean",
+      "lean_decl_lines": [
+        66,
+        69
+      ]
+    },
+    {
+      "id": "Poly/UvPoly/Basic.lean:prod",
+      "title": "prod",
+      "summary": "Prove def prod.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "def prod {E' B'} (P : UvPoly E B) (Q : UvPoly E' B') [HasBinaryCoproducts C] :\n    UvPoly ((E \u2a2f B') \u2a3f (B \u2a2f E')) (B \u2a2f B')",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "Poly/UvPoly/Basic.lean:prod"
+      ],
+      "lean_decl": "Poly/UvPoly/Basic.lean:prod",
+      "lean_file": "Poly/UvPoly/Basic.lean",
+      "lean_decl_lines": [
+        70,
+        76
+      ]
+    },
+    {
+      "id": "Poly/UvPoly/Basic.lean:comp",
+      "title": "comp",
+      "summary": "Prove def comp.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "@[simps!]\ndef comp\n    {E B D A : C} (P : UvPoly E B) (Q : UvPoly D A) : UvPoly (compDom P Q) (P @ A)",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "Poly/UvPoly/Basic.lean:comp"
+      ],
+      "lean_decl": "Poly/UvPoly/Basic.lean:comp",
+      "lean_file": "Poly/UvPoly/Basic.lean",
+      "lean_decl_lines": [
+        217,
+        224
+      ]
+    },
+    {
+      "id": "Poly/UvPoly/Basic.lean:Total.of",
+      "title": "Total.of",
+      "summary": "Prove def Total.of.",
+      "dependencies": [
+        "id"
+      ],
+      "status": "pending",
+      "statement": "def Total.of (P : UvPoly E B) : Total C",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "Poly/UvPoly/Basic.lean:Total.of"
+      ],
+      "lean_decl": "Poly/UvPoly/Basic.lean:Total.of",
+      "lean_file": "Poly/UvPoly/Basic.lean",
+      "lean_decl_lines": [
+        229,
+        247
+      ]
+    },
+    {
+      "id": "Poly/UvPoly/Basic.lean:Total.ofHom",
+      "title": "Total.ofHom",
+      "summary": "Prove def Total.ofHom.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "def Total.ofHom {E' B' : C} (P : UvPoly E B) (Q : UvPoly E' B') (\u03b1 : P.Hom Q) :\n    Total.of P \u27f6 Total.of Q",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "Poly/UvPoly/Basic.lean:Total.ofHom"
+      ],
+      "lean_decl": "Poly/UvPoly/Basic.lean:Total.ofHom",
+      "lean_file": "Poly/UvPoly/Basic.lean",
+      "lean_decl_lines": [
+        249,
+        260
+      ]
+    },
+    {
+      "id": "Poly/UvPoly/Basic.lean:smul_eq_prod_const",
+      "title": "smul_eq_prod_const",
+      "summary": "Prove def smul_eq_prod_const.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "@[simps!]\ndef smul_eq_prod_const [HasBinaryCoproducts C] [HasInitial C] (S : C) (P : Total C) :\n    S \u2022 P \u2245 Total.of ((const S).prod P.poly)",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "Poly/UvPoly/Basic.lean:smul_eq_prod_const"
+      ],
+      "lean_decl": "Poly/UvPoly/Basic.lean:smul_eq_prod_const",
+      "lean_file": "Poly/UvPoly/Basic.lean",
+      "lean_decl_lines": [
+        261,
+        279
+      ]
+    },
+    {
+      "id": "Poly/UvPoly/Basic.lean:compFunctorIso",
+      "title": "compFunctorIso",
+      "summary": "Prove def compFunctorIso.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "def compFunctorIso\n    {E B D C : C} (P : UvPoly E B) (Q : UvPoly D C) :\n    P.functor \u22d9 Q.functor \u2245 (comp P Q).functor",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "Poly/UvPoly/Basic.lean:compFunctorIso"
+      ],
+      "lean_decl": "Poly/UvPoly/Basic.lean:compFunctorIso",
+      "lean_file": "Poly/UvPoly/Basic.lean",
+      "lean_decl_lines": [
+        379,
+        382
+      ]
+    },
+    {
+      "id": "Poly/UvPoly/Basic.lean:monoidal",
+      "title": "monoidal",
+      "summary": "Prove instance monoidal.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "instance monoidal : MonoidalCategory (UvPoly.Total C)",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "instance",
+      "declarations": [
+        "Poly/UvPoly/Basic.lean:monoidal"
+      ],
+      "lean_decl": "Poly/UvPoly/Basic.lean:monoidal",
+      "lean_file": "Poly/UvPoly/Basic.lean",
+      "lean_decl_lines": [
+        384,
+        395
+      ]
+    },
+    {
+      "id": "equiv",
+      "title": "equiv",
+      "summary": "Prove def equiv.",
+      "dependencies": [],
+      "status": "pending",
+      "statement": "@[simps]\ndef equiv (P : UvPoly E B) (\u0393 : C) (X : C) :\n    (\u0393 \u27f6 P @ X) \u2243 (b : \u0393 \u27f6 B) \u00d7 (pullback b P.p \u27f6 X)",
+      "kernel_type_repr": "",
+      "type_dependencies": [],
+      "type": "def",
+      "declarations": [
+        "equiv"
+      ],
+      "lean_decl": "equiv",
+      "lean_file": "Poly/UvPoly/UPFan.lean",
+      "lean_decl_lines": [
+        17,
+        34
+      ]
+    }
+  ],
+  "layers": [
+    [
+      "Poly/ForMathlib/CategoryTheory/PartialProduct.lean:Fan.ext",
+      "Poly/UvPoly/Basic.lean:Total.ofHom",
+      "Poly/UvPoly/Basic.lean:comp",
+      "Poly/UvPoly/Basic.lean:compFunctorIso",
+      "Poly/UvPoly/Basic.lean:const",
+      "Poly/UvPoly/Basic.lean:monoidal",
+      "Poly/UvPoly/Basic.lean:prod",
+      "Poly/UvPoly/Basic.lean:smul",
+      "Poly/UvPoly/Basic.lean:smul_eq_prod_const",
+      "cellRight'",
+      "comp.functor",
+      "equiv",
+      "id",
+      "isCartesian_cellLeft",
+      "pentagonIso",
+      "sum",
+      "sumEquiv"
+    ],
+    [
+      "Poly/UvPoly/Basic.lean:Total.of"
+    ]
+  ]
+}

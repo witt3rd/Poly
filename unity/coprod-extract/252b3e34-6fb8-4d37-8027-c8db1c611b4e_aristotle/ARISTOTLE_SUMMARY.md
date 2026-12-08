@@ -1,0 +1,12 @@
+# Summary of changes for run 252b3e34-6fb8-4d37-8027-c8db1c611b4e
+I proved `CategoryTheory.coprod_desc_exponentiable` in `RequestProject/CoprodExponentiable.lean`, using exactly the statement you gave. The file builds with no `sorry`, `admit` or new axioms. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Imports:** besides your two imports, the file needs two more. `Mathlib.CategoryTheory.Limits.Constructions.Over.Basic` supplies binary products in `Over S`. `Mathlib.CategoryTheory.Adjunction.PartialAdjoint` lets me build a left adjoint by showing each hom-functor is representable.
+
+**How the proof works:** it uses a weaker form of your first suggested approach. It only needs pulling back along `inl` and `inr` to be *jointly fully faithful*, not the full equivalence `Over (A ⨿ B) ≌ Over A × Over B`, so essential surjectivity is never proved. There are three helper results:
+
+1. **`isLeftAdjoint_of_jointly_fullyFaithful`** (a general fact): suppose `L : C ⥤ D`, the functors `E₁ : D ⥤ D₁` and `E₂ : D ⥤ D₂` are jointly fully faithful (`φ ↦ (E₁.map φ, E₂.map φ)` is bijective on homs), `L ⋙ E₁` and `L ⋙ E₂` are left adjoints with right adjoints `R₁` and `R₂`, and `C` has binary products. Then `L` is a left adjoint. Its right adjoint sends `Y` to `R₁(E₁ Y) ⨯ R₂(E₂ Y)`. I proved this by giving an explicit natural representation of `X ↦ (L X ⟶ Y)`.
+2. **`isColimitPullbackCoprodInlInr`**: in an extensive category, an object `Y` over `A ⨿ B` is the coproduct of its pullbacks along `inl` and `inr`. This comes from the van Kampen property of the binary coproduct.
+3. **`pullback_inl_inr_bijective`**: the two pullback functors `Over (A ⨿ B) ⥤ Over A` and `Over (A ⨿ B) ⥤ Over B` are jointly fully faithful. Injectivity and surjectivity both use the coproduct decomposition from step 2.
+
+**Main theorem:** pulling back along `coprod.desc f g` and then along `inl` is isomorphic (via `Over.pullbackComp` and `coprod.inl_desc`) to `Over.pullback f`, which is a left adjoint by hypothesis. The same holds for `inr` and `g`. Step 1 then gives the result. The resulting right adjoint is \(Y \mapsto \Pi_f(\mathrm{inl}^*Y) \times \Pi_g(\mathrm{inr}^*Y)\) in `Over S`, as your first suggestion predicted.

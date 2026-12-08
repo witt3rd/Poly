@@ -1,0 +1,64 @@
+def CategoryTheory.Total.ofHom.{u_1, u_2} : {C : Type u_1} →
+  [inst : CategoryTheory.Category.{u_2, u_1} C] →
+    [inst_1 : @CategoryTheory.Limits.HasPullbacks.{u_2, u_1} C inst] →
+      {E B E' B' : C} →
+        (P : @CategoryTheory.UvPoly.{u_1, u_2} C inst inst_1 E B) →
+          (Q : @CategoryTheory.UvPoly.{u_1, u_2} C inst inst_1 E' B') →
+            (α : @CategoryTheory.UvPoly.Hom.{u_1, u_2} C inst inst_1 E B E' B' P Q) →
+              @Quiver.Hom.{max u_1 u_2, max u_2 u_1} (@CategoryTheory.UvPoly.Total.{u_1, u_2} C inst inst_1)
+                (@CategoryTheory.CategoryStruct.toQuiver.{max u_1 u_2, max u_1 u_2}
+                  (@CategoryTheory.UvPoly.Total.{u_1, u_2} C inst inst_1)
+                  (@CategoryTheory.Category.toCategoryStruct.{max u_1 u_2, max u_1 u_2}
+                    (@CategoryTheory.UvPoly.Total.{u_1, u_2} C inst inst_1)
+                    (@CategoryTheory.instCategoryTotal.{u_1, u_2} C inst inst_1)))
+                (@CategoryTheory.UvPoly.Total.of.{u_1, u_2} C inst inst_1 E B P)
+                (@CategoryTheory.UvPoly.Total.of.{u_1, u_2} C inst inst_1 E' B' Q) :=
+fun {C : Type u_1} [inst : CategoryTheory.Category.{u_2, u_1} C]
+    [inst_1 : @CategoryTheory.Limits.HasPullbacks.{u_2, u_1} C inst] {E B E' B' : C}
+    (P : @CategoryTheory.UvPoly.{u_1, u_2} C inst inst_1 E B)
+    (Q : @CategoryTheory.UvPoly.{u_1, u_2} C inst inst_1 E' B')
+    (α : @CategoryTheory.UvPoly.Hom.{u_1, u_2} C inst inst_1 E B E' B' P Q) =>
+  sorryAx.{max (u_1 + 1) (u_2 + 1)}
+    ((tag : Lean.Name) →
+      @Quiver.Hom.{max u_1 u_2, max u_2 u_1} (@CategoryTheory.UvPoly.Total.{u_1, u_2} C inst inst_1)
+        (@CategoryTheory.CategoryStruct.toQuiver.{max u_1 u_2, max u_1 u_2}
+          (@CategoryTheory.UvPoly.Total.{u_1, u_2} C inst inst_1)
+          (@CategoryTheory.Category.toCategoryStruct.{max u_1 u_2, max u_1 u_2}
+            (@CategoryTheory.UvPoly.Total.{u_1, u_2} C inst inst_1)
+            (@CategoryTheory.instCategoryTotal.{u_1, u_2} C inst inst_1)))
+        (@CategoryTheory.UvPoly.Total.of.{u_1, u_2} C inst inst_1 E B P)
+        (@CategoryTheory.UvPoly.Total.of.{u_1, u_2} C inst inst_1 E' B' Q))
+    Bool.false
+    (Lean.Name.num
+      (Lean.Name.str
+        (Lean.Name.str
+          (Lean.Name.num
+            (Lean.Name.str
+              (Lean.Name.str
+                (Lean.Name.str
+                  (Lean.Name.str
+                    (Lean.Name.str
+                      (Lean.Name.num
+                        (Lean.Name.num
+                          (Lean.Name.num
+                            (Lean.Name.num
+                              (Lean.Name.num
+                                (Lean.Name.num
+                                  (Lean.Name.str (Lean.Name.str (Lean.Name.str Lean.Name.anonymous "Poly") "UvPoly")
+                                    "Basic")
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 265) (instOfNatNat (nat_lit 265))))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 31) (instOfNatNat (nat_lit 31))))
+                              (@OfNat.ofNat.{0} Nat (nat_lit 265) (instOfNatNat (nat_lit 265))))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 36) (instOfNatNat (nat_lit 36))))
+                          (@OfNat.ofNat.{0} Nat (nat_lit 31) (instOfNatNat (nat_lit 31))))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 36) (instOfNatNat (nat_lit 36))))
+                      "_sorry")
+                    "_@")
+                  "Poly")
+                "UvPoly")
+              "Basic")
+            (@OfNat.ofNat.{0} Nat (nat_lit 2555549862) (instOfNatNat (nat_lit 2555549862))))
+          "_hygCtx")
+        "_hyg")
+      (@OfNat.ofNat.{0} Nat (nat_lit 36) (instOfNatNat (nat_lit 36))))
+'CategoryTheory.Total.ofHom' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

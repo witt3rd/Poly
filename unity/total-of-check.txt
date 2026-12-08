@@ -1,0 +1,7 @@
+def CategoryTheory.UvPoly.Total.of.{u_1, u_2} : {C : Type u_1} →
+  [inst : CategoryTheory.Category.{u_2, u_1} C] →
+    [inst_1 : CategoryTheory.Limits.HasPullbacks C] →
+      {E B : C} → CategoryTheory.UvPoly E B → CategoryTheory.UvPoly.Total C :=
+fun {C} [CategoryTheory.Category.{u_2, u_1} C] [CategoryTheory.Limits.HasPullbacks C] {E B} P =>
+  { E := E, B := B, poly := P }
+'CategoryTheory.UvPoly.Total.of' depends on axioms: [propext, Classical.choice, Quot.sound]

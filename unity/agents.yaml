@@ -1,0 +1,8 @@
+agents:
+  - names: [Sol1, Sol2]
+    model: gpt-6.1-sol
+    backend: codex
+    primary: true
+  - names: [Luna1, Luna2, Luna3]
+    model: gpt-6-luna
+    backend: codex

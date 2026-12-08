@@ -1,0 +1,33 @@
+⚠ [977/1151] Replayed Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
+warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:114:6: declaration uses `sorry`
+warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:126:4: declaration uses `sorry`
+warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:152:4: declaration uses `sorry`
+⚠ [989/1151] Replayed Poly.Type.Univariate
+warning: Poly/Type/Univariate.lean:144:4: declaration uses `sorry`
+warning: Poly/Type/Univariate.lean:236:0: declaration uses `sorry`
+⚠ [990/1151] Replayed Poly.ForMathlib.CategoryTheory.PartialProduct
+warning: Poly/ForMathlib/CategoryTheory/PartialProduct.lean:126:4: declaration uses `sorry`
+⚠ [1202/1207] Built Poly.UvPoly.Basic (3.2s)
+warning: Poly/UvPoly/Basic.lean:64:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:66:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:70:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:101:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:217:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:241:10: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:236:0: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:249:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:262:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:261:2: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:261:2: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:379:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:384:9: declaration uses `sorry`
+⚠ [1203/1207] Built Poly.MvPoly.Basic (3.8s)
+warning: Poly/MvPoly/Basic.lean:55:0: declaration uses `sorry`
+warning: Poly/MvPoly/Basic.lean:63:0: declaration uses `sorry`
+warning: Poly/MvPoly/Basic.lean:79:4: declaration uses `sorry`
+warning: Poly/MvPoly/Basic.lean:88:4: declaration uses `sorry`
+warning: Poly/MvPoly/Basic.lean:215:0: using 'exit' to interrupt Lean
+✔ [1204/1207] Built Poly.UvPoly.Limits (1.6s)
+✔ [1205/1207] Built Poly.UvPoly.UPIso (8.8s)
+✔ [1206/1207] Built Poly (2.9s)
+Build completed successfully (1207 jobs).

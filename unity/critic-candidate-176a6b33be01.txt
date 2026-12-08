@@ -1,0 +1,19 @@
+commit 176a6b33be01121082afcdd228ef1886d4ce19c1
+Author: openhands <openhands@all-hands.dev>
+Date:   Sun Oct 11 07:03:01 2026 -0400
+
+    Prove univariate identity evaluation iso via idIso component
+
+diff --git a/Poly/UvPoly/Basic.lean b/Poly/UvPoly/Basic.lean
+index df28252..37989d3 100644
+--- a/Poly/UvPoly/Basic.lean
++++ b/Poly/UvPoly/Basic.lean
+@@ -98,7 +98,7 @@ def idIso : (UvPoly.id B).functor ≅ star B ⋙ Over.forget B :=
+   isoWhiskerRight (isoWhiskerLeft _ (pushforwardIdIso B)) (Over.forget B)
+ 
+ /-- Evaluating the identity polynomial at an object `X` is isomorphic to `B × X`. -/
+-def idApplyIso (X : C) : (id B) @ X ≅ B ⨯ X := sorry
++def idApplyIso (X : C) : (id B) @ X ≅ B ⨯ X := (idIso B).app X
+ 
+ variable {B}
+ 

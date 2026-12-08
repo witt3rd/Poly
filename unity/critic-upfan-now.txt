@@ -1,0 +1,17 @@
+⚠ [978/981] Replayed Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
+warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:114:6: declaration uses `sorry`
+warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:126:4: declaration uses `sorry`
+warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:152:4: declaration uses `sorry`
+⚠ [980/981] Replayed Poly.UvPoly.Basic
+warning: Poly/UvPoly/Basic.lean:64:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:85:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:232:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:256:10: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:251:0: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:264:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:277:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:276:2: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:276:2: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:394:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:399:9: declaration uses `sorry`
+Build completed successfully (981 jobs).

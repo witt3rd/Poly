@@ -1,0 +1,4 @@
+'CategoryTheory.instCategoryTotal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CategoryTheory.Total.ofHom.{u_1, u_2} {C : Type u_1} [Category.{u_2, u_1} C] [Limits.HasPullbacks C] {E B E' B' : C}
+  (P : UvPoly E B) (Q : UvPoly E' B') (α : P.Hom Q) : Total.of P ⟶ Total.of Q
+'checkedOfHom' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

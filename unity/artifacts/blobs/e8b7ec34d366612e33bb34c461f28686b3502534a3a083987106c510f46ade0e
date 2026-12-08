@@ -1,0 +1,71 @@
+⚠ [972/1008] Replayed Poly.Type.Univariate
+warning: Poly/Type/Univariate.lean:144:4: declaration uses `sorry`
+warning: Poly/Type/Univariate.lean:236:0: declaration uses `sorry`
+⚠ [995/1209] Replayed Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
+warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:114:6: declaration uses `sorry`
+warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:126:4: declaration uses `sorry`
+warning: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:152:4: declaration uses `sorry`
+⚠ [1001/1209] Replayed Poly.ForMathlib.CategoryTheory.PartialProduct
+warning: Poly/ForMathlib/CategoryTheory/PartialProduct.lean:126:4: declaration uses `sorry`
+⚠ [1002/1209] Replayed Poly.UvPoly.Basic
+warning: Poly/UvPoly/Basic.lean:64:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:66:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:70:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:101:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:217:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:241:10: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:236:0: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:249:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:262:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:261:2: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:261:2: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:379:4: declaration uses `sorry`
+warning: Poly/UvPoly/Basic.lean:384:9: declaration uses `sorry`
+✔ [1206/1209] Built Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Extensive (2.1s)
+⚠ [1207/1209] Built Poly.MvPoly.Basic (3.0s)
+warning: Poly/MvPoly/Basic.lean:57:0: declaration uses `sorry`
+warning: Poly/MvPoly/Basic.lean:65:0: declaration uses `sorry`
+warning: Poly/MvPoly/Basic.lean:81:4: declaration uses `sorry`
+warning: Poly/MvPoly/Basic.lean:96:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Poly/MvPoly/Basic.lean:97:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Poly/MvPoly/Basic.lean:98:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Poly/MvPoly/Basic.lean:99:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Poly/MvPoly/Basic.lean:107:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Poly/MvPoly/Basic.lean:237:0: using 'exit' to interrupt Lean
+✔ [1208/1209] Built Poly (1.5s)
+Build completed successfully (1209 jobs).

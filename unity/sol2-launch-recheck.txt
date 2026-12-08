@@ -1,0 +1,16 @@
+.unity/sol2-test.lean:7:0: error: unknown module prefix 'Poly'
+
+No directory 'Poly' or file 'Poly.olean' in the search path entries:
+/data/user_data/shivansg/Poly/.lake/packages/Cli/.lake/build/lib/lean
+/data/user_data/shivansg/Poly/.lake/packages/batteries/.lake/build/lib/lean
+/data/user_data/shivansg/Poly/.lake/packages/Qq/.lake/build/lib/lean
+/data/user_data/shivansg/Poly/.lake/packages/aesop/.lake/build/lib/lean
+/data/user_data/shivansg/Poly/.lake/packages/proofwidgets/.lake/build/lib/lean
+/data/user_data/shivansg/Poly/.lake/packages/importGraph/.lake/build/lib/lean
+/data/user_data/shivansg/Poly/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/data/user_data/shivansg/Poly/.lake/packages/plausible/.lake/build/lib/lean
+/data/user_data/shivansg/Poly/.lake/packages/mathlib/.lake/build/lib/lean
+/data/user_data/shivansg/Poly/.worktrees/Sol2/vendor/checkdecls/.lake/build/lib/lean
+/data/user_data/shivansg/Poly/.worktrees/Sol2/.lake/build/lib/lean
+/data/user_data/shivansg/lean-toolchains/leanprover--lean4---v4.34.1/lib/lean
+/data/user_data/shivansg/lean-toolchains/leanprover--lean4---v4.34.1/lib/lean

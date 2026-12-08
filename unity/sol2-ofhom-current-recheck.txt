@@ -1,0 +1,7 @@
+def CategoryTheory.Total.ofHom.{u_1, u_2} : {C : Type u_1} →
+  [inst : Category.{u_2, u_1} C] →
+    [inst_1 : Limits.HasPullbacks C] →
+      {E B E' B' : C} → (P : UvPoly E B) → (Q : UvPoly E' B') → P.Hom Q → (UvPoly.Total.of P ⟶ UvPoly.Total.of Q) :=
+fun {C} [Category.{u_2, u_1} C] [Limits.HasPullbacks C] {E B E' B'} P Q α => sorry
+'CategoryTheory.Total.ofHom' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'probeOfHom' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

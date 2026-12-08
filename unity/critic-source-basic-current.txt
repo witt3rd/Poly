@@ -1,0 +1,410 @@
+     1	/-
+     2	Copyright (c) 2024 Sina Hazratpour. All rights reserved.
+     3	Released under Apache 2.0 license as described in the file LICENSE.
+     4	Authors: Sina Hazratpour, Wojciech Nawrocki
+     5	-/
+     6	
+     7	import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley -- LCCC.BeckChevalley
+     8	import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
+     9	import Mathlib.CategoryTheory.Functor.TwoSquare
+    10	import Poly.ForMathlib.CategoryTheory.PartialProduct
+    11	import Poly.ForMathlib.CategoryTheory.NatTrans
+    12	
+    13	
+    14	/-!
+    15	# Polynomial Functor
+    16	
+    17	The Universal property of polynomial functors is mediated through the partial product diagram
+    18	in below.
+    19	```
+    20	     X
+    21	     ^
+    22	     |
+    23	     |
+    24	     • -------fst-----> P @ X
+    25	     |                    |
+    26	     |        (pb)        | P.fstProj X
+    27	     v                    v
+    28	     E ---------------->  B
+    29	              P.p
+    30	```
+    31	-- TODO: there are various `sorry`-carrying proofs in below which require instances of
+    32	`ExponentiableMorphism` for various constructions on morphisms. They need to be defined in
+    33	`Poly.Exponentiable`.
+    34	-/
+    35	
+    36	noncomputable section
+    37	
+    38	namespace CategoryTheory
+    39	
+    40	open Category Limits CategoryTheory.Functor Adjunction Over ExponentiableMorphism
+    41	  LocallyCartesianClosed
+    42	
+    43	variable {C : Type*} [Category C] [HasPullbacks C]
+    44	
+    45	/-- `P : UvPoly C` is a polynomial functors in a single variable -/
+    46	structure UvPoly (E B : C) where
+    47	  (p : E ⟶ B)
+    48	  (exp : ExponentiableMorphism p := by infer_instance)
+    49	
+    50	attribute [instance] UvPoly.exp
+    51	
+    52	namespace UvPoly
+    53	
+    54	open TwoSquare
+    55	
+    56	variable [HasTerminal C]
+    57	
+    58	instance : HasBinaryProducts C :=
+    59	  hasBinaryProducts_of_hasTerminal_and_pullbacks C
+    60	
+    61	variable {E B : C}
+    62	
+    63	/-- The constant polynomial in many variables: for this we need the initial object -/
+    64	def const [HasInitial C] (S : C) : UvPoly (⊥_ C) S := ⟨initial.to S, sorry⟩
+    65	
+    66	def smul (S : C) (P : UvPoly E B) : UvPoly (S ⨯ E) (S ⨯ B) :=
+    67	  ⟨prod.map (𝟙 S) P.p, by
+    68	    exact ExponentiableMorphism.of_isPullback
+    69	      (show IsPullback (prod.map (𝟙 S) P.p) prod.snd prod.snd P.p from {
+    70	        isLimit' := ⟨PullbackCone.isLimitAux' _ (fun t ↦ by
+    71	          refine ⟨prod.lift (t.fst ≫ prod.fst) t.snd, ?_, ?_, ?_⟩
+    72	          · change prod.lift (t.fst ≫ prod.fst) t.snd ≫ prod.map (𝟙 S) P.p = t.fst
+    73	            ext <;> simp [PullbackCone.condition]
+    74	          · change prod.lift (t.fst ≫ prod.fst) t.snd ≫ prod.snd = t.snd
+    75	            simp
+    76	          · intro m h₁ h₂
+    77	            dsimp only [PullbackCone.mk] at m h₁ h₂ ⊢
+    78	            change m ≫ prod.map (𝟙 S) P.p = t.fst at h₁
+    79	            change m ≫ prod.snd = t.snd at h₂
+    80	            apply prod.hom_ext
+    81	            · simpa using congrArg (fun k ↦ k ≫ prod.fst) h₁
+    82	            · simpa using h₂)⟩ })⟩
+    83	
+    84	/-- The product of two polynomials in a single variable. -/
+    85	def prod {E' B'} (P : UvPoly E B) (Q : UvPoly E' B') [HasBinaryCoproducts C] :
+    86	    UvPoly ((E ⨯ B') ⨿ (B ⨯ E')) (B ⨯ B') where
+    87	  p := coprod.desc (prod.map P.p (𝟙 B')) (prod.map (𝟙 B) Q.p)
+    88	  exp := sorry -- perhaps we need extra assumptions on `C` to prove this, e.g. `C` is lextensive?
+    89	
+    90	/-- For a category `C` with binary products, `P.functor : C ⥤ C` is the functor associated
+    91	to a single variable polynomial `P : UvPoly E B`. -/
+    92	def functor (P : UvPoly E B) : C ⥤ C :=
+    93	  star E ⋙ pushforward P.p ⋙ Over.forget B
+    94	
+    95	/-- The evaluation function of a polynomial `P` at an object `X`. -/
+    96	def apply (P : UvPoly E B) : C → C := (P.functor).obj
+    97	
+    98	@[inherit_doc]
+    99	infix:90 " @ " => UvPoly.apply
+   100	
+   101	instance (P : UvPoly E B) : Limits.PreservesLimitsOfShape WalkingCospan P.functor := by
+   102	  unfold functor
+   103	  infer_instance
+   104	
+   105	variable (B)
+   106	
+   107	/-- The identity polynomial functor in single variable. -/
+   108	@[simps!]
+   109	def id : UvPoly B B := ⟨𝟙 B, by infer_instance⟩
+   110	
+   111	/-- The functor associated to the identity polynomial is isomorphic to the identity functor. -/
+   112	def idIso : (UvPoly.id B).functor ≅ star B ⋙ Over.forget B :=
+   113	  isoWhiskerRight (isoWhiskerLeft _ (pushforwardIdIso B)) (Over.forget B)
+   114	
+   115	/-- Evaluating the identity polynomial at an object `X` is isomorphic to `B × X`. -/
+   116	def idApplyIso (X : C) : (id B) @ X ≅ B ⨯ X := (idIso B).app X
+   117	
+   118	variable {B}
+   119	
+   120	/-- The fstProjection morphism from `∑ b : B, X ^ (E b)` to `B` again. -/
+   121	def fstProj (P : UvPoly E B) (X : C) : P @ X ⟶ B :=
+   122	  ((Over.star E ⋙ pushforward P.p).obj X).hom
+   123	
+   124	@[reassoc (attr := simp)]
+   125	lemma map_fstProj {X Y : C} (P : UvPoly E B) (f : X ⟶ Y) :
+   126	    P.functor.map f ≫ P.fstProj Y = P.fstProj X := by
+   127	  simp [fstProj, functor]
+   128	
+   129	/-- A vertical map `ρ : P.p ⟶ Q.p` of polynomials (i.e. a commutative triangle)
+   130	```
+   131	    ρ
+   132	E ----> F
+   133	 \     /
+   134	  \   /
+   135	   \ /
+   136	    B
+   137	```
+   138	induces a natural transformation `Q.functor ⟶ P.functor ` obtained by pasting the following 2-cells
+   139	```
+   140	              Q.p
+   141	C --- >  C/F ----> C/B -----> C
+   142	|         |          |        |
+   143	|   ↙     | ρ*  ≅    |   =    |
+   144	|         v          v        |
+   145	C --- >  C/E ---->  C/B ----> C
+   146	              P.p
+   147	```
+   148	-/
+   149	def verticalNatTrans {F : C} (P : UvPoly E B) (Q : UvPoly F B) (ρ : E ⟶ F) (h : P.p = ρ ≫ Q.p) :
+   150	    Q.functor ⟶ P.functor := by
+   151	  have sq : CommSq ρ P.p Q.p (𝟙 _) := by simp [h]
+   152	  let cellLeft : TwoSquare (star F) (𝟭 C) (Over.pullback ρ) (star E) :=
+   153	    (Over.starPullbackIsoStar ρ).hom
+   154	  let cellMid := (pushforwardPullbackTwoSquare ρ P.p Q.p (𝟙 _) sq)
+   155	  let cellLeftMidPasted := TwoSquare.whiskerRight (cellLeft ≫ₕ cellMid) (Over.pullbackId).inv
+   156	  exact (cellLeftMidPasted ≫ₕ (vId (Over.forget B))).natTrans
+   157	
+   158	/-- A cartesian map of polynomials
+   159	```
+   160	           P.p
+   161	      E -------->  B
+   162	      |            |
+   163	   φ  |            | δ
+   164	      v            v
+   165	      F -------->  D
+   166	           Q.p
+   167	```
+   168	induces a natural transformation between their associated functors obtained by pasting the following
+   169	2-cells
+   170	```
+   171	              Q.p
+   172	C --- >  C/F ----> C/D -----> C
+   173	|         |          |        |
+   174	|   ↗     | φ*  ≅    | δ* ↗   |
+   175	|         v          v        |
+   176	C --- >  C/E ---->  C/B ----> C
+   177	              P.p
+   178	```
+   179	-/
+   180	def cartesianNatTrans {D F : C} (P : UvPoly E B) (Q : UvPoly F D)
+   181	    (δ : B ⟶ D) (φ : E ⟶ F) (pb : IsPullback P.p φ δ Q.p) : P.functor ⟶ Q.functor :=
+   182	  let cellLeft : TwoSquare (𝟭 C) (Over.star F) (Over.star E) (pullback φ) :=
+   183	    (Over.starPullbackIsoStar φ).inv
+   184	  let cellMid :  TwoSquare (pullback φ) (pushforward Q.p) (pushforward P.p) (pullback δ) :=
+   185	    (pushforwardPullbackIsoSquare pb.flip).inv
+   186	  let cellRight : TwoSquare (pullback δ) (Over.forget D) (Over.forget B) (𝟭 C) :=
+   187	    pullbackForgetTwoSquare δ
+   188	  let := cellLeft ≫ᵥ cellMid ≫ᵥ cellRight
+   189	  this
+   190	
+   191	open NatTrans in
+   192	theorem isCartesian_cartesianNatTrans {D F : C} (P : UvPoly E B) (Q : UvPoly F D)
+   193	    (δ : B ⟶ D) (φ : E ⟶ F) (pb : IsPullback P.p φ δ Q.p) :
+   194	    NatTrans.IsCartesian (cartesianNatTrans P Q δ φ pb) :=
+   195	  (isCartesian_of_isIso _).vComp <|
+   196	  (isCartesian_of_isIso _).vComp <|
+   197	  isCartesian_pullbackForgetTwoSquare _
+   198	
+   199	/-- A morphism from a polynomial `P` to a polynomial `Q` is a pair of morphisms `e : E ⟶ E'`
+   200	and `b : B ⟶ B'` such that the diagram
+   201	```
+   202	      E -- P.p ->  B
+   203	      ^            |
+   204	   ρ  |            |
+   205	      |     ψ      |
+   206	      Pb --------> B
+   207	      |            |
+   208	   φ  |            | δ
+   209	      v            v
+   210	      F -- Q.p ->  D
+   211	```
+   212	is a pullback square. -/
+   213	structure Hom {F D : C} (P : UvPoly E B) (Q : UvPoly F D) where
+   214	  Pb : C
+   215	  δ : B ⟶ D
+   216	  φ : Pb ⟶ F
+   217	  ψ : Pb ⟶ B
+   218	  ρ : Pb ⟶ E
+   219	  is_pb : IsPullback ψ φ δ Q.p
+   220	  w : ρ ≫ P.p = ψ
+   221	
+   222	namespace Hom
+   223	
+   224	open IsPullback
+   225	
+   226	/-- The identity morphism in the category of polynomials. -/
+   227	def id (P : UvPoly E B) : Hom P P := ⟨E, 𝟙 B, 𝟙 _ , P.p , 𝟙 _, IsPullback.of_id_snd, by simp⟩
+   228	
+   229	-- def vertCartExchange
+   230	
+   231	/-- The composition of morphisms in the category of polynomials. -/
+   232	def comp {E B F D N M : C} {P : UvPoly E B} {Q : UvPoly F D} {R : UvPoly N M}
+   233	    (f : Hom P Q) (g : Hom Q R) : Hom P R := sorry
+   234	
+   235	end Hom
+   236	
+   237	variable (C) in
+   238	/-- Bundling up the the polynomials over different bases to form the underlying type of the
+   239	category of polynomials. -/
+   240	structure Total where
+   241	  {E B : C}
+   242	  (poly : UvPoly E B)
+   243	
+   244	def Total.of (P : UvPoly E B) : Total C := Total.mk P
+   245	
+   246	end UvPoly
+   247	
+   248	open UvPoly
+   249	
+   250	/-- The category of polynomial functors in a single variable. -/
+   251	instance : Category (UvPoly.Total C) where
+   252	  Hom P Q := UvPoly.Hom P.poly Q.poly
+   253	  id P := UvPoly.Hom.id P.poly
+   254	  comp := UvPoly.Hom.comp
+   255	  id_comp := by
+   256	    simp [UvPoly.Hom.comp]
+   257	    sorry
+   258	  comp_id := by
+   259	    simp [UvPoly.Hom.comp]
+   260	    sorry
+   261	  assoc := by
+   262	    simp [UvPoly.Hom.comp]
+   263	
+   264	def Total.ofHom {E' B' : C} (P : UvPoly E B) (Q : UvPoly E' B') (α : P.Hom Q) :
+   265	    Total.of P ⟶ Total.of Q := sorry
+   266	
+   267	namespace UvPoly
+   268	
+   269	variable [HasTerminal C]
+   270	
+   271	instance : SMul C (Total C) where
+   272	  smul S P := Total.of (smul S P.poly)
+   273	
+   274	/-- Scaling a polynomial `P` by an object `S` is isomorphic to the product of `const S` and the
+   275	polynomial `P`. -/
+   276	@[simps!]
+   277	def smul_eq_prod_const [HasBinaryCoproducts C] [HasInitial C] (S : C) (P : Total C) :
+   278	    S • P ≅ Total.of ((const S).prod P.poly) where
+   279	  hom := sorry
+   280	  inv := sorry
+   281	  hom_inv_id := sorry
+   282	  inv_hom_id := sorry
+   283	
+   284	variable {E B : C}
+   285	
+   286	namespace PartialProduct
+   287	
+   288	open CategoryTheory.PartialProduct
+   289	
+   290	/-- The counit of the adjunction `pullback P.p ⊣ pushforward P.p` evaluated `(star E).obj X`. -/
+   291	def ε (P : UvPoly E B) (X : C) : pullback (P.fstProj X) P.p ⟶ E ⨯ X :=
+   292	  ((ev P.p).app ((star E).obj X)).left
+   293	
+   294	/-- The partial product fan associated to a polynomial `P : UvPoly E B` and an object `X : C`. -/
+   295	@[simps -isSimp]
+   296	def fan (P : UvPoly E B) (X : C) : PartialProduct.Fan P.p X where
+   297	  pt := P @ X
+   298	  fst := P.fstProj X
+   299	  snd := ε P X ≫ prod.snd -- ((forgetAdjStar E).counit).app X
+   300	
+   301	attribute [simp] fan_pt fan_fst
+   302	
+   303	set_option backward.isDefEq.respectTransparency false in
+   304	/--
+   305	`P.PartialProduct.fan` is in fact a limit fan; this provides the univeral mapping property of the
+   306	polynomial functor.
+   307	-/
+   308	def isLimitFan (P : UvPoly E B) (X : C) : PartialProduct.IsLimit (PartialProduct.fan P X) where
+   309	  lift c := (pushforwardCurry <| overPullbackToStar c.fst c.snd).left
+   310	  fac_left := by
+   311	    intro c
+   312	    exact Over.w (pushforwardCurry (overPullbackToStar c.fst c.snd))
+   313	  fac_right := by
+   314	    intro c
+   315	    simp only [fan_snd, PartialProduct.pullbackMap, ε, ev, ← assoc, ← comp_left]
+   316	    simp_rw [homMk_eta]
+   317	    erw [← homEquiv_counit]
+   318	    simp [← ExponentiableMorphism.homEquiv_apply_eq, overPullbackToStar_prod_snd]
+   319	  uniq := by
+   320	    intro c m h_left h_right
+   321	    dsimp [pushforwardCurry]
+   322	    symm
+   323	    rw [← homMk_left m (U := Over.mk c.fst) (V := Over.mk (P.fstProj X))]
+   324	    congr 1
+   325	    apply (Adjunction.homEquiv_apply_eq (adj P.p) (overPullbackToStar c.fst c.snd) (Over.homMk m)).mpr
+   326	    simp [overPullbackToStar, PartialProduct.Fan.overPullbackToStar, PartialProduct.Fan.over]
+   327	    apply (Adjunction.homEquiv_apply_eq _ _ _).mpr
+   328	    rw [← h_right]
+   329	    rw [Adjunction.homEquiv_counit (forgetAdjStar E)]
+   330	    simp [homEquiv_counit, PartialProduct.pullbackMap, fan_snd, ε, ev, Category.assoc]
+   331	    rfl
+   332	
+   333	end PartialProduct
+   334	
+   335	open CategoryTheory.UvPoly.PartialProduct
+   336	
+   337	/-- Morphisms `b : Γ ⟶ B` and `e : pullback b P.p ⟶ X` induce a morphism `Γ ⟶ P @ X` which is the
+   338	lift of the partial product fan. -/
+   339	-- used to be called `pairPoly`
+   340	abbrev lift {Γ X : C} (P : UvPoly E B) (b : Γ ⟶ B) (e : pullback b P.p ⟶ X) :
+   341	    Γ ⟶ P @ X :=
+   342	  partialProd.lift ⟨fan P X, isLimitFan P X⟩ b e
+   343	
+   344	@[simp]
+   345	theorem lift_fst {Γ X : C} {P : UvPoly E B} {b : Γ ⟶ B} {e : pullback b P.p ⟶ X} :
+   346	    P.lift b e ≫ P.fstProj X = b := partialProd.lift_fst ..
+   347	
+   348	@[reassoc]
+   349	theorem lift_snd {Γ X : C} {P : UvPoly E B} {b : Γ ⟶ B} {e : pullback b P.p ⟶ X} :
+   350	    PartialProduct.comparison (c := PartialProduct.fan P X) (P.lift b e) ≫ (fan P X).snd =
+   351	    (pullback.congrHom (partialProd.lift_fst b e) rfl).hom ≫ e := partialProd.lift_snd ..
+   352	
+   353	theorem hom_ext {Γ X : C} {P : UvPoly E B} {f g : Γ ⟶ P @ X}
+   354	    (h₁ : f ≫ P.fstProj X = g ≫ P.fstProj X)
+   355	    (h₂ : PartialProduct.comparison f ≫ (fan P X).snd =
+   356	      (pullback.congrHom (by exact h₁) rfl).hom ≫ PartialProduct.comparison g ≫ (fan P X).snd) :
+   357	    f = g := partialProd.hom_ext ⟨fan P X, isLimitFan P X⟩ h₁ h₂
+   358	
+   359	/-- A morphism `f : Γ ⟶ P @ X` projects to a morphism `b : Γ ⟶ B` and a morphism
+   360	`e : pullback b P.p ⟶ X`. -/
+   361	-- formerly `polyPair`
+   362	def proj {Γ X : C} (P : UvPoly E B) (f : Γ ⟶ P @ X) :
+   363	    Σ b : Γ ⟶ B, pullback b P.p ⟶ X :=
+   364	  ⟨fan P X |>.extend f |>.fst, fan P X |>.extend f |>.snd⟩
+   365	
+   366	@[simp]
+   367	theorem proj_fst {Γ X : C} {P : UvPoly E B} {f : Γ ⟶ P @ X} :
+   368	    (proj P f).fst = f ≫ P.fstProj X := rfl
+   369	
+   370	/-- The second component of `proj` is a comparison map of pullbacks composed with `ε P X ≫ prod.snd` -/
+   371	-- formerly `polyPair_snd_eq_comp_u₂'`
+   372	@[simp]
+   373	theorem proj_snd {Γ X : C} {P : UvPoly E B} {f : Γ ⟶ P @ X} :
+   374	    (proj P f).snd = pullback.map _ _ _ _ f (𝟙 E) (𝟙 B) (by simp) (by simp) ≫ (fan P X).snd := by
+   375	  rfl
+   376	
+   377	/-- The domain of the composition of two polynomials. See `UvPoly.comp`. -/
+   378	def compDom {E B D A : C} (P : UvPoly E B) (Q : UvPoly D A) :=
+   379	  Limits.pullback Q.p (fan P A).snd
+   380	
+   381	@[simps!]
+   382	def comp
+   383	    {E B D A : C} (P : UvPoly E B) (Q : UvPoly D A) : UvPoly (compDom P Q) (P @ A) where
+   384	  p := pullback.snd Q.p (fan P A).snd ≫ pullback.fst (fan P A).fst P.p
+   385	  exp := by
+   386	    have : ExponentiableMorphism (pullback.snd Q.p (fan P A).snd) :=
+   387	      ExponentiableMorphism.of_isPullback (.flip <| .of_hasPullback Q.p (fan P A).snd)
+   388	    have : ExponentiableMorphism (pullback.fst (fan P A).fst P.p) :=
+   389	      ExponentiableMorphism.of_isPullback (.of_hasPullback (fan P A).fst P.p)
+   390	    exact ExponentiableMorphism.comp
+   391	      (pullback.snd Q.p (fan P A).snd) (pullback.fst (fan P A).fst P.p)
+   392	
+   393	/-- The associated functor of the composition of two polynomials is isomorphic to the composition of the associated functors. -/
+   394	def compFunctorIso
+   395	    {E B D C : C} (P : UvPoly E B) (Q : UvPoly D C) :
+   396	    P.functor ⋙ Q.functor ≅ (comp P Q).functor := by
+   397	  sorry
+   398	
+   399	instance monoidal : MonoidalCategory (UvPoly.Total C) where
+   400	  tensorObj X Y := ⟨comp X.poly Y.poly⟩
+   401	  whiskerLeft X Y₁ Y₂ := sorry
+   402	  whiskerRight := sorry
+   403	  tensorUnit := sorry
+   404	  associator := sorry
+   405	  leftUnitor := sorry
+   406	  rightUnitor := sorry
+   407	
+   408	end UvPoly
+   409	end CategoryTheory
+   410	end

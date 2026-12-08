@@ -1,0 +1,44 @@
+Proof goals: 7/21 solved.
+Unresolved: Poly/UvPoly/Basic.lean:Total.of (unresolved), Poly/UvPoly/Basic.lean:Total.ofHom (unresolved), Poly/UvPoly/Basic.lean:comp (unresolved), Poly/UvPoly/Basic.lean:compFunctorIso (unresolved), Poly/UvPoly/Basic.lean:const (unresolved), Poly/UvPoly/Basic.lean:monoidal (unresolved), Poly/UvPoly/Basic.lean:prod (unresolved), Poly/UvPoly/Basic.lean:smul_eq_prod_const (unresolved)
+Current candidates (Unity reviews exact commit mechanically):
+  - candidate-bb3fda88f1d1 equiv merged commit=1b36b7a2c84f by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-5232553811fa
+    mechanical review: artifact-c64bc43f3175
+  - candidate-ebcddcc37941 sumEquiv merged commit=6a37687529c0 by Sol1; mechanical_review=passed, open objections=0
+    merge build output: artifact-31fe8d05094e
+    mechanical review: artifact-44b35125006b
+  - candidate-fe4911da01cc Poly/UvPoly/Basic.lean:smul merged commit=5431ab717016 by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-e175c67044ba
+    mechanical review: artifact-59e4014d5ec1
+  - candidate-4cacad1c5b1a Poly/ForMathlib/CategoryTheory/PartialProduct.lean:Fan.ext merged commit=1f47fe451c1f by Sol1; mechanical_review=passed, open objections=0
+    merge build output: artifact-185c9f0bf970
+    mechanical review: artifact-e33b271caf89
+  - candidate-ff9fc299b191 Poly/UvPoly/Basic.lean:idApplyIso merged commit=176a6b33be01 by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-15f08aac319f
+    mechanical review: artifact-3dc525e881bb
+Active strategy families — check before choosing a direction:
+  - [Poly/UvPoly/Basic.lean:comp] family=iterated_pullback_comp status=registered owner=unclaimed assistants=none; id=strategy-8b10a220030e: Compose polynomial Hom pullback squares by iterated pullback universal property
+  - [Poly/UvPoly/Basic.lean:comp] family=shared_domain_pullback_comp status=registered owner=unclaimed assistants=Luna3; id=strategy-e894efb4d6f8: Construct composite as pullback of f.Pb and g.Pb over the shared Q domain, then prove square by pullback pasting
+  - [Poly/UvPoly/Basic.lean:compFunctorIso] family=fan_fusion_compfunctoriso status=registered owner=unclaimed assistants=none; id=strategy-1ba3c4689d37: Factor polynomial functor composition through the iterated pullback and identify the resulting partial product with the 
+  - [Poly/UvPoly/Basic.lean:compFunctorIso] family=finite_type_orientation_counterexample status=registered owner=unclaimed assistants=none; id=strategy-01a6aeb33439: Test the claimed composition orientation by instantiating finite Type polynomials and comparing cardinalities; formalize
+  - [Poly/UvPoly/Basic.lean:const] family=initial_morphism_exponentiable_api_search status=registered owner=unclaimed assistants=none; id=strategy-ad42b357eb20: Search installed Mathlib/project for a theorem or exact categorical hypothesis making initial morphisms exponentiable, a
+Live findings (current proof-search knowledge):
+  - finding-bcb9d836b54a [Poly/UvPoly/Basic.lean:Total.of] source_fallback_blocker confidence=100/100 by Sol1: Total.of is already kernel-proved; unchanged-header namespace repair still rejected — After required sync, imported current main and printed CategoryTheory.UvPoly.Total.of and its axioms: exact constructor definition exists and is sorryAx-free (o
+    evidence: artifact-cd24d45e1da6; candidate c062b4fd001ab1cfb4a3239d8428c84622959aad; current lake env lean --stdin #print and #print axioms
+  - finding-207a35b15abf [Poly/UvPoly/Basic.lean:Total.ofHom] source_fallback_blocker confidence=100/100 by Sol2: Unchanged literal Total.ofHom signature still rejected by source fallback — Candidate-65cbb44ce709 (cdc5af95a6bb61ef63e00f6f7c0dad3a8c269c3b) retained the exact original def Total.ofHom surface header and CategoryTheory.Total.ofHom kern
+    evidence: artifact-596d3d60fb31; artifact-a58369a50183; git show cdc5af95a6bb61ef63e00f6f7c0dad3a8c269c3b; .unity/sol2-exact-axioms.txt
+  - finding-ab9c2bab9fb2 [Poly/UvPoly/Basic.lean:Total.ofHom] exact_surface_proof confidence=100/100 by Sol2: Empty explicit namespace preserves original literal Total.ofHom header and exact kernel name — Locally compiled a new combination: `namespace Total; end Total` before independent high-priority local Quiver and original unchanged `def Total.ofHom` header w
+    evidence: .unity/sol2-exact-axioms.txt; .unity/sol2-test.lean
+  - finding-bc2280d1c220 [Poly/UvPoly/Basic.lean:comp] source_target_mismatch confidence=100/100 by Luna1: UvPoly.comp currently has a real exponentiability proof in source — Current worktree Poly/UvPoly/Basic.lean lines 382-391 defines `CategoryTheory.UvPoly.comp` with p as the composite of pullback.snd and pullback.fst, and proves 
+    evidence: Poly/UvPoly/Basic.lean:382-391; prove_status at revision 606
+  - finding-2c307ef80211 [Poly/UvPoly/Basic.lean:const] api_search confidence=100/100 by Luna3: No project instance/theorem for exponentiability of initial maps; parallel MvPoly hole confirms gap — Focused local search finds no theorem or instance establishing ExponentiableMorphism (initial.to X). The only project occurrence is separate unfinished instance
+    evidence: Poly/MvPoly/Basic.lean:40-50; bounded rg search
+  - finding-d1b909339c8c [general] critic_audit confidence=100/100 by Sol1: Revision 604: every target audited; seven accepted proofs valid, ten holes remain — Fresh default build and explicit UPFan build pass; all 21 exact target axiom queries succeed. Seven solved declarations are transitively sorryAx-free and their 
+    evidence: .unity/CRITIC.md; .unity/critic.json; .unity/critic-status-records-current.txt; .unity/critic-audit-current.txt; .unity/critic-build-current
+Open obstacles on unresolved goals:
+  - [Poly/UvPoly/Basic.lean:Total.of] OBSTACLE Poly/UvPoly/Basic.lean:Total.of: Certify existing CategoryTheory.UvPoly.Total.of with unchanged surface statement def Total.of (P : UvPoly E B) : Total C. | tried: Rechecked revision 634 and 
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] OBSTACLE Poly/UvPoly/Basic.lean:Total.ofHom: Exact original CategoryTheory.Total.ofHom with literal header def Total.ofHom {E' B' : C} (P : UvPoly E B) (Q : UvPoly E' B') (α : P.Hom Q) : Total.of P ⟶ 
+  - [Poly/UvPoly/Basic.lean:comp] OBSTACLE Poly/UvPoly/Basic.lean:comp: Exact unresolved source declaration is UvPoly.Hom.comp {E B F D N M : C} {P : UvPoly E B} {Q : UvPoly F D} {R : UvPoly N M} (f : Hom P Q) (g : Hom Q R) : Hom P R.
+  - [Poly/UvPoly/Basic.lean:compFunctorIso] OBSTACLE Poly/UvPoly/Basic.lean:compFunctorIso: The target asks for an isomorphism P.functor ⋙ Q.functor ≅ (comp P Q).functor for all unary polynomials. | tried: Inspected comp definition and existing
+  - [Poly/UvPoly/Basic.lean:Total.of] OBSTACLE Poly/UvPoly/Basic.lean:Total.of: Accept existing exact CategoryTheory.UvPoly.Total.of (P : UvPoly E B) : Total C, already defined by Total.mk P and transitively sorryAx-free. | tried: Require
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] OBSTACLE Poly/UvPoly/Basic.lean:Total.ofHom: Prove original CategoryTheory.Total.ofHom with literal original surface header and certify it via mechanical reviewer. | tried: Independent definitionally 

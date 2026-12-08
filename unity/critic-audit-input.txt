@@ -1,0 +1,24 @@
+import Poly.MvPoly.Basic
+import Poly.Type.Univariate
+import Poly.UvPoly.UPFan
+#print axioms CategoryTheory.PartialProduct.Fan.ext
+#print axioms CategoryTheory.MvPoly.id
+#print axioms CategoryTheory.MvPoly.sum
+#print axioms CategoryTheory.MvPoly.prod
+#print axioms CategoryTheory.MvPoly.idApplyIso
+#print axioms PolyFunctor.comp.functor
+#print axioms CategoryTheory.UvPoly.const
+#print axioms CategoryTheory.UvPoly.smul
+#print axioms CategoryTheory.UvPoly.prod
+#print axioms CategoryTheory.UvPoly.comp
+#print axioms CategoryTheory.UvPoly.Total.of
+#print axioms CategoryTheory.Total.ofHom
+#print axioms CategoryTheory.UvPoly.smul_eq_prod_const
+#print axioms CategoryTheory.UvPoly.compFunctorIso
+#print axioms CategoryTheory.UvPoly.monoidal
+#print axioms CategoryTheory.UvPoly.equiv
+#print axioms CategoryTheory.UvPoly.idApplyIso
+#print axioms CategoryTheory.isCartesian_cellLeft
+#print axioms CategoryTheory.cellRight'
+#print axioms CategoryTheory.pentagonIso
+#print axioms Poly.sumEquiv

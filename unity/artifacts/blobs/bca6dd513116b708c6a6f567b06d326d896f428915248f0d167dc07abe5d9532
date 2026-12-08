@@ -1,0 +1,20 @@
+{
+  "actual_type_sha256": "",
+  "base_main_commit": "9b15d267025e5a975085823e8016acdb6f7849a3",
+  "build_artifact_id": "artifact-e175c67044ba",
+  "build_returncode": 0,
+  "candidate_commit": "5431ab71701600122b5602d5d7ca6c54ff134e9b",
+  "candidate_id": "candidate-fe4911da01cc",
+  "decl": "Poly/UvPoly/Basic.lean:smul",
+  "expected_type_sha256": "",
+  "forbidden_constructs": [],
+  "issues": [],
+  "mode": "source_fallback",
+  "signature_unchanged": true,
+  "stage": "declaration_review",
+  "status": "passed",
+  "target_exists": true,
+  "target_kind": "def",
+  "target_sorried": false,
+  "unsafe_dependencies": []
+}

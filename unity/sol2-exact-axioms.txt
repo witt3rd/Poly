@@ -1,0 +1,14 @@
+.unity/sol2-test.lean:64:4: warning: declaration uses `sorry`
+.unity/sol2-test.lean:85:4: warning: declaration uses `sorry`
+.unity/sol2-test.lean:232:4: warning: declaration uses `sorry`
+.unity/sol2-test.lean:256:10: warning: declaration uses `sorry`
+.unity/sol2-test.lean:251:0: warning: declaration uses `sorry`
+.unity/sol2-test.lean:284:4: warning: declaration uses `sorry`
+.unity/sol2-test.lean:283:2: warning: declaration uses `sorry`
+.unity/sol2-test.lean:283:2: warning: declaration uses `sorry`
+.unity/sol2-test.lean:401:4: warning: declaration uses `sorry`
+.unity/sol2-test.lean:406:9: warning: declaration uses `sorry`
+'CategoryTheory.Total.ofHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategoryTheory.Total.ofHom.{u_1, u_2} {C : Type u_1} [CategoryTheory.Category.{u_2, u_1} C]
+  [CategoryTheory.Limits.HasPullbacks C] {E B E' B' : C} (P : CategoryTheory.UvPoly E B)
+  (Q : CategoryTheory.UvPoly E' B') (α : P.Hom Q) : CategoryTheory.UvPoly.Total.of P ⟶ CategoryTheory.UvPoly.Total.of Q

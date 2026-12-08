@@ -1,0 +1,20 @@
+{
+  "actual_type_sha256": "",
+  "base_main_commit": "e5297a8cdb4e2e8dbfdf404d2bf358d400aac78c",
+  "build_artifact_id": "artifact-185c9f0bf970",
+  "build_returncode": 0,
+  "candidate_commit": "1f47fe451c1f9a1fc8088dce68fc43a6d620eb39",
+  "candidate_id": "candidate-4cacad1c5b1a",
+  "decl": "Poly/ForMathlib/CategoryTheory/PartialProduct.lean:Fan.ext",
+  "expected_type_sha256": "",
+  "forbidden_constructs": [],
+  "issues": [],
+  "mode": "source_fallback",
+  "signature_unchanged": true,
+  "stage": "declaration_review",
+  "status": "passed",
+  "target_exists": true,
+  "target_kind": "def",
+  "target_sorried": false,
+  "unsafe_dependencies": []
+}

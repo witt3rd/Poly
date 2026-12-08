@@ -1,0 +1,20 @@
+commit 6a37687529c0f9fcbc7073ef20dc7422ba11187b
+Author: openhands <openhands@all-hands.dev>
+Date:   Sun Oct 11 08:35:48 2026 -0400
+
+    Prove sumEquiv left inverse by cases
+
+diff --git a/Poly/Type/Univariate.lean b/Poly/Type/Univariate.lean
+index 89fa2aa..d68b1e3 100644
+--- a/Poly/Type/Univariate.lean
++++ b/Poly/Type/Univariate.lean
+@@ -149,7 +149,8 @@ def sumEquiv : (P.sum Q) X ≃ P X ⊕ Q X where
+     | Sum.inl ⟨b, x⟩ => ⟨Sum.inl b, x⟩
+     | Sum.inr ⟨b, x⟩ => ⟨Sum.inr b, x⟩
+   left_inv := by
+-    sorry
++    rintro ⟨b, x⟩
++    cases b <;> rfl
+   right_inv := by
+     aesop_cat
+ 

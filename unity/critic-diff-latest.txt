@@ -1,0 +1,355 @@
+diff --git a/Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Extensive.lean b/Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Extensive.lean
+new file mode 100644
+index 0000000..22f6a20
+--- /dev/null
++++ b/Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Extensive.lean
+@@ -0,0 +1,147 @@
++import Mathlib.CategoryTheory.Extensive
++import Mathlib.CategoryTheory.Comma.Over.Pullback
++import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
++import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
++
++open CategoryTheory CategoryTheory.Limits
++
++noncomputable section
++
++namespace CategoryTheory
++
++universe u v
++
++section General
++
++variable {C : Type*} [Category* C] {D : Type*} [Category* D]
++  {D₁ : Type*} [Category* D₁] {D₂ : Type*} [Category* D₂]
++
++/-- If `E₁, E₂` are jointly fully faithful and `L ⋙ E₁`, `L ⋙ E₂` are left adjoints
++(and the source has binary products), then `L` is a left adjoint: its right adjoint
++sends `Y` to `R₁ (E₁ Y) ⨯ R₂ (E₂ Y)`. -/
++theorem isLeftAdjoint_of_jointly_fullyFaithful [HasBinaryProducts C]
++    (L : C ⥤ D) (E₁ : D ⥤ D₁) (E₂ : D ⥤ D₂)
++    (hE : ∀ {Y Y' : D}, Function.Bijective (fun φ : Y ⟶ Y' => (E₁.map φ, E₂.map φ)))
++    [(L ⋙ E₁).IsLeftAdjoint] [(L ⋙ E₂).IsLeftAdjoint] : L.IsLeftAdjoint := by
++  apply Functor.isLeftAdjoint_of_rightAdjointObjIsDefined_eq_top
++  ext Y
++  simp only [Pi.top_apply, Prop.top_eq_true, iff_true]
++  rw [Functor.rightAdjointObjIsDefined_iff]
++  let adj₁ := Adjunction.ofIsLeftAdjoint (L ⋙ E₁)
++  let adj₂ := Adjunction.ofIsLeftAdjoint (L ⋙ E₂)
++  let e : ∀ X : C, (L.obj X ⟶ Y) ≃ (E₁.obj (L.obj X) ⟶ E₁.obj Y) × (E₂.obj (L.obj X) ⟶ E₂.obj Y) :=
++    fun _ => Equiv.ofBijective _ hE
++  have key : ∀ (X : C) (a : E₁.obj (L.obj X) ⟶ E₁.obj Y) (b : E₂.obj (L.obj X) ⟶ E₂.obj Y),
++      E₁.map ((e X).symm (a, b)) = a ∧ E₂.map ((e X).symm (a, b)) = b :=
++    fun X a b => Prod.mk.inj ((e X).apply_symm_apply (a, b))
++  refine Functor.RepresentableBy.isRepresentable (Y :=
++    (Functor.rightAdjoint (L ⋙ E₁)).obj (E₁.obj Y) ⨯
++      (Functor.rightAdjoint (L ⋙ E₂)).obj (E₂.obj Y))
++    { homEquiv := fun {X} =>
++        { toFun := fun u => (e X).symm
++            ((adj₁.homEquiv _ _).symm (u ≫ prod.fst), (adj₂.homEquiv _ _).symm (u ≫ prod.snd))
++          invFun := fun φ => prod.lift (adj₁.homEquiv _ _ (E₁.map φ))
++            (adj₂.homEquiv _ _ (E₂.map φ))
++          left_inv := fun u => by
++            apply prod.hom_ext
++            · rw [prod.lift_fst, (key _ _ _).1, Equiv.apply_symm_apply]
++            · rw [prod.lift_snd, (key _ _ _).2, Equiv.apply_symm_apply]
++          right_inv := fun φ => by
++            apply (e X).injective
++            refine Prod.ext ?_ ?_
++            · change E₁.map _ = E₁.map φ
++              rw [(key _ _ _).1, prod.lift_fst, Equiv.symm_apply_apply]
++            · change E₂.map _ = E₂.map φ
++              rw [(key _ _ _).2, prod.lift_snd, Equiv.symm_apply_apply] }
++      homEquiv_comp := fun {X X'} f u => by
++        apply (e X).injective
++        refine Prod.ext ?_ ?_
++        · change E₁.map _ = E₁.map (L.map f ≫ _)
++          dsimp only [Equiv.coe_fn_mk]
++          rw [(key _ _ _).1, Functor.map_comp, (key _ _ _).1, Category.assoc]
++          exact adj₁.homEquiv_naturality_left_symm f _
++        · change E₂.map _ = E₂.map (L.map f ≫ _)
++          dsimp only [Equiv.coe_fn_mk]
++          rw [(key _ _ _).2, Functor.map_comp, (key _ _ _).2, Category.assoc]
++          exact adj₂.homEquiv_naturality_left_symm f _ }
++
++end General
++
++section Extensive
++
++variable {C : Type u} [Category.{v} C] [HasFiniteLimits C] [FinitaryExtensive C]
++
++/-- In an extensive category, an object over `A ⨿ B` is the coproduct of its pullbacks
++along the two coprojections. -/
++def isColimitPullbackCoprodInlInr {A B : C} (Y : Over (A ⨿ B)) :
++    IsColimit (BinaryCofan.mk (pullback.fst Y.hom (coprod.inl : A ⟶ A ⨿ B))
++      (pullback.fst Y.hom (coprod.inr : B ⟶ A ⨿ B))) :=
++  (((BinaryCofan.isVanKampen_iff _).mp
++    (FinitaryExtensive.van_kampen' _ (coprodIsCoprod A B))
++    (BinaryCofan.mk (pullback.fst Y.hom (coprod.inl : A ⟶ A ⨿ B))
++      (pullback.fst Y.hom (coprod.inr : B ⟶ A ⨿ B)))
++    (pullback.snd _ _) (pullback.snd _ _) Y.hom pullback.condition.symm
++    pullback.condition.symm).mpr
++    ⟨IsPullback.of_hasPullback _ _, IsPullback.of_hasPullback _ _⟩).some
++
++omit [HasFiniteLimits C] in
++/-- Pulling back along the two coprojections is jointly fully faithful. -/
++theorem pullback_inl_inr_bijective {A B : C} {Y Y' : Over (A ⨿ B)} :
++    Function.Bijective (fun φ : Y ⟶ Y' =>
++      ((Over.pullback (coprod.inl : A ⟶ A ⨿ B)).map φ,
++        (Over.pullback (coprod.inr : B ⟶ A ⨿ B)).map φ)) := by
++  have hc := isColimitPullbackCoprodInlInr Y
++  constructor
++  · intro φ ψ h
++    obtain ⟨h₁, h₂⟩ := Prod.mk.inj h
++    ext
++    apply BinaryCofan.IsColimit.hom_ext hc
++    · have := congrArg (fun χ => χ.left ≫ pullback.fst _ _) h₁
++      simpa [pullback.lift_fst, pullback.lift_snd] using this
++    · have := congrArg (fun χ => χ.left ≫ pullback.fst _ _) h₂
++      simpa [pullback.lift_fst, pullback.lift_snd] using this
++  · rintro ⟨a, b⟩
++    obtain ⟨l, hl₁, hl₂⟩ := BinaryCofan.IsColimit.desc' hc
++      (a.left ≫ pullback.fst _ _) (b.left ≫ pullback.fst _ _)
++    have hw : l ≫ Y'.hom = Y.hom := by
++      apply BinaryCofan.IsColimit.hom_ext hc
++      · have ha := Over.w a
++        simp only [Over.pullback_obj_left, Over.pullback_obj_hom] at ha
++        simp only [BinaryCofan.mk_inl] at hl₁ ⊢
++        rw [reassoc_of% hl₁, pullback.condition, ← Category.assoc, ha,
++          pullback.condition]
++      · have hb := Over.w b
++        simp only [Over.pullback_obj_left, Over.pullback_obj_hom] at hb
++        simp only [BinaryCofan.mk_inr] at hl₂ ⊢
++        rw [reassoc_of% hl₂, pullback.condition, ← Category.assoc, hb,
++          pullback.condition]
++    refine ⟨Over.homMk l hw, Prod.ext ?_ ?_⟩
++    · ext
++      apply pullback.hom_ext
++      · simpa [pullback.lift_fst, pullback.lift_snd] using hl₁
++      · simpa [pullback.lift_fst, pullback.lift_snd] using (Over.w a).symm
++    · ext
++      apply pullback.hom_ext
++      · simpa [pullback.lift_fst, pullback.lift_snd] using hl₂
++      · simpa [pullback.lift_fst, pullback.lift_snd] using (Over.w b).symm
++
++end Extensive
++
++/-- In a finitary extensive category with finite limits, if `f : A ⟶ S` and `g : B ⟶ S`
++are exponentiable (pullback along them has a right adjoint), then so is
++`coprod.desc f g : A ⨿ B ⟶ S`. -/
++theorem coprod_desc_exponentiable {C : Type u} [Category.{v} C] [HasFiniteLimits C]
++    [FinitaryExtensive C] {A B S : C} (f : A ⟶ S) (g : B ⟶ S)
++    [Functor.IsLeftAdjoint (Over.pullback f)] [Functor.IsLeftAdjoint (Over.pullback g)] :
++    Functor.IsLeftAdjoint (Over.pullback (coprod.desc f g)) := by
++  have h₁' : (Over.pullback (coprod.inl ≫ coprod.desc f g)).IsLeftAdjoint := by
++    simp only [coprod.inl_desc]; infer_instance
++  have h₂' : (Over.pullback (coprod.inr ≫ coprod.desc f g)).IsLeftAdjoint := by
++    simp only [coprod.inr_desc]; infer_instance
++  have h₁ : (Over.pullback (coprod.desc f g) ⋙ Over.pullback coprod.inl).IsLeftAdjoint :=
++    Functor.isLeftAdjoint_of_iso (Over.pullbackComp _ _)
++  have h₂ : (Over.pullback (coprod.desc f g) ⋙ Over.pullback coprod.inr).IsLeftAdjoint :=
++    Functor.isLeftAdjoint_of_iso (Over.pullbackComp _ _)
++  exact isLeftAdjoint_of_jointly_fullyFaithful _ _ _ pullback_inl_inr_bijective
++
++end CategoryTheory
+diff --git a/Poly/ForMathlib/CategoryTheory/PartialProduct.lean b/Poly/ForMathlib/CategoryTheory/PartialProduct.lean
+index 7a2a2ac..37d203f 100644
+--- a/Poly/ForMathlib/CategoryTheory/PartialProduct.lean
++++ b/Poly/ForMathlib/CategoryTheory/PartialProduct.lean
+@@ -121,14 +121,26 @@ instance : Category (Fan s X) where
+   comp_id f := by dsimp; ext; simp
+   assoc f g h := by dsimp; ext; simp
+ 
++namespace Fan
++
+ /-- Constructs an isomorphism of `PartialProduct.Fan`s out of an isomorphism of the apexes
+ that commutes with the projections. -/
+-def Fan.ext {c c' : Fan s X} (e : c.pt ≅ c'.pt)
++def ext {c c' : Fan s X} (e : c.pt ≅ c'.pt)
+     (h₁ : e.hom ≫ c'.fst = c.fst)
+     (h₂ : pullbackMap e.hom ≫ c'.snd = c.snd) :
+     c ≅ c' where
+   hom := ⟨e.hom, h₁, h₂⟩
+-  inv := ⟨e.inv, by simp [Iso.inv_comp_eq, h₁] , by sorry⟩
++  inv := ⟨e.inv, by simp [Iso.inv_comp_eq, h₁] , by
++    rw [← h₂, ← Category.assoc]
++    have hi : e.inv ≫ c.fst = c'.fst := by simp [Iso.inv_comp_eq, h₁]
++    have h : pullbackMap e.inv hi ≫ pullbackMap e.hom h₁ = 𝟙 _ := by
++      ext <;> simp [pullbackMap, pullback.lift_fst, pullback.lift_snd,
++        pullback.lift_fst_assoc, Category.assoc]
++    rw [h, Category.id_comp]⟩
++  hom_inv_id := by apply Fan.Hom.ext; exact e.hom_inv_id
++  inv_hom_id := by apply Fan.Hom.ext; exact e.inv_hom_id
++
++end Fan
+ 
+ structure IsLimit (cone : Fan s X) where
+   /-- There is a morphism from any cone apex to `cone.pt` -/
+diff --git a/Poly/MvPoly/Basic.lean b/Poly/MvPoly/Basic.lean
+index 6d17554..a5b340e 100644
+--- a/Poly/MvPoly/Basic.lean
++++ b/Poly/MvPoly/Basic.lean
+@@ -12,6 +12,8 @@ import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
+ import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley
+ import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
+ import Mathlib.CategoryTheory.Extensive
++import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Extensive
++import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+ --import Poly.UvPoly
+ 
+ /-!
+@@ -90,7 +92,27 @@ def prod {I O : C} [HasBinaryProducts C] [FinitaryExtensive C] (P Q : MvPoly I O
+   B := pullback P.o Q.o
+   i := coprod.desc (pullback.fst _ _ ≫ P.i) (pullback.snd _ _ ≫ Q.i)
+   p := coprod.desc (pullback.map _ _ _ _ P.p (𝟙 _) (𝟙 _) (by aesop) (by aesop)) (pullback.map _ _ _ _ (𝟙 _) Q.p (𝟙 _) (by aesop) (by aesop))
+-  exp := sorry -- by extensivity -- PreservesPullbacksOfInclusions
++  exp := by
++    letI : HasFiniteLimits C := hasFiniteLimits_of_hasTerminal_and_pullbacks
++    haveI : ExponentiableMorphism P.p := P.exp
++    haveI : ExponentiableMorphism Q.p := Q.exp
++    haveI : ExponentiableMorphism
++        (pullback.map (P.p ≫ P.o) Q.o P.o Q.o P.p (𝟙 _) (𝟙 _) (by aesop) (by aesop)) := by
++      apply ExponentiableMorphism.of_isPullback (snd := pullback.fst _ _)
++        (f := pullback.fst _ _) (g := P.p)
++      apply IsPullback.of_right (t := (IsPullback.of_hasPullback P.o Q.o).flip)
++      · simpa [pullback.map, pullback.lift_snd] using
++          (IsPullback.of_hasPullback (P.p ≫ P.o) Q.o).flip
++      · simp [pullback.map, pullback.lift_fst]
++    haveI : ExponentiableMorphism
++        (pullback.map P.o (Q.p ≫ Q.o) P.o Q.o (𝟙 _) Q.p (𝟙 _) (by aesop) (by aesop)) := by
++      apply ExponentiableMorphism.of_isPullback (snd := pullback.snd _ _)
++        (f := pullback.snd _ _) (g := Q.p)
++      apply IsPullback.of_right (t := IsPullback.of_hasPullback P.o Q.o)
++      · simpa [pullback.map, pullback.lift_fst] using
++          IsPullback.of_hasPullback P.o (Q.p ≫ Q.o)
++      · simp [pullback.map, pullback.lift_snd]
++    exact coprod_desc_exponentiable _ _
+   o := pullback.fst (P.o) Q.o ≫ P.o
+ 
+ protected def functor {I O : C} (P : MvPoly I O) :
+@@ -104,19 +126,13 @@ def apply {I O : C} (P : MvPoly I O) [ExponentiableMorphism P.p] : Over I → Ov
+ /-TODO: write a coercion from `MvPoly` to a functor for evaluation of polynomials at a given
+ object.-/
+ 
+-def idApplyIso (q : X ⟶ I) : (id I).apply (Over.mk q) ≅ Over.mk q where
+-  hom := by
+-    simp [apply]
+-    exact {
+-      left := by
+-        dsimp
+-        sorry
+-      right := sorry
+-      w := sorry
+-    }
+-  inv := sorry
+-  hom_inv_id := sorry
+-  inv_hom_id := sorry
++/-- Evaluating the identity polynomial returns the input slice object.
++The isomorphism composes the identity isomorphisms for pullback, pushforward, and map. -/
++def idApplyIso (q : X ⟶ I) : (id I).apply (Over.mk q) ≅ Over.mk q :=
++  (Over.map (𝟙 I)).mapIso
++    ((pushforward (𝟙 I)).mapIso (Over.pullbackId.app (Over.mk q)) ≪≫
++      (pushforwardIdIso I).app (Over.mk q)) ≪≫
++    (Over.mapId I).app (Over.mk q)
+ 
+ section Composition
+ 
+diff --git a/Poly/Type/Univariate.lean b/Poly/Type/Univariate.lean
+index 89fa2aa..d68b1e3 100644
+--- a/Poly/Type/Univariate.lean
++++ b/Poly/Type/Univariate.lean
+@@ -149,7 +149,8 @@ def sumEquiv : (P.sum Q) X ≃ P X ⊕ Q X where
+     | Sum.inl ⟨b, x⟩ => ⟨Sum.inl b, x⟩
+     | Sum.inr ⟨b, x⟩ => ⟨Sum.inr b, x⟩
+   left_inv := by
+-    sorry
++    rintro ⟨b, x⟩
++    cases b <;> rfl
+   right_inv := by
+     aesop_cat
+ 
+diff --git a/Poly/UvPoly/Basic.lean b/Poly/UvPoly/Basic.lean
+index df28252..0350635 100644
+--- a/Poly/UvPoly/Basic.lean
++++ b/Poly/UvPoly/Basic.lean
+@@ -64,7 +64,22 @@ variable {E B : C}
+ def const [HasInitial C] (S : C) : UvPoly (⊥_ C) S := ⟨initial.to S, sorry⟩
+ 
+ def smul (S : C) (P : UvPoly E B) : UvPoly (S ⨯ E) (S ⨯ B) :=
+-  ⟨prod.map (𝟙 S) P.p, sorry⟩
++  ⟨prod.map (𝟙 S) P.p, by
++    exact ExponentiableMorphism.of_isPullback
++      (show IsPullback (prod.map (𝟙 S) P.p) prod.snd prod.snd P.p from {
++        isLimit' := ⟨PullbackCone.isLimitAux' _ (fun t ↦ by
++          refine ⟨prod.lift (t.fst ≫ prod.fst) t.snd, ?_, ?_, ?_⟩
++          · change prod.lift (t.fst ≫ prod.fst) t.snd ≫ prod.map (𝟙 S) P.p = t.fst
++            ext <;> simp [PullbackCone.condition]
++          · change prod.lift (t.fst ≫ prod.fst) t.snd ≫ prod.snd = t.snd
++            simp
++          · intro m h₁ h₂
++            dsimp only [PullbackCone.mk] at m h₁ h₂ ⊢
++            change m ≫ prod.map (𝟙 S) P.p = t.fst at h₁
++            change m ≫ prod.snd = t.snd at h₂
++            apply prod.hom_ext
++            · simpa using congrArg (fun k ↦ k ≫ prod.fst) h₁
++            · simpa using h₂)⟩ })⟩
+ 
+ /-- The product of two polynomials in a single variable. -/
+ def prod {E' B'} (P : UvPoly E B) (Q : UvPoly E' B') [HasBinaryCoproducts C] :
+@@ -98,7 +113,7 @@ def idIso : (UvPoly.id B).functor ≅ star B ⋙ Over.forget B :=
+   isoWhiskerRight (isoWhiskerLeft _ (pushforwardIdIso B)) (Over.forget B)
+ 
+ /-- Evaluating the identity polynomial at an object `X` is isomorphic to `B × X`. -/
+-def idApplyIso (X : C) : (id B) @ X ≅ B ⨯ X := sorry
++def idApplyIso (X : C) : (id B) @ X ≅ B ⨯ X := (idIso B).app X
+ 
+ variable {B}
+ 
+diff --git a/Poly/UvPoly/UPFan.lean b/Poly/UvPoly/UPFan.lean
+index cf9c656..628263d 100644
+--- a/Poly/UvPoly/UPFan.lean
++++ b/Poly/UvPoly/UPFan.lean
+@@ -13,22 +13,35 @@ open Limits CategoryTheory.UvPoly.PartialProduct
+ universe v u
+ variable {C : Type u} [Category.{v} C] [HasPullbacks C] [HasTerminal C] {E B : C}
+ 
+-/-- Universal property of the polynomial functor. -/
++/-- Universal property of the polynomial functor. The inverse laws follow from
++partial-product hom extensionality and the two lift projection identities. -/
+ @[simps]
+ def equiv (P : UvPoly E B) (Γ : C) (X : C) :
+     (Γ ⟶ P @ X) ≃ (b : Γ ⟶ B) × (pullback b P.p ⟶ X) where
+   toFun := P.proj
+   invFun u := P.lift (Γ := Γ) (X := X) u.1 u.2
+   left_inv f := by
+-    dsimp
+-    symm
+-    fapply partialProd.hom_ext ⟨fan P X, isLimitFan P X⟩
+-    · simp; rfl
+-    · sorry
++    refine P.hom_ext ?_ ?_
++    · exact lift_fst (P := P) (b := (P.proj f).1) (e := (P.proj f).2)
++    · change PartialProduct.comparison (P.lift (P.proj f).1 (P.proj f).2) ≫
++        (fan P X).snd = _
++      rw [lift_snd]
++      congr 1
++      exact (proj_snd (P := P)).trans
++        (congrArg (fun k => k ≫ (fan P X).snd)
++          (PartialProduct.comparison_pullback.map (c := fan P X) (f := f)).symm)
+   right_inv := by
+     intro ⟨b, e⟩
+-    ext
+-    · simp only [proj_fst, lift_fst]
+-    · sorry
++    apply Sigma.ext (lift_fst (P := P))
++    have w := lift_snd (P := P) (b := b) (e := e)
++    rw [PartialProduct.comparison_pullback.map] at w
++    change (P.proj (P.lift b e)).2 = _ at w
++    have transport {b' b : Γ ⟶ B} (h : b' = b)
++        (e' : pullback b' P.p ⟶ X) (e : pullback b P.p ⟶ X)
++        (w : e' = (pullback.congrHom h rfl).hom ≫ e) : HEq e' e := by
++      cases h
++      apply heq_of_eq
++      simpa [pullback.congrHom] using w
++    exact transport (lift_fst (P := P)) _ _ w
+ 
+ end CategoryTheory.UvPoly

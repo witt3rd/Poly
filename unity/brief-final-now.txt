@@ -1,0 +1,45 @@
+Proof goals: 7/21 solved.
+Unresolved: Poly/UvPoly/Basic.lean:Total.of (unresolved), Poly/UvPoly/Basic.lean:Total.ofHom (unresolved), Poly/UvPoly/Basic.lean:comp (unresolved), Poly/UvPoly/Basic.lean:compFunctorIso (unresolved), Poly/UvPoly/Basic.lean:const (unresolved), Poly/UvPoly/Basic.lean:monoidal (unresolved), Poly/UvPoly/Basic.lean:prod (unresolved), Poly/UvPoly/Basic.lean:smul_eq_prod_const (unresolved)
+Current candidates (Unity reviews exact commit mechanically):
+  - candidate-bb3fda88f1d1 equiv merged commit=1b36b7a2c84f by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-5232553811fa
+    mechanical review: artifact-c64bc43f3175
+  - candidate-ebcddcc37941 sumEquiv merged commit=6a37687529c0 by Sol1; mechanical_review=passed, open objections=0
+    merge build output: artifact-31fe8d05094e
+    mechanical review: artifact-44b35125006b
+  - candidate-fe4911da01cc Poly/UvPoly/Basic.lean:smul merged commit=5431ab717016 by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-e175c67044ba
+    mechanical review: artifact-59e4014d5ec1
+  - candidate-4cacad1c5b1a Poly/ForMathlib/CategoryTheory/PartialProduct.lean:Fan.ext merged commit=1f47fe451c1f by Sol1; mechanical_review=passed, open objections=0
+    merge build output: artifact-185c9f0bf970
+    mechanical review: artifact-e33b271caf89
+  - candidate-ff9fc299b191 Poly/UvPoly/Basic.lean:idApplyIso merged commit=176a6b33be01 by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-15f08aac319f
+    mechanical review: artifact-3dc525e881bb
+Active strategy families — check before choosing a direction:
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] family=preserve_namespace_definitional_proof status=registered owner=unclaimed assistants=Luna3; id=strategy-f919e1283a2e: Preserve exact CategoryTheory.Total.ofHom kernel declaration through explicit namespace Total grouping, then supply defi
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] family=source_fallback_signature_repair_audit status=claimed owner=Sol2 yours assistants=Sol2; id=strategy-4afdeed1715f: Audit whether original literal surface signature and explicit original namespace can simultaneously satisfy source-fallb
+  - [Poly/UvPoly/Basic.lean:comp] family=iterated_pullback_comp status=registered owner=unclaimed assistants=none; id=strategy-8b10a220030e: Compose polynomial Hom pullback squares by iterated pullback universal property
+  - [Poly/UvPoly/Basic.lean:comp] family=shared_domain_pullback_comp status=registered owner=unclaimed assistants=Luna3; id=strategy-e894efb4d6f8: Construct composite as pullback of f.Pb and g.Pb over the shared Q domain, then prove square by pullback pasting
+  - [Poly/UvPoly/Basic.lean:compFunctorIso] family=partial_product_comp_functor status=registered owner=unclaimed assistants=none; id=strategy-edb119a7e9ea: Build natural isomorphism pointwise by identifying nested polynomial partial-product fans with the composition polynomia
+  - [Poly/UvPoly/Basic.lean:const] family=initial_morphism_exponentiable_search status=registered owner=unclaimed assistants=none; id=strategy-a8a501a73619: Audit the exact categorical assumptions needed for an initial morphism to be exponentiable, seeking an existing theorem 
+Live findings (current proof-search knowledge):
+  - finding-f1d27f77299f [general] critic_audit confidence=100/100 by Sol1: Revision 514: seven valid accepted proofs; ten incomplete targets — Fresh default build and explicit UPFan build pass; all 21 target axiom queries compile. Seven authoritative solved targets are transitively sorryAx-free and the
+    evidence: .unity/critic-status-records-current.txt; .unity/critic-build-current.txt; .unity/critic-upfan-current.txt; .unity/critic-audit-current.txt;
+  - finding-2716e4310ebf [Poly/UvPoly/Basic.lean:comp] target_mapping_mismatch confidence=100/100 by Luna1: DAG comp target names complete UvPoly constructor, while source sorry is Hom.comp — Direct source inspection at current main 1486040: the packet surface statement matches the complete constructor UvPoly.comp at lines 383-391, whose p and expone
+    evidence: Poly/UvPoly/Basic.lean lines 226-237 and 378-391; prove_status revision 513
+  - finding-fb4e119f0fd5 [general] critic_audit confidence=100/100 by Sol1: Revision 511: seven valid solved proofs; ten incomplete targets — Fresh default and explicit UPFan builds succeed; all 21 target axiom queries compile. Seven authoritative solved declarations are transitively sorryAx-free with
+    evidence: .unity/critic-status-records-current.txt; .unity/critic-build-current.txt; .unity/critic-upfan-current.txt; .unity/critic-audit-current.txt;
+  - finding-b24de88c7a9a [Poly/UvPoly/Basic.lean:Total.of] target_extraction_verified confidence=100/100 by Sol1: Total.of freshly verified complete in local worktree — Fresh lake build Poly.UvPoly.Basic succeeds. #print resolves CategoryTheory.UvPoly.Total.of to the structure constructor with parameters Category C and HasPullb
+    evidence: .unity/total-of-check-current.txt; Poly/UvPoly/Basic.lean:244; fresh lake build Poly.UvPoly.Basic
+  - finding-ee388e3efe1e [Poly/UvPoly/Basic.lean:comp] api_check confidence=100/100 by Luna1: Pullback pasting API does not directly compose Hom.comp — Checked mathlib IsPullback.paste_vert / paste_horiz in Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean around lines 546/563: they paste adja
+    evidence: Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean lines 546-563; rg def comp in Basic.lean
+  - finding-19bae1601ecc [general] critic_audit confidence=100/100 by Sol1: Revision 499: seven valid proofs; ten incomplete kernel targets — Fresh default and explicit UPFan builds and all 21 target axiom queries succeed at unchanged HEAD 1486040. Seven solved candidates remain sorryAx-free; ten actu
+    evidence: .unity/critic-status-page-current.txt revision 499; .unity/critic-build-current.txt; .unity/critic-upfan-current.txt; .unity/critic-audit-cu
+Open obstacles on unresolved goals:
+  - [Poly/UvPoly/Basic.lean:compFunctorIso] OBSTACLE Poly/UvPoly/Basic.lean:compFunctorIso: Construct (P.functor ⋙ Q.functor) ≅ (comp P Q).functor, with functor = star E ⋙ pushforward p ⋙ Over.forget and compDom = pullback Q.p (fan P C).snd. | 
+  - [Poly/UvPoly/Basic.lean:const] OBSTACLE Poly/UvPoly/Basic.lean:const: Fill const [HasInitial C] (S : C) : UvPoly (⊥_ C) S, requiring ExponentiableMorphism (initial.to S). | tried: Focused local search found no theorem/API; Poly/MvP
+  - [Poly/UvPoly/Basic.lean:comp] OBSTACLE Poly/UvPoly/Basic.lean:comp: Packet target is the complete declaration UvPoly.comp at source lines 383-391; its body is complete and contains no sorry. The only sorry visibly named comp is Uv
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] OBSTACLE Poly/UvPoly/Basic.lean:Total.ofHom: Revision 513, main 1486040: exact kernel type unavailable; original CategoryTheory.Total.ofHom remains := sorry. | tried: Re-read current CRITIC.md and sou
+  - [Poly/UvPoly/Basic.lean:comp] OBSTACLE Poly/UvPoly/Basic.lean:comp: Packet target: @[simps!] def UvPoly.comp {E B D A : C} (P : UvPoly E B) (Q : UvPoly D A) : UvPoly (compDom P Q) (P @ A). This declaration has a complete implement
+  - [Poly/UvPoly/Basic.lean:Total.of] OBSTACLE Poly/UvPoly/Basic.lean:Total.of: Revision 513 main 1486040: packet kernel type unavailable; actual CategoryTheory.UvPoly.Total.of at line 244 already equals Total.mk P and is sorryAx-free. | 

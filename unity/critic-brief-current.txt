@@ -1,0 +1,44 @@
+Proof goals: 7/21 solved.
+Unresolved: Poly/UvPoly/Basic.lean:Total.of (unresolved), Poly/UvPoly/Basic.lean:Total.ofHom (unresolved), Poly/UvPoly/Basic.lean:comp (unresolved), Poly/UvPoly/Basic.lean:compFunctorIso (unresolved), Poly/UvPoly/Basic.lean:const (unresolved), Poly/UvPoly/Basic.lean:monoidal (unresolved), Poly/UvPoly/Basic.lean:prod (unresolved), Poly/UvPoly/Basic.lean:smul_eq_prod_const (unresolved)
+Current candidates (Unity reviews exact commit mechanically):
+  - candidate-bb3fda88f1d1 equiv merged commit=1b36b7a2c84f by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-5232553811fa
+    mechanical review: artifact-c64bc43f3175
+  - candidate-ebcddcc37941 sumEquiv merged commit=6a37687529c0 by Sol1; mechanical_review=passed, open objections=0
+    merge build output: artifact-31fe8d05094e
+    mechanical review: artifact-44b35125006b
+  - candidate-fe4911da01cc Poly/UvPoly/Basic.lean:smul merged commit=5431ab717016 by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-e175c67044ba
+    mechanical review: artifact-59e4014d5ec1
+  - candidate-4cacad1c5b1a Poly/ForMathlib/CategoryTheory/PartialProduct.lean:Fan.ext merged commit=1f47fe451c1f by Sol1; mechanical_review=passed, open objections=0
+    merge build output: artifact-185c9f0bf970
+    mechanical review: artifact-e33b271caf89
+  - candidate-ff9fc299b191 Poly/UvPoly/Basic.lean:idApplyIso merged commit=176a6b33be01 by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-15f08aac319f
+    mechanical review: artifact-3dc525e881bb
+Active strategy families — check before choosing a direction:
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] family=source_fallback_repair_diagnostic status=registered owner=unclaimed assistants=none; id=strategy-a9acf1bdf36a: Diagnose failed source-fallback extraction against unchanged original declaration and determine whether a statement-pres
+  - [Poly/UvPoly/Basic.lean:comp] family=iterated_pullback_comp status=registered owner=unclaimed assistants=none; id=strategy-8b10a220030e: Compose polynomial Hom pullback squares by iterated pullback universal property
+  - [Poly/UvPoly/Basic.lean:comp] family=shared_domain_pullback_comp status=registered owner=unclaimed assistants=Luna3; id=strategy-e894efb4d6f8: Construct composite as pullback of f.Pb and g.Pb over the shared Q domain, then prove square by pullback pasting
+  - [Poly/UvPoly/Basic.lean:compFunctorIso] family=pushforward_pullback_factorization status=registered owner=unclaimed assistants=Luna3; id=strategy-f359bcfe03bf: Derive the functor isomorphism directly by rewriting the composite polynomial functor through pushforward/pullback Beck-
+  - [Poly/UvPoly/Basic.lean:const] family=initial_exponentiable_assumption_audit status=registered owner=unclaimed assistants=none; id=strategy-e38dd075aa89: Check whether initial morphism exponentiable follows from stated assumptions; search counterexample/API and clarify exac
+Live findings (current proof-search knowledge):
+  - finding-1d4e8d769e0e [Poly/UvPoly/Basic.lean:comp] pullback_pasting_api confidence=100/100 by Luna1: Mathlib paste_vert/paste_horiz composition signatures — Verified in Mathlib CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean: IsPullback.paste_vert s t : IsPullback h11 (v11 ≫ v21) (v12 ≫ v22) h31, composi
+    evidence: .lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean:173-210
+  - finding-5194a83004ec [general] critic_audit confidence=100/100 by Sol1: Revision 882: all exact targets audited; seven accepted proofs sound — Fresh full and explicit UPFan builds succeed. All 21 exact kernel axiom checks succeed: seven solved and four checker-misidentified complete definitions are sor
+    evidence: .unity/CRITIC.md; .unity/critic.json; artifact-222733ff3d95; .unity/critic-axioms-current.txt; .unity/critic-build-current.txt; .unity/criti
+  - finding-1119376228f4 [Poly/UvPoly/Basic.lean:compFunctorIso] dependency_audit confidence=100/100 by Luna2: pentagonIso implementation contains sorry and cannot support sound compFunctorIso proof — Further audit of the proposed MvPoly-style factorization: pentagonIso in Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:152-161 is it
+    evidence: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:152-161
+  - finding-784f39534cb4 [Poly/UvPoly/Basic.lean:const] assumption_gap confidence=100/100 by Luna3: const requires exponentiability of initial arrow — Checked UvPoly.const at Basic.lean:64: constructor field requires ExponentiableMorphism (initial.to S), but assumptions only HasPullbacks, HasTerminal, HasIniti
+    evidence: Poly/UvPoly/Basic.lean:64; Poly/MvPoly/Basic.lean:65; rg bounded search
+  - finding-ee5cba8cde03 [general] critic_audit confidence=100/100 by Sol1: Revision 875: all exact targets audited; seven accepted proofs sound — Fresh full build and explicit UPFan build succeed. All 21 exact kernel axiom queries succeed: seven solved and four checker-misidentified complete definitions a
+    evidence: .unity/CRITIC.md; .unity/critic.json; artifact-87101c1fa17c; .unity/critic-axioms-current.txt; .unity/critic-build-current.txt; .unity/criti
+  - finding-d4a43b8c9e5c [Poly/UvPoly/Basic.lean:compFunctorIso] assumption_gap confidence=100/100 by Luna2: pentagonIso is not directly available for UvPoly composition — Checked Distributivity.pentagonIso has type `map u ⋙ pushforward f ≅ pullback (e f u) ⋙ pushforward (g f u) ⋙ map (v f u)` but its section assumes `[LocallyCart
+    evidence: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean:22-26,152-161
+Open obstacles on unresolved goals:
+  - [Poly/UvPoly/Basic.lean:Total.of] OBSTACLE Poly/UvPoly/Basic.lean:Total.of: Revision 884/main 1486040: exact CategoryTheory.UvPoly.Total.of is Total.mk P at line 244; fresh kernel check is sorryAx-free. | tried: Read current critic, s
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] OBSTACLE Poly/UvPoly/Basic.lean:Total.ofHom: Main 1486040: packet span selects Category instance; exact declaration CategoryTheory.Total.ofHom is at lines 264–265; kernel type unavailable in authorita
+  - [Poly/UvPoly/Basic.lean:const] OBSTACLE Poly/UvPoly/Basic.lean:const: def const [HasInitial C] (S : C) : UvPoly (⊥_ C) S | tried: Inspected constructor requirements at Basic.lean:64 and exp definition; searched project for initial-
+  - [Poly/UvPoly/Basic.lean:Total.of] OBSTACLE Poly/UvPoly/Basic.lean:Total.of: Revision 877 main 1486040: exact CategoryTheory.UvPoly.Total.of is Total.mk P at line 244 and fresh kernel axiom check has no sorryAx. | tried: Read critic an
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] OBSTACLE Poly/UvPoly/Basic.lean:Total.ofHom: Revision 877/main 1486040: unavailable packet kernel type and incorrect span 249–260; actual declaration is CategoryTheory.Total.ofHom at 264–265. | tried:
+  - [Poly/UvPoly/Basic.lean:compFunctorIso] OBSTACLE Poly/UvPoly/Basic.lean:compFunctorIso: Need define an isomorphism between composite functor P.functor ⋙ Q.functor and comp P Q functor. | tried: Searched project; MvPoly/Basic.lean comp.funct

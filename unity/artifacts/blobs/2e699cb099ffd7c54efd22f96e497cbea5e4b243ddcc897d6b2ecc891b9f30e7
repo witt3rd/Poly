@@ -1,0 +1,20 @@
+{
+  "actual_type_sha256": "",
+  "base_main_commit": "ce229b4c207baa603eb128a7887e4ff4a54b7838",
+  "build_artifact_id": "artifact-384da5c6d2ec",
+  "build_returncode": 0,
+  "candidate_commit": "ad1d03533747982321452a81bf0cccbdf73723e8",
+  "candidate_id": "candidate-f6ab9f0b4096",
+  "decl": "Poly/MvPoly/Basic.lean:idApplyIso",
+  "expected_type_sha256": "",
+  "forbidden_constructs": [],
+  "issues": [],
+  "mode": "source_fallback",
+  "signature_unchanged": true,
+  "stage": "declaration_review",
+  "status": "passed",
+  "target_exists": true,
+  "target_kind": "def",
+  "target_sorried": false,
+  "unsafe_dependencies": []
+}

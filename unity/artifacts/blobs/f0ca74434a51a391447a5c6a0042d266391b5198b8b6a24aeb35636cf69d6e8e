@@ -1,0 +1,23 @@
+{
+  "actual_type_sha256": "",
+  "base_main_commit": "1486040c7ea0035aa88087cfbffb28dfab302e98",
+  "build_artifact_id": "artifact-a58369a50183",
+  "build_returncode": 0,
+  "candidate_commit": "cdc5af95a6bb61ef63e00f6f7c0dad3a8c269c3b",
+  "candidate_id": "candidate-65cbb44ce709",
+  "decl": "Poly/UvPoly/Basic.lean:Total.ofHom",
+  "expected_type_sha256": "",
+  "forbidden_constructs": [],
+  "issues": [
+    "exact target declaration was not found in its recorded source file",
+    "target declaration type differs from the original prove target"
+  ],
+  "mode": "source_fallback",
+  "signature_unchanged": false,
+  "stage": "declaration_review",
+  "status": "failed",
+  "target_exists": false,
+  "target_kind": "",
+  "target_sorried": false,
+  "unsafe_dependencies": []
+}

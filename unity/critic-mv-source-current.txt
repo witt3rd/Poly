@@ -1,0 +1,266 @@
+     1	/-
+     2	Copyright (c) 2024 Sina Hazratpour. All rights reserved.
+     3	Released under Apache 2.0 license as described in the file LICENSE.
+     4	Authors: Sina Hazratpour
+     5	-/
+     6	
+     7	-- import Poly.LCCC.BeckChevalley
+     8	-- import Poly.LCCC.Basic
+     9	-- import Poly.ForMathlib.CategoryTheory.Comma.Over.Basic
+    10	-- import Poly.ForMathlib.CategoryTheory.Comma.Over.Pullback
+    11	import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
+    12	import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley
+    13	import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
+    14	import Mathlib.CategoryTheory.Extensive
+    15	import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Extensive
+    16	import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+    17	--import Poly.UvPoly
+    18	
+    19	/-!
+    20	# Polynomial Functor
+    21	
+    22	-- TODO: there are various `sorry`-carrying proofs in below which require instances of
+    23	`ExponentiableMorphism` for various constructions on morphisms. They need to be defined in
+    24	`Poly.Exponentiable`.
+    25	-/
+    26	
+    27	noncomputable section
+    28	
+    29	namespace CategoryTheory
+    30	
+    31	open CategoryTheory Category Limits CategoryTheory.Functor Adjunction ExponentiableMorphism
+    32	
+    33	variable {C : Type*} [Category C] [HasPullbacks C] [HasTerminal C] [HasFiniteWidePullbacks C]
+    34	
+    35	/-- `P : MvPoly I O` is a multivariable polynomial with input variables in `I`,
+    36	output variables in `O`, and with arities `E` dependent on `I`. -/
+    37	structure MvPoly (I O : C) where
+    38	  (E B : C)
+    39	  (i : E ⟶ I)
+    40	  (p : E ⟶ B)
+    41	  (exp : ExponentiableMorphism p := by infer_instance)
+    42	  (o : B ⟶ O)
+    43	
+    44	namespace MvPoly
+    45	
+    46	open ExponentiableMorphism
+    47	
+    48	attribute [instance] MvPoly.exp
+    49	
+    50	/-- The identity polynomial in many variables. -/
+    51	@[simps!]
+    52	def id (I : C) : MvPoly I I := ⟨I, I, 𝟙 I, 𝟙 I, ExponentiableMorphism.id, 𝟙 I⟩
+    53	
+    54	instance (I : C) : ExponentiableMorphism ((id I).p) := ExponentiableMorphism.id
+    55	
+    56	-- let's prove that the pullback along `initial.to` is isomorphic to the initial object
+    57	example [HasInitial C] {X Y : C} (f : Y ⟶ X) :
+    58	    IsPullback (initial.to Y) (𝟙 _) f (initial.to X) where
+    59	      w := by aesop
+    60	      isLimit' := by
+    61	        refine ⟨?_⟩
+    62	        sorry
+    63	
+    64	/-- Given an object `X`, The unique map `initial.to X : ⊥_ C ⟶ X ` is exponentiable. -/
+    65	instance [HasInitial C] (X : C) : ExponentiableMorphism (initial.to X) := sorry
+    66	  -- functor := {
+    67	  --   obj := sorry
+    68	  --   map := sorry
+    69	  -- }
+    70	  -- adj := sorry
+    71	
+    72	/-- The constant polynomial in many variables: for this we need the initial object. -/
+    73	def const {I O : C} [HasInitial C] (A : C) [HasBinaryProduct O A] : MvPoly I O :=
+    74	  ⟨⊥_ C, Limits.prod O A, initial.to I , initial.to _, inferInstance, prod.fst⟩
+    75	
+    76	/-- The monomial polynomial in many variables. -/
+    77	def monomial {I O E : C} (i : E ⟶ I) (p : E ⟶ O) [ExponentiableMorphism p]: MvPoly I O :=
+    78	  ⟨E, O, i, p, inferInstance, 𝟙 O⟩
+    79	
+    80	/-- The sum of two polynomials in many variables. -/
+    81	def sum {I O : C} [HasBinaryCoproducts C] (P Q : MvPoly I O) : MvPoly I O where
+    82	  E := P.E ⨿ Q.E
+    83	  B := P.B ⨿ Q.B
+    84	  i := coprod.desc P.i Q.i
+    85	  p := coprod.map P.p Q.p
+    86	  exp := sorry
+    87	  o := coprod.desc P.o Q.o
+    88	
+    89	/-- The product of two polynomials in many variables. -/
+    90	def prod {I O : C} [HasBinaryProducts C] [FinitaryExtensive C] (P Q : MvPoly I O) : MvPoly I O where
+    91	  E := (pullback (P.p ≫ P.o) Q.o) ⨿ (pullback P.o (Q.p ≫ Q.o))
+    92	  B := pullback P.o Q.o
+    93	  i := coprod.desc (pullback.fst _ _ ≫ P.i) (pullback.snd _ _ ≫ Q.i)
+    94	  p := coprod.desc (pullback.map _ _ _ _ P.p (𝟙 _) (𝟙 _) (by aesop) (by aesop)) (pullback.map _ _ _ _ (𝟙 _) Q.p (𝟙 _) (by aesop) (by aesop))
+    95	  exp := by
+    96	    letI : HasFiniteLimits C := hasFiniteLimits_of_hasTerminal_and_pullbacks
+    97	    haveI : ExponentiableMorphism P.p := P.exp
+    98	    haveI : ExponentiableMorphism Q.p := Q.exp
+    99	    haveI : ExponentiableMorphism
+   100	        (pullback.map (P.p ≫ P.o) Q.o P.o Q.o P.p (𝟙 _) (𝟙 _) (by aesop) (by aesop)) := by
+   101	      apply ExponentiableMorphism.of_isPullback (snd := pullback.fst _ _)
+   102	        (f := pullback.fst _ _) (g := P.p)
+   103	      apply IsPullback.of_right (t := (IsPullback.of_hasPullback P.o Q.o).flip)
+   104	      · simpa [pullback.map, pullback.lift_snd] using
+   105	          (IsPullback.of_hasPullback (P.p ≫ P.o) Q.o).flip
+   106	      · simp [pullback.map, pullback.lift_fst]
+   107	    haveI : ExponentiableMorphism
+   108	        (pullback.map P.o (Q.p ≫ Q.o) P.o Q.o (𝟙 _) Q.p (𝟙 _) (by aesop) (by aesop)) := by
+   109	      apply ExponentiableMorphism.of_isPullback (snd := pullback.snd _ _)
+   110	        (f := pullback.snd _ _) (g := Q.p)
+   111	      apply IsPullback.of_right (t := IsPullback.of_hasPullback P.o Q.o)
+   112	      · simpa [pullback.map, pullback.lift_fst] using
+   113	          IsPullback.of_hasPullback P.o (Q.p ≫ Q.o)
+   114	      · simp [pullback.map, pullback.lift_snd]
+   115	    exact coprod_desc_exponentiable _ _
+   116	  o := pullback.fst (P.o) Q.o ≫ P.o
+   117	
+   118	protected def functor {I O : C} (P : MvPoly I O) :
+   119	    Over I ⥤ Over O :=
+   120	  (Over.pullback P.i) ⋙ (pushforward P.p) ⋙ (Over.map P.o)
+   121	
+   122	variable (I O : C) (P : MvPoly I O)
+   123	
+   124	def apply {I O : C} (P : MvPoly I O) [ExponentiableMorphism P.p] : Over I → Over O := (P.functor).obj
+   125	
+   126	/-TODO: write a coercion from `MvPoly` to a functor for evaluation of polynomials at a given
+   127	object.-/
+   128	
+   129	/-- Evaluating the identity polynomial returns the input slice object.
+   130	The isomorphism composes the identity isomorphisms for pullback, pushforward, and map. -/
+   131	def idApplyIso (q : X ⟶ I) : (id I).apply (Over.mk q) ≅ Over.mk q :=
+   132	  (Over.map (𝟙 I)).mapIso
+   133	    ((pushforward (𝟙 I)).mapIso (Over.pullbackId.app (Over.mk q)) ≪≫
+   134	      (pushforwardIdIso I).app (Over.mk q)) ≪≫
+   135	    (Over.mapId I).app (Over.mk q)
+   136	
+   137	section Composition
+   138	
+   139	variable {I J K : C} (P : MvPoly I J) (Q : MvPoly J K) [LocallyCartesianClosed C]
+   140	
+   141	open Over
+   142	
+   143	abbrev h : (Limits.pullback P.o Q.i) ⟶ P.B := pullback.fst P.o Q.i
+   144	
+   145	abbrev k := pullback.snd P.o Q.i
+   146	
+   147	abbrev m := pullback.fst P.p (h P Q)
+   148	
+   149	/-- `w` is obtained by applying `pushforward g` to `k`. -/
+   150	abbrev w := v Q.p (k P Q)  --(functor Q.p).obj (Over.mk <| k P Q)
+   151	
+   152	abbrev r := pullback.snd P.p (h P Q)
+   153	
+   154	abbrev ε :=  e (Q.p) (k P Q)  -- (ε' P Q).left
+   155	
+   156	def q  :=  g Q.p (k P Q)  --pullback.fst (P.w Q).hom Q.p
+   157	
+   158	/-- This is `p` in the diagram. -/
+   159	abbrev p' := pullback.snd (r P Q) (ε P Q)
+   160	
+   161	-- N P Q  ⟶ B' P Q
+   162	abbrev n := pullback.fst (r P Q) (ε P Q)
+   163	
+   164	open LocallyCartesianClosed
+   165	
+   166	/-- Functor composition for polynomial functors in the diagrammatic order. -/
+   167	def comp (P : MvPoly I J) (Q : MvPoly J K) : MvPoly I K where
+   168	  E := pullback (r P Q) (e Q.p (k P Q))
+   169	  B := (Pi (Over.mk Q.p) (Over.mk (k P Q))).left
+   170	  i := n P Q ≫ m P Q ≫ P.i
+   171	  p := p' P Q ≫ q P Q
+   172	  exp := ExponentiableMorphism.comp (P.p' Q) (P.q Q)
+   173	  o := (w P Q) ≫ Q.o
+   174	
+   175	def comp.functor : P.functor ⋙ Q.functor ≅ (P.comp Q).functor := by
+   176	  unfold MvPoly.functor
+   177	  unfold comp
+   178	  apply Iso.trans
+   179	  calc _ ≅ Over.pullback P.i ⋙ pushforward P.p ⋙ (Over.pullback (P.h Q) ⋙
+   180	  Over.map (P.k Q)) ⋙ pushforward Q.p ⋙ Over.map Q.o := ?_
+   181	       _ ≅ Over.pullback P.i ⋙ pushforward P.p ⋙ Over.pullback (P.h Q) ⋙
+   182	           (Over.pullback (e Q.p (P.k Q)) ⋙ pushforward (g Q.p (P.k Q)) ⋙
+   183	            Over.map (v Q.p (P.k Q))) ⋙ Over.map Q.o := ?_
+   184	       _ ≅ Over.pullback P.i ⋙ (Over.pullback (P.m Q) ⋙ pushforward (r P Q)) ⋙
+   185	           (Over.pullback (P.ε Q) ⋙ pushforward (P.q Q) ⋙ Over.map (P.w Q)) ⋙ Over.map Q.o := ?_
+   186	       (Over.pullback P.i ⋙ (Over.pullback (P.m Q) ⋙ pushforward (r P Q)) ⋙
+   187	           (Over.pullback (P.ε Q) ⋙ pushforward (P.q Q) ⋙ Over.map (P.w Q)) ⋙ Over.map Q.o) ≅ _ := ?_
+   188	       (Over.pullback P.i ⋙ Over.pullback (P.m Q) ⋙ Over.pullback (P.n Q))
+   189	   ⋙ (pushforward (P.p' Q) ⋙ pushforward (P.q Q)) ⋙ Over.map (P.w Q) ⋙ Over.map Q.o ≅ _ := ?_
+   190	       (Over.pullback P.i ⋙ Over.pullback (P.m Q) ⋙ Over.pullback (P.n Q))
+   191	    ⋙ pushforward (P.p' Q ≫ P.q Q) ⋙ Over.map (P.w Q) ⋙ Over.map Q.o ≅ _ := ?_
+   192	
+   193	  · let hA' := (IsPullback.of_hasPullback P.o Q.i).flip
+   194	    apply Iso.symm
+   195	    letI := pullbackMapTwoSquare_of_isPullback_isIso hA'
+   196	    let this := asIso (pullbackMapTwoSquare (P.k Q) (P.h Q) Q.i P.o hA'.toCommSq)
+   197	    exact isoWhiskerLeft (Over.pullback P.i) <| isoWhiskerLeft (pushforward P.p) <| isoWhiskerRight this <| _
+   198	  · exact isoWhiskerLeft (Over.pullback P.i) <| isoWhiskerLeft (pushforward P.p)
+   199	      <| isoWhiskerLeft (Over.pullback (P.h Q)) <| isoWhiskerRight (pentagonIso Q.p (P.k Q)) <| (Over.map Q.o)
+   200	
+   201	  · let hpb := (IsPullback.of_hasPullback P.p (pullback.fst P.o Q.i))
+   202	    have (hpb : IsPullback (P.m Q) (P.r Q) P.p (P.h Q)) :
+   203	       Over.pullback P.i ⋙ (pushforward P.p ⋙ Over.pullback (P.h Q)) ⋙
+   204	       (Over.pullback (P.ε Q) ⋙ pushforward (P.q Q) ⋙ Over.map (P.w Q)) ⋙ Over.map Q.o ≅
+   205	       Over.pullback P.i ⋙ (Over.pullback (P.m Q) ⋙ pushforward (r P Q)) ⋙
+   206	       (Over.pullback (P.ε Q) ⋙ pushforward (P.q Q) ⋙ Over.map (P.w Q)) ⋙ Over.map Q.o := by
+   207	       {exact isoWhiskerLeft _ <| isoWhiskerRight (pushforwardPullbackIsoSquare hpb) <| _}
+   208	    exact this hpb
+   209	  · let hpb : IsPullback (P.n Q) (P.p' Q) (P.r Q) (P.ε Q) := (IsPullback.of_hasPullback (r P Q) (ε P Q))
+   210	    have (hpb : IsPullback (P.n Q) (P.p' Q) (P.r Q) (P.ε Q)) :
+   211	       Over.pullback P.i ⋙ Over.pullback (P.m Q) ⋙ (pushforward (r P Q) ⋙ Over.pullback (P.ε Q))
+   212	        ⋙ pushforward (P.q Q) ⋙ Over.map (P.w Q) ⋙ Over.map Q.o ≅
+   213	       Over.pullback P.i ⋙ Over.pullback (P.m Q) ⋙ (Over.pullback (P.n Q) ⋙ pushforward (p' P Q))
+   214	       ⋙ pushforward (P.q Q) ⋙ Over.map (P.w Q) ⋙ Over.map Q.o := by {
+   215	          apply isoWhiskerLeft _ <| isoWhiskerLeft _ <| _
+   216	          apply isoWhiskerRight
+   217	          exact pushforwardPullbackIsoSquare hpb}
+   218	    exact this hpb
+   219	  · apply isoWhiskerLeft _ <| isoWhiskerRight _ <| _; apply Iso.symm;
+   220	    exact pushforwardCompIso (P.p' Q) (P.q Q)
+   221	  · have : Over.pullback ((P.n Q ≫ P.m Q) ≫ P.i) ≅
+   222	       Over.pullback P.i ⋙ Over.pullback (P.m Q) ⋙ Over.pullback (P.n Q) := by
+   223	      apply Iso.trans (pullbackComp ((P.n Q) ≫ (P.m Q)) P.i)
+   224	      apply isoWhiskerLeft _ <| (pullbackComp (P.n Q) (P.m Q))
+   225	    exact isoWhiskerRight (this).symm ((pushforward (P.p' Q ≫ P.q Q)) ⋙ Over.map (P.w Q) ⋙ Over.map Q.o)
+   226	  simp only [assoc]
+   227	  exact isoWhiskerLeft _ <| isoWhiskerLeft _ (mapComp (P.w Q) Q.o).symm
+   228	
+   229	end Composition
+   230	
+   231	
+   232	
+   233	
+   234	
+   235	
+   236	end MvPoly
+   237	#exit
+   238	namespace UvPoly
+   239	
+   240	/-Note (SH): Alternatively, we can define the functor associated to a single variable polynomial in
+   241	terms of `MvPoly.functor` and then reduce the proofs of statements about single variable polynomials
+   242	to the multivariable case using the equivalence between `Over (⊤_ C)` and `C`.-/
+   243	def toMvPoly (P : UvPoly E B) : MvPoly (⊤_ C) (⊤_ C) :=
+   244	  ⟨E, B, terminal.from E, P.p, P.exp, terminal.from B⟩
+   245	
+   246	/-- The projection morphism from `∑ b : B, X ^ (E b)` to `B`. -/
+   247	def proj' (P : UvPoly E B) (X : Over (⊤_ C)) :
+   248	  ((Π_ P.p).obj ((Over.pullback (terminal.from E)).obj X)).left ⟶ B :=
+   249	  ((Over.pullback (terminal.from _) ⋙ (Π_ P.p)).obj X).hom
+   250	
+   251	def auxFunctor (P : UvPoly E B) : Over (⊤_ C)  ⥤ Over (⊤_ C) := MvPoly.functor P.toMvPoly
+   252	
+   253	/-- We use the equivalence between `Over (⊤_ C)` and `C` to get `functor : C ⥤ C`.
+   254	Alternatively we can give a direct definition of `functor` in terms of exponentials. -/
+   255	def functor' (P : UvPoly E B) : C ⥤ C :=  equivOverTerminal.functor ⋙ P.auxFunctor ⋙ equivOverTerminal.inverse
+   256	
+   257	def functorIsoFunctor' [HasBinaryProducts C] (P : UvPoly E B) : P.functor ≅ P.functor' := by
+   258	  unfold functor' auxFunctor functor MvPoly.functor toMvPoly
+   259	  simp
+   260	  sorry
+   261	
+   262	end UvPoly
+   263	
+   264	end CategroyTheory
+   265	
+   266	end

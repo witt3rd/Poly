@@ -1,0 +1,7 @@
+1486040c7ea0035aa88087cfbffb28dfab302e98 UNITY: merge chunk equiv
+e89e93061e75a73d94ad33c6849518c7454c82c5 UNITY: merge chunk sumEquiv
+87b103d9715fe950ee294a3bb3a135ade23f1d44 UNITY: merge chunk Poly/UvPoly/Basic.lean:smul
+9b15d267025e5a975085823e8016acdb6f7849a3 UNITY: merge chunk Poly/ForMathlib/CategoryTheory/PartialProduct.lean:Fan.ext
+e5297a8cdb4e2e8dbfdf404d2bf358d400aac78c UNITY: merge chunk Poly/UvPoly/Basic.lean:idApplyIso
+3ff0153781b3c53a905fa414581595354bd09c16 UNITY: merge chunk Poly/MvPoly/Basic.lean:prod
+54168183a3a6ded4171a7bb60d60e2ef7548a3d2 UNITY: merge chunk Poly/MvPoly/Basic.lean:idApplyIso

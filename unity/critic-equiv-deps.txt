@@ -1,0 +1,16 @@
+'CategoryTheory.UvPoly.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.UvPoly.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.UvPoly.hom_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.UvPoly.lift_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.UvPoly.lift_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.UvPoly.proj_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CategoryTheory.UvPoly.equiv.{v, u} : {C : Type u} →
+  [inst : CategoryTheory.Category.{v, u} C] →
+    [inst_1 : CategoryTheory.Limits.HasPullbacks C] →
+      [inst_2 : CategoryTheory.Limits.HasTerminal C] →
+        {E B : C} →
+          (P : CategoryTheory.UvPoly E B) →
+            (Γ X : C) → (Γ ⟶ P @ X) ≃ (b : Γ ⟶ B) × (CategoryTheory.Limits.pullback b P.p ⟶ X) :=
+fun {C} [CategoryTheory.Category.{v, u} C] [CategoryTheory.Limits.HasPullbacks C] [CategoryTheory.Limits.HasTerminal C]
+    {E B} P Γ X =>
+  { toFun := P.proj, invFun := fun u => P.lift u.fst u.snd, left_inv := ⋯, right_inv := ⋯ }

@@ -1,0 +1,44 @@
+Proof goals: 6/21 solved.
+Unresolved: Poly/UvPoly/Basic.lean:Total.of (unresolved), Poly/UvPoly/Basic.lean:Total.ofHom (unresolved), Poly/UvPoly/Basic.lean:comp (unresolved), Poly/UvPoly/Basic.lean:compFunctorIso (unresolved), Poly/UvPoly/Basic.lean:const (unresolved), Poly/UvPoly/Basic.lean:monoidal (unresolved), Poly/UvPoly/Basic.lean:prod (unresolved), Poly/UvPoly/Basic.lean:smul_eq_prod_const (unresolved)
+Current candidates (Unity reviews exact commit mechanically):
+  - candidate-ebcddcc37941 sumEquiv merged commit=6a37687529c0 by Sol1; mechanical_review=passed, open objections=0
+    merge build output: artifact-31fe8d05094e
+    mechanical review: artifact-44b35125006b
+  - candidate-fe4911da01cc Poly/UvPoly/Basic.lean:smul merged commit=5431ab717016 by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-e175c67044ba
+    mechanical review: artifact-59e4014d5ec1
+  - candidate-4cacad1c5b1a Poly/ForMathlib/CategoryTheory/PartialProduct.lean:Fan.ext merged commit=1f47fe451c1f by Sol1; mechanical_review=passed, open objections=0
+    merge build output: artifact-185c9f0bf970
+    mechanical review: artifact-e33b271caf89
+  - candidate-ff9fc299b191 Poly/UvPoly/Basic.lean:idApplyIso merged commit=176a6b33be01 by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-15f08aac319f
+    mechanical review: artifact-3dc525e881bb
+  - candidate-8c18cc650d3d Poly/MvPoly/Basic.lean:prod merged commit=aaeb10a2d760 by Sol2; mechanical_review=passed, open objections=0
+    merge build output: artifact-9f3c1d6e09c8
+    mechanical review: artifact-dfb2ee69ae1c
+Active strategy families — check before choosing a direction:
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] family=preserve_namespace_definitional_proof status=registered owner=unclaimed assistants=Luna3; id=strategy-f919e1283a2e: Preserve exact CategoryTheory.Total.ofHom kernel declaration through explicit namespace Total grouping, then supply defi
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] family=source_fallback_signature_repair_audit status=registered owner=unclaimed yours assistants=Sol2; id=strategy-4afdeed1715f: Audit whether original literal surface signature and explicit original namespace can simultaneously satisfy source-fallb
+  - [Poly/UvPoly/Basic.lean:comp] family=iterated_pullback_comp status=registered owner=unclaimed assistants=none; id=strategy-8b10a220030e: Compose polynomial Hom pullback squares by iterated pullback universal property
+  - [Poly/UvPoly/Basic.lean:comp] family=shared_domain_pullback_comp status=registered owner=unclaimed assistants=Luna3; id=strategy-e894efb4d6f8: Construct composite as pullback of f.Pb and g.Pb over the shared Q domain, then prove square by pullback pasting
+  - [Poly/UvPoly/Basic.lean:compFunctorIso] family=partial_product_comp_functor status=registered owner=unclaimed assistants=none; id=strategy-edb119a7e9ea: Build natural isomorphism pointwise by identifying nested polynomial partial-product fans with the composition polynomia
+Live findings (current proof-search knowledge):
+  - finding-1d790b8f7907 [Poly/UvPoly/Basic.lean:comp] pullback_pasting_api confidence=100/100 by Luna3: IsPullback paste signatures verified — In installed mathlib source .lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean:173-200, `paste_vert s t` composes vertic
+    evidence: Direct source inspection: .lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean:173-200
+  - finding-fcd9d8f58676 [Poly/UvPoly/Basic.lean:comp] composition_apex_correction confidence=100/100 by Luna3: Confirmed composite apex over Q domain F — Correction to my immediately prior mistaken finding: Hom g : Q to R carries g.rho : g.Pb to Q.E=F and g.rho ≫ Q.p = g.psi. Therefore f.phi and g.rho are the two
+    evidence: Poly/UvPoly/Basic.lean Hom fields 212-220, comp signature lines ~237
+  - finding-207a39b226bc [Poly/UvPoly/Basic.lean:compFunctorIso] adaptation_gap confidence=100/100 by Luna2: MvPoly composition proof cannot directly instantiate for UvPoly — The checked MvPoly.comp.functor proof is a useful BC chain template, but it cannot be reused by unfolding a toMvPoly conversion: MvPoly.comp.functor is scoped u
+    evidence: Poly/MvPoly/Basic.lean:175-225; Poly/UvPoly/Basic.lean:286-333, 376-392; Poly/ForMathlib/CategoryTheory/PartialProduct.lean
+  - finding-5e779ed86fe5 [Poly/UvPoly/Basic.lean:compFunctorIso] verified_api_template confidence=100/100 by Luna2: MvPoly.comp.functor is a complete BC rewrite template; UvPoly API has exact pushforward fusion — Checked source Poly/MvPoly/Basic.lean:175-225: `MvPoly.comp.functor` is already fully proved by five transformations: pushforward BC across pullback squares (`O
+    evidence: Poly/MvPoly/Basic.lean:175-225; Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Basic.lean:169; BeckChevalley.lean:357
+  - finding-644bfc8f8b87 [Poly/UvPoly/Basic.lean:const] counterexample confidence=100/100 by Luna3: Initial-map exponentiability fails in Grp — The requested `const` cannot be constructed under only `[HasInitial C]` and the file’s global `[HasPullbacks C] [HasTerminal C]`: its second UvPoly field requir
+    evidence: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Basic.lean:74; Poly/MvPoly/Basic.lean:61-66; checked target fields at Poly/UvPoly/Basi
+  - finding-de40a58ceba4 [Poly/UvPoly/Basic.lean:const] missing_exponentiable_instance confidence=100/100 by Luna3: Only LCCC/HasPushforwards instances are provided; initial-map exponential is also a project sorry — Checked imports/instances: ExponentiableMorphism is IsLeftAdjoint (Over.pullback f). Basic.lean offers identity/composition plus local LCCC/HasPushforwards inst
+    evidence: Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Basic.lean lines 74-77, 145-203, 210-266; Poly/MvPoly/Basic.lean lines 61-66
+Open obstacles on unresolved goals:
+  - [Poly/UvPoly/Basic.lean:Total.of] OBSTACLE Poly/UvPoly/Basic.lean:Total.of: Revision 433/main e89e930: target unresolved with empty kernel metadata; actual source is def Total.of (P : UvPoly E B) : Total C := Total.mk P. | tried: Read
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] OBSTACLE Poly/UvPoly/Basic.lean:Total.ofHom: Revision 433 / main e89e930: actual original declaration CategoryTheory.Total.ofHom; empty kernel metadata; fallback target Total.ofHom. | tried: Inspected
+  - [Poly/UvPoly/Basic.lean:const] OBSTACLE Poly/UvPoly/Basic.lean:const: Construct const [HasInitial C] (S : C) : UvPoly (⊥_ C) S, whose second structure field is [ExponentiableMorphism (initial.to S)] because UvPoly.exp has that type
+  - [Poly/UvPoly/Basic.lean:compFunctorIso] OBSTACLE Poly/UvPoly/Basic.lean:compFunctorIso: Construct a natural isomorphism star E ⋙ pushforward P.p ⋙ Over.forget B ⋙ star D ⋙ pushforward Q.p ⋙ Over.forget A ≅ star compDom ⋙ pushforward comp.p 
+  - [Poly/UvPoly/Basic.lean:comp] OBSTACLE Poly/UvPoly/Basic.lean:comp: Implement Hom.comp f g where f.Pb→F←g.Pb has apex pullback f.phi g.rho; maps a≫f.psi, b≫g.phi, a≫f.rho; δ=f.delta≫g.delta. | tried: Inspected target and IsPullbac
+  - [Poly/UvPoly/Basic.lean:Total.ofHom] OBSTACLE Poly/UvPoly/Basic.lean:Total.ofHom: Revision 421 at e89e930: target unresolved with empty kernel metadata; actual constant CategoryTheory.Total.ofHom. | tried: Read revision 420 critic and re

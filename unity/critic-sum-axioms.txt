@@ -1,0 +1,2 @@
+'Poly.sumEquiv' does not depend on any axioms
+Poly.sumEquiv.{u, v₁} (P : Poly) {X : Type v₁} {Q : Poly} : ↑(P.sum Q) X ≃ ↑P X ⊕ ↑Q X

@@ -1,0 +1,1216 @@
+def CategoryTheory.UvPoly.equiv.{v, u} : {C : Type u} →
+  [inst : CategoryTheory.Category.{v, u} C] →
+    [inst_1 : @CategoryTheory.Limits.HasPullbacks.{v, u} C inst] →
+      [inst_2 : @CategoryTheory.Limits.HasTerminal.{v, u} C inst] →
+        {E B : C} →
+          (P : @CategoryTheory.UvPoly.{u, v} C inst inst_1 E B) →
+            (Γ X : C) →
+              Equiv.{v + 1, v + 1}
+                (@Quiver.Hom.{v, u} C
+                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                  Γ (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X))
+                (@Sigma.{v, v}
+                  (@Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    Γ B)
+                  fun
+                    (b :
+                      @Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        Γ B) =>
+                  @Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                      (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                      (@CategoryTheory.Limits.instHasLimitOfHasLimitsOfShape.{0, 0, v, u} C inst
+                        CategoryTheory.Limits.WalkingCospan
+                        (@CategoryTheory.Limits.WidePullbackShape.category.{0} CategoryTheory.Limits.WalkingPair) inst_1
+                        (@CategoryTheory.Limits.cospan.{v, u} C inst Γ E B b
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P))))
+                    X) :=
+fun {C : Type u} [inst : CategoryTheory.Category.{v, u} C] [inst_1 : @CategoryTheory.Limits.HasPullbacks.{v, u} C inst]
+    [inst_2 : @CategoryTheory.Limits.HasTerminal.{v, u} C inst] {E B : C}
+    (P : @CategoryTheory.UvPoly.{u, v} C inst inst_1 E B) (Γ X : C) =>
+  @Equiv.mk.{v + 1, v + 1}
+    (@Quiver.Hom.{v, u} C
+      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst)) Γ
+      (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X))
+    (@Sigma.{v, v}
+      (@Quiver.Hom.{v, u} C
+        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst)) Γ
+        B)
+      fun
+        (b :
+          @Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            Γ B) =>
+      @Quiver.Hom.{v, u} C
+        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+        (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+          (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+        X)
+    (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P)
+    (fun
+        (u :
+          @Sigma.{v, v}
+            (@Quiver.Hom.{v, u} C
+              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+              Γ B)
+            fun
+              (b :
+                @Quiver.Hom.{v, u} C
+                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                  Γ B) =>
+            @Quiver.Hom.{v, u} C
+              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+              (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+              X) =>
+      @CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+        (@Sigma.fst.{v, v}
+          (@Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            Γ B)
+          (fun
+              (b :
+                @Quiver.Hom.{v, u} C
+                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                  Γ B) =>
+            @Quiver.Hom.{v, u} C
+              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+              (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+              X)
+          u)
+        (@Sigma.snd.{v, v}
+          (@Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            Γ B)
+          (fun
+              (b :
+                @Quiver.Hom.{v, u} C
+                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                  Γ B) =>
+            @Quiver.Hom.{v, u} C
+              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+              (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+              X)
+          u))
+    (fun
+        (f :
+          @Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            Γ (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X)) =>
+      @id.{0}
+        (@Eq.{v + 1}
+          (@Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            Γ (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X))
+          ((fun
+                (u :
+                  @Sigma.{v, v}
+                    (@Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      Γ B)
+                    fun
+                      (b :
+                        @Quiver.Hom.{v, u} C
+                          (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                            (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                          Γ B) =>
+                    @Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                      X) =>
+              @CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+                (@Sigma.fst.{v, v}
+                  (@Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    Γ B)
+                  (fun
+                      (b :
+                        @Quiver.Hom.{v, u} C
+                          (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                            (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                          Γ B) =>
+                    @Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                      X)
+                  u)
+                (@Sigma.snd.{v, v}
+                  (@Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    Γ B)
+                  (fun
+                      (b :
+                        @Quiver.Hom.{v, u} C
+                          (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                            (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                          Γ B) =>
+                    @Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                      X)
+                  u))
+            (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P f))
+          f)
+        (@Eq.symm.{v + 1}
+          (@Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            Γ (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X))
+          f
+          (@CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+            (@CategoryTheory.CategoryStruct.comp.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+              (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X) B f
+              (@CategoryTheory.UvPoly.fstProj.{u, v} C inst inst_1 inst_2 E B P X))
+            (@Sigma.snd.{v, v}
+              (@Quiver.Hom.{v, u} C
+                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                Γ B)
+              (fun
+                  (b :
+                    @Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      Γ B) =>
+                @Quiver.Hom.{v, u} C
+                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                  (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                    (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                    (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                  X)
+              (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P f)))
+          (@CategoryTheory.partialProd.hom_ext.{u, v} C inst inst_1 E B
+            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X Γ
+            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))
+            f
+            (@CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+              (@CategoryTheory.CategoryStruct.comp.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X) B f
+                (@CategoryTheory.UvPoly.fstProj.{u, v} C inst inst_1 inst_2 E B P X))
+              (@Sigma.snd.{v, v}
+                (@Quiver.Hom.{v, u} C
+                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                  Γ B)
+                (fun
+                    (b :
+                      @Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        Γ B) =>
+                  @Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                      (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                      (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                    X)
+                (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P f)))
+            (@CategoryTheory.UvPoly.equiv._proof_2.{v, u} C inst inst_1 inst_2 E B P Γ X f)
+            (sorryAx.{0}
+              (∀ (tag : Lean.Name),
+                @Eq.{v + 1}
+                  (@Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B
+                      (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                        (@CategoryTheory.PartialProduct.Fan.pt.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.cone.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                        B f
+                        (@CategoryTheory.PartialProduct.Fan.fst.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.cone.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X)))))
+                      (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                      (@CategoryTheory.UvPoly.equiv._proof_3.{v, u} C inst inst_1 inst_2 E B P Γ X f))
+                    X)
+                  (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst)
+                    (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B
+                      (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                        (@CategoryTheory.PartialProduct.Fan.pt.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.cone.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                        B f
+                        (@CategoryTheory.PartialProduct.Fan.fst.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.cone.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X)))))
+                      (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                      (@CategoryTheory.UvPoly.equiv._proof_3.{v, u} C inst inst_1 inst_2 E B P Γ X f))
+                    (@CategoryTheory.Limits.pullback.{v, u} C inst
+                      (@CategoryTheory.PartialProduct.Fan.pt.{u, v} C inst inst_1 E B
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                        (@CategoryTheory.PartialProduct.LimitFan.cone.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                            (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                      E B
+                      (@CategoryTheory.PartialProduct.Fan.fst.{u, v} C inst inst_1 E B
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                        (@CategoryTheory.PartialProduct.LimitFan.cone.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                            (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                      (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                      (@CategoryTheory.UvPoly.equiv._proof_4.{v, u} C inst inst_1 inst_2 E B P X))
+                    X
+                    (@CategoryTheory.PartialProduct.comparison.{u, v} C inst inst_1 E B
+                      (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X Γ
+                      (@CategoryTheory.PartialProduct.LimitFan.cone.{u, v} C inst inst_1 E B
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                        (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                          (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X)))
+                      f)
+                    (@CategoryTheory.partialProd.snd.{u, v} C inst inst_1 E B
+                      (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                      (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                        (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                        (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                  (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst)
+                    (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B
+                      (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                        (@CategoryTheory.partialProd.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                            (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X)))
+                        B f
+                        (@CategoryTheory.partialProd.fst.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                            (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                      (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                      (@CategoryTheory.UvPoly.equiv._proof_5.{v, u} C inst inst_1 inst_2 E B P Γ X f))
+                    (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B
+                      (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                        (@CategoryTheory.partialProd.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                            (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X)))
+                        B
+                        (@CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+                          (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                            (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                            (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X) B f
+                            (@CategoryTheory.UvPoly.fstProj.{u, v} C inst inst_1 inst_2 E B P X))
+                          (@Sigma.snd.{v, v}
+                            (@Quiver.Hom.{v, u} C
+                              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                              Γ B)
+                            (fun
+                                (b :
+                                  @Quiver.Hom.{v, u} C
+                                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                    Γ B) =>
+                              @Quiver.Hom.{v, u} C
+                                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                  (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                  (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                                X)
+                            (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P f)))
+                        (@CategoryTheory.partialProd.fst.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                            (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                      (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                      (@CategoryTheory.UvPoly.equiv._proof_6.{v, u} C inst inst_1 inst_2 E B P Γ X f))
+                    X
+                    (@CategoryTheory.Iso.hom.{v, u} C inst
+                      (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B
+                        (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                          (@CategoryTheory.partialProd.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X)))
+                          B f
+                          (@CategoryTheory.partialProd.fst.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_5.{v, u} C inst inst_1 inst_2 E B P Γ X f))
+                      (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B
+                        (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                          (@CategoryTheory.partialProd.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X)))
+                          B
+                          (@CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+                            (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                              (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                              (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X) B f
+                              (@CategoryTheory.UvPoly.fstProj.{u, v} C inst inst_1 inst_2 E B P X))
+                            (@Sigma.snd.{v, v}
+                              (@Quiver.Hom.{v, u} C
+                                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                Γ B)
+                              (fun
+                                  (b :
+                                    @Quiver.Hom.{v, u} C
+                                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                      Γ B) =>
+                                @Quiver.Hom.{v, u} C
+                                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                  (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                    (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                    (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                                  X)
+                              (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P f)))
+                          (@CategoryTheory.partialProd.fst.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_6.{v, u} C inst inst_1 inst_2 E B P Γ X f))
+                      (@CategoryTheory.Limits.pullback.congrHom.{v, u} C inst Γ E B
+                        (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                          (@CategoryTheory.partialProd.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X)))
+                          B f
+                          (@CategoryTheory.partialProd.fst.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                        (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                          (@CategoryTheory.partialProd.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X)))
+                          B
+                          (@CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+                            (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                              (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                              (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X) B f
+                              (@CategoryTheory.UvPoly.fstProj.{u, v} C inst inst_1 inst_2 E B P X))
+                            (@Sigma.snd.{v, v}
+                              (@Quiver.Hom.{v, u} C
+                                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                Γ B)
+                              (fun
+                                  (b :
+                                    @Quiver.Hom.{v, u} C
+                                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                      Γ B) =>
+                                @Quiver.Hom.{v, u} C
+                                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                  (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                    (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                    (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                                  X)
+                              (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P f)))
+                          (@CategoryTheory.partialProd.fst.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_2.{v, u} C inst inst_1 inst_2 E B P Γ X f)
+                        (@CategoryTheory.UvPoly.equiv._proof_7.{v, u} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_5.{v, u} C inst inst_1 inst_2 E B P Γ X f)
+                        (@CategoryTheory.UvPoly.equiv._proof_6.{v, u} C inst inst_1 inst_2 E B P Γ X f)))
+                    (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst)
+                      (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B
+                        (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                          (@CategoryTheory.partialProd.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X)))
+                          B
+                          (@CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+                            (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                              (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                              (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X) B f
+                              (@CategoryTheory.UvPoly.fstProj.{u, v} C inst inst_1 inst_2 E B P X))
+                            (@Sigma.snd.{v, v}
+                              (@Quiver.Hom.{v, u} C
+                                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                Γ B)
+                              (fun
+                                  (b :
+                                    @Quiver.Hom.{v, u} C
+                                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                      Γ B) =>
+                                @Quiver.Hom.{v, u} C
+                                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                  (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                    (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                    (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                                  X)
+                              (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P f)))
+                          (@CategoryTheory.partialProd.fst.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_6.{v, u} C inst inst_1 inst_2 E B P Γ X f))
+                      (@CategoryTheory.Limits.pullback.{v, u} C inst
+                        (@CategoryTheory.PartialProduct.Fan.pt.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.cone.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                        E B
+                        (@CategoryTheory.PartialProduct.Fan.fst.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.cone.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                              (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                              (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                              (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_4.{v, u} C inst inst_1 inst_2 E B P X))
+                      X
+                      (@CategoryTheory.PartialProduct.comparison.{u, v} C inst inst_1 E B
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X Γ
+                        (@CategoryTheory.PartialProduct.LimitFan.cone.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                            (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                            (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X)))
+                        (@CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+                          (@CategoryTheory.CategoryStruct.comp.{v, u} C
+                            (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst) Γ
+                            (@CategoryTheory.UvPoly.apply.{u, v} C inst inst_1 inst_2 E B P X) B f
+                            (@CategoryTheory.UvPoly.fstProj.{u, v} C inst inst_1 inst_2 E B P X))
+                          (@Sigma.snd.{v, v}
+                            (@Quiver.Hom.{v, u} C
+                              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                              Γ B)
+                            (fun
+                                (b :
+                                  @Quiver.Hom.{v, u} C
+                                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                    Γ B) =>
+                              @Quiver.Hom.{v, u} C
+                                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                  (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                  (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                                X)
+                            (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P f))))
+                      (@CategoryTheory.partialProd.snd.{u, v} C inst inst_1 E B
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                        (@CategoryTheory.PartialProduct.LimitFan.mk.{u, v} C inst inst_1 E B
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P) X
+                          (@CategoryTheory.UvPoly.PartialProduct.fan.{u, v} C inst inst_1 inst_2 E B P X)
+                          (@CategoryTheory.UvPoly.PartialProduct.isLimitFan.{u, v} C inst inst_1 inst_2 E B P X))))))
+              Bool.false
+              (Lean.Name.num
+                (Lean.Name.str
+                  (Lean.Name.str
+                    (Lean.Name.num
+                      (Lean.Name.str
+                        (Lean.Name.str
+                          (Lean.Name.str
+                            (Lean.Name.str
+                              (Lean.Name.str
+                                (Lean.Name.num
+                                  (Lean.Name.num
+                                    (Lean.Name.num
+                                      (Lean.Name.num
+                                        (Lean.Name.num
+                                          (Lean.Name.num
+                                            (Lean.Name.str
+                                              (Lean.Name.str (Lean.Name.str Lean.Name.anonymous "Poly") "UvPoly")
+                                              "UPFan")
+                                            (@OfNat.ofNat.{0} Nat (nat_lit 27) (instOfNatNat (nat_lit 27))))
+                                          (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+                                        (@OfNat.ofNat.{0} Nat (nat_lit 27) (instOfNatNat (nat_lit 27))))
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+                                "_sorry")
+                              "_@")
+                            "Poly")
+                          "UvPoly")
+                        "UPFan")
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2046334364) (instOfNatNat (nat_lit 2046334364))))
+                    "_hygCtx")
+                  "_hyg")
+                (@OfNat.ofNat.{0} Nat (nat_lit 108) (instOfNatNat (nat_lit 108))))))))
+    fun
+      (h :
+        @Sigma.{v, v}
+          (@Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            Γ B)
+          fun
+            (b :
+              @Quiver.Hom.{v, u} C
+                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                Γ B) =>
+          @Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+              (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+            X) =>
+    @CategoryTheory.UvPoly.equiv.match_1.{v, u} C inst inst_1 E B P Γ X
+      (fun
+          (h :
+            @Sigma.{v, v}
+              (@Quiver.Hom.{v, u} C
+                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                Γ B)
+              fun
+                (b :
+                  @Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    Γ B) =>
+              @Quiver.Hom.{v, u} C
+                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                  (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                  (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                X) =>
+        @Eq.{v + 1}
+          (@Sigma.{v, v}
+            (@Quiver.Hom.{v, u} C
+              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+              Γ B)
+            fun
+              (b :
+                @Quiver.Hom.{v, u} C
+                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                  Γ B) =>
+            @Quiver.Hom.{v, u} C
+              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+              (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+              X)
+          (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P
+            ((fun
+                  (u :
+                    @Sigma.{v, v}
+                      (@Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        Γ B)
+                      fun
+                        (b :
+                          @Quiver.Hom.{v, u} C
+                            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                              (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                            Γ B) =>
+                      @Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                          (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                        X) =>
+                @CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+                  (@Sigma.fst.{v, v}
+                    (@Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      Γ B)
+                    (fun
+                        (b :
+                          @Quiver.Hom.{v, u} C
+                            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                              (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                            Γ B) =>
+                      @Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                          (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                        X)
+                    u)
+                  (@Sigma.snd.{v, v}
+                    (@Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      Γ B)
+                    (fun
+                        (b :
+                          @Quiver.Hom.{v, u} C
+                            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                              (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                            Γ B) =>
+                      @Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                          (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                        X)
+                    u))
+              h))
+          h)
+      h
+      fun
+        (b :
+          @Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            Γ B)
+        (e :
+          @Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+              (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+            X) =>
+      @Sigma.ext.{v, v}
+        (@Quiver.Hom.{v, u} C
+          (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst)) Γ
+          B)
+        (fun
+            (b :
+              @Quiver.Hom.{v, u} C
+                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                Γ B) =>
+          @Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+              (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+            X)
+        (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P
+          ((fun
+                (u :
+                  @Sigma.{v, v}
+                    (@Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      Γ B)
+                    fun
+                      (b :
+                        @Quiver.Hom.{v, u} C
+                          (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                            (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                          Γ B) =>
+                    @Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                      X) =>
+              @CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+                (@Sigma.fst.{v, v}
+                  (@Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    Γ B)
+                  (fun
+                      (b :
+                        @Quiver.Hom.{v, u} C
+                          (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                            (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                          Γ B) =>
+                    @Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                      X)
+                  u)
+                (@Sigma.snd.{v, v}
+                  (@Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    Γ B)
+                  (fun
+                      (b :
+                        @Quiver.Hom.{v, u} C
+                          (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                            (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                          Γ B) =>
+                    @Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                      X)
+                  u))
+            (@Sigma.mk.{v, v}
+              (@Quiver.Hom.{v, u} C
+                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                Γ B)
+              (fun
+                  (b :
+                    @Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      Γ B) =>
+                @Quiver.Hom.{v, u} C
+                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                  (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                    (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                    (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                  X)
+              b e)))
+        (@Sigma.mk.{v, v}
+          (@Quiver.Hom.{v, u} C
+            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+            Γ B)
+          (fun
+              (b :
+                @Quiver.Hom.{v, u} C
+                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                  Γ B) =>
+            @Quiver.Hom.{v, u} C
+              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+              (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+              X)
+          b e)
+        (@CategoryTheory.UvPoly.equiv._proof_8.{v, u} C inst inst_1 inst_2 E B P Γ X b e)
+        (sorryAx.{0}
+          (∀ (tag : Lean.Name),
+            @HEq.{v + 1}
+              (@Quiver.Hom.{v, u} C
+                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B
+                  (@Sigma.fst.{v, v}
+                    (@Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      Γ B)
+                    (fun
+                        (b :
+                          @Quiver.Hom.{v, u} C
+                            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                              (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                            Γ B) =>
+                      @Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                          (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                        X)
+                    (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P
+                      ((fun
+                            (u :
+                              @Sigma.{v, v}
+                                (@Quiver.Hom.{v, u} C
+                                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                  Γ B)
+                                fun
+                                  (b :
+                                    @Quiver.Hom.{v, u} C
+                                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                      Γ B) =>
+                                @Quiver.Hom.{v, u} C
+                                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                  (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                    (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                    (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                                  X) =>
+                          @CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+                            (@Sigma.fst.{v, v}
+                              (@Quiver.Hom.{v, u} C
+                                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                Γ B)
+                              (fun
+                                  (b :
+                                    @Quiver.Hom.{v, u} C
+                                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                      Γ B) =>
+                                @Quiver.Hom.{v, u} C
+                                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                  (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                    (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                    (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                                  X)
+                              u)
+                            (@Sigma.snd.{v, v}
+                              (@Quiver.Hom.{v, u} C
+                                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                Γ B)
+                              (fun
+                                  (b :
+                                    @Quiver.Hom.{v, u} C
+                                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                      Γ B) =>
+                                @Quiver.Hom.{v, u} C
+                                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                  (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                    (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                    (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                                  X)
+                              u))
+                        (@Sigma.mk.{v, v}
+                          (@Quiver.Hom.{v, u} C
+                            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                              (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                            Γ B)
+                          (fun
+                              (b :
+                                @Quiver.Hom.{v, u} C
+                                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                  Γ B) =>
+                            @Quiver.Hom.{v, u} C
+                              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                              (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                              X)
+                          b e))))
+                  (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                  (@CategoryTheory.UvPoly.equiv._proof_9.{v, u} C inst inst_1 inst_2 E B P Γ X b e))
+                X)
+              (@Sigma.snd.{v, v}
+                (@Quiver.Hom.{v, u} C
+                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                  Γ B)
+                (fun
+                    (b :
+                      @Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        Γ B) =>
+                  @Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                      (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                      (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                    X)
+                (@CategoryTheory.UvPoly.proj.{u, v} C inst inst_1 inst_2 E B Γ X P
+                  ((fun
+                        (u :
+                          @Sigma.{v, v}
+                            (@Quiver.Hom.{v, u} C
+                              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                              Γ B)
+                            fun
+                              (b :
+                                @Quiver.Hom.{v, u} C
+                                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                  Γ B) =>
+                            @Quiver.Hom.{v, u} C
+                              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                              (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                              X) =>
+                      @CategoryTheory.UvPoly.lift.{u, v} C inst inst_1 inst_2 E B Γ X P
+                        (@Sigma.fst.{v, v}
+                          (@Quiver.Hom.{v, u} C
+                            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                              (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                            Γ B)
+                          (fun
+                              (b :
+                                @Quiver.Hom.{v, u} C
+                                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                  Γ B) =>
+                            @Quiver.Hom.{v, u} C
+                              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                              (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                              X)
+                          u)
+                        (@Sigma.snd.{v, v}
+                          (@Quiver.Hom.{v, u} C
+                            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                              (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                            Γ B)
+                          (fun
+                              (b :
+                                @Quiver.Hom.{v, u} C
+                                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                                  Γ B) =>
+                            @Quiver.Hom.{v, u} C
+                              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                              (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                                (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                                (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                              X)
+                          u))
+                    (@Sigma.mk.{v, v}
+                      (@Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        Γ B)
+                      (fun
+                          (b :
+                            @Quiver.Hom.{v, u} C
+                              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                              Γ B) =>
+                        @Quiver.Hom.{v, u} C
+                          (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                            (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                          (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                            (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                          X)
+                      b e))))
+              (@Quiver.Hom.{v, u} C
+                (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                  (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B
+                  (@Sigma.fst.{v, v}
+                    (@Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      Γ B)
+                    (fun
+                        (b :
+                          @Quiver.Hom.{v, u} C
+                            (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                              (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                            Γ B) =>
+                      @Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                          (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                          (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                        X)
+                    (@Sigma.mk.{v, v}
+                      (@Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        Γ B)
+                      (fun
+                          (b :
+                            @Quiver.Hom.{v, u} C
+                              (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                                (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                              Γ B) =>
+                        @Quiver.Hom.{v, u} C
+                          (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                            (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                          (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                            (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                            (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                          X)
+                      b e))
+                  (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                  (@CategoryTheory.UvPoly.equiv._proof_10.{v, u} C inst inst_1 E B P Γ X b e))
+                X)
+              (@Sigma.snd.{v, v}
+                (@Quiver.Hom.{v, u} C
+                  (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                    (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                  Γ B)
+                (fun
+                    (b :
+                      @Quiver.Hom.{v, u} C
+                        (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                          (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                        Γ B) =>
+                  @Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                      (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                      (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                    X)
+                (@Sigma.mk.{v, v}
+                  (@Quiver.Hom.{v, u} C
+                    (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                      (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                    Γ B)
+                  (fun
+                      (b :
+                        @Quiver.Hom.{v, u} C
+                          (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                            (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                          Γ B) =>
+                    @Quiver.Hom.{v, u} C
+                      (@CategoryTheory.CategoryStruct.toQuiver.{v, u} C
+                        (@CategoryTheory.Category.toCategoryStruct.{v, u} C inst))
+                      (@CategoryTheory.Limits.pullback.{v, u} C inst Γ E B b
+                        (@CategoryTheory.UvPoly.p.{u, v} C inst inst_1 E B P)
+                        (@CategoryTheory.UvPoly.equiv._proof_1.{v, u} C inst inst_1 E B P Γ b))
+                      X)
+                  b e)))
+          Bool.false
+          (Lean.Name.num
+            (Lean.Name.str
+              (Lean.Name.str
+                (Lean.Name.num
+                  (Lean.Name.str
+                    (Lean.Name.str
+                      (Lean.Name.str
+                        (Lean.Name.str
+                          (Lean.Name.str
+                            (Lean.Name.num
+                              (Lean.Name.num
+                                (Lean.Name.num
+                                  (Lean.Name.num
+                                    (Lean.Name.num
+                                      (Lean.Name.num
+                                        (Lean.Name.str
+                                          (Lean.Name.str (Lean.Name.str Lean.Name.anonymous "Poly") "UvPoly") "UPFan")
+                                        (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))))
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 32) (instOfNatNat (nat_lit 32))))
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+                              (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+                            "_sorry")
+                          "_@")
+                        "Poly")
+                      "UvPoly")
+                    "UPFan")
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2046334364) (instOfNatNat (nat_lit 2046334364))))
+                "_hygCtx")
+              "_hyg")
+            (@OfNat.ofNat.{0} Nat (nat_lit 153) (instOfNatNat (nat_lit 153)))))

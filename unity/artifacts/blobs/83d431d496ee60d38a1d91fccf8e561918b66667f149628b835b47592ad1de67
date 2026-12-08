@@ -1,0 +1,20 @@
+{
+  "actual_type_sha256": "",
+  "base_main_commit": "e89e93061e75a73d94ad33c6849518c7454c82c5",
+  "build_artifact_id": "artifact-5232553811fa",
+  "build_returncode": 0,
+  "candidate_commit": "1b36b7a2c84f443754f768aff76091b4949d72f3",
+  "candidate_id": "candidate-bb3fda88f1d1",
+  "decl": "equiv",
+  "expected_type_sha256": "",
+  "forbidden_constructs": [],
+  "issues": [],
+  "mode": "source_fallback",
+  "signature_unchanged": true,
+  "stage": "declaration_review",
+  "status": "passed",
+  "target_exists": true,
+  "target_kind": "def",
+  "target_sorried": false,
+  "unsafe_dependencies": []
+}
