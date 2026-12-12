@@ -247,7 +247,6 @@ def comp.baseEquiv : (Poly.functor Q ⋙ Poly.functor P).obj PUnit ≃ P Q.B whe
   left_inv := fun ⟨_, _⟩ => rfl
   right_inv := fun ⟨_, _⟩ => rfl
 
--- def comp.baseEquiv : (comp P Q) Unit ≃ P Q.B := by
 -- TODO: classify linear polynomial functors as the ones which preserve colimits.
 
 end PolyFunctor
