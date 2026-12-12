@@ -3,15 +3,20 @@ Copyright (c) 2025 Wojciech Nawrocki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wojciech Nawrocki
 -/
-import Mathlib.CategoryTheory.Comma.Over.Basic
-import Mathlib.CategoryTheory.Functor.Currying
-import Mathlib.Tactic.DepRewrite
+module
 
-import Poly.ForMathlib.CategoryTheory.Elements
-import Poly.ForMathlib.CategoryTheory.Comma.Over.Basic
-import Poly.Bifunctor.Basic
+public import Mathlib.CategoryTheory.Comma.Over.Basic
+public import Mathlib.CategoryTheory.Functor.Currying
+public import Mathlib.Tactic.DepRewrite
+
+public import Poly.ForMathlib.CategoryTheory.Elements
+public import Poly.ForMathlib.CategoryTheory.Comma.Over.Basic
+public import Poly.Bifunctor.Basic
 
 /-! ## Dependent sums of functors -/
+
+
+@[expose] public section
 
 namespace CategoryTheory.Functor
 

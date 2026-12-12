@@ -3,8 +3,10 @@ Copyright (c) 2025 Sina Hazratpour. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sina Hazratpour, Emily Riehl
 -/
-import Poly.ForMathlib.CategoryTheory.Comma.Over.Sections
-import Mathlib.CategoryTheory.MorphismProperty.Composition
+module
+
+public import Poly.ForMathlib.CategoryTheory.Comma.Over.Sections
+public import Mathlib.CategoryTheory.MorphismProperty.Composition
 
 /-!
 # Locally cartesian closed categories
@@ -55,6 +57,9 @@ terminal object is cartesian closed.
 closed category are locally cartesian closed.
 
 -/
+
+
+@[expose] public section
 
 noncomputable section
 

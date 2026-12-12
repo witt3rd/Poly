@@ -3,13 +3,18 @@ Copyright (c) 2025 Sina Hazratpour. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sina Hazratpour
 -/
-import Mathlib.CategoryTheory.Comma.Over.Pullback
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
-import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
-import Mathlib.CategoryTheory.Monad.Products
-import Poly.ForMathlib.CategoryTheory.Comma.Over.Basic
-import Poly.ForMathlib.CategoryTheory.NatTrans
-import Poly.ForMathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+module
+
+public import Mathlib.CategoryTheory.Comma.Over.Pullback
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
+public import Mathlib.CategoryTheory.Monad.Products
+public import Poly.ForMathlib.CategoryTheory.Comma.Over.Basic
+public import Poly.ForMathlib.CategoryTheory.NatTrans
+public import Poly.ForMathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+
+
+@[expose] public section
 
 noncomputable section
 

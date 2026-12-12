@@ -3,8 +3,13 @@ Copyright (c) 2025 Wojciech Nawrocki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wojciech Nawrocki
 -/
-import Poly.UvPoly.Basic
-import Poly.Bifunctor.Sigma
+module
+
+public import Poly.UvPoly.Basic
+public import Poly.Bifunctor.Sigma
+
+
+@[expose] public section
 
 noncomputable section
 

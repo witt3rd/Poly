@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sina Hazratpour, Wojciech Nawrocki
 -/
 
-import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley -- LCCC.BeckChevalley
-import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
-import Mathlib.CategoryTheory.Functor.TwoSquare
-import Poly.ForMathlib.CategoryTheory.PartialProduct
-import Poly.ForMathlib.CategoryTheory.NatTrans
+module
+
+public import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley -- LCCC.BeckChevalley
+public import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
+public import Mathlib.CategoryTheory.Functor.TwoSquare
+public import Poly.ForMathlib.CategoryTheory.PartialProduct
+public import Poly.ForMathlib.CategoryTheory.NatTrans
 
 
 /-!
@@ -32,6 +34,9 @@ in below.
 `ExponentiableMorphism` for various constructions on morphisms. They need to be defined in
 `Poly.Exponentiable`.
 -/
+
+
+@[expose] public section
 
 noncomputable section
 
@@ -153,7 +158,8 @@ def verticalNatTrans {F : C} (P : UvPoly E B) (Q : UvPoly F B) (ρ : E ⟶ F) (h
     (Over.starPullbackIsoStar ρ).hom
   let cellMid := (pushforwardPullbackTwoSquare ρ P.p Q.p (𝟙 _) sq)
   let cellLeftMidPasted := TwoSquare.whiskerRight (cellLeft ≫ₕ cellMid) (Over.pullbackId).inv
-  exact (cellLeftMidPasted ≫ₕ (vId (Over.forget B))).natTrans
+  let cell := cellLeftMidPasted ≫ₕ (vId (Over.forget B))
+  exact (Functor.rightUnitor _).inv ≫ cell ≫ (Functor.leftUnitor _).hom
 
 /-- A cartesian map of polynomials
 ```
@@ -196,46 +202,98 @@ theorem isCartesian_cartesianNatTrans {D F : C} (P : UvPoly E B) (Q : UvPoly F D
   (isCartesian_of_isIso _).vComp <|
   isCartesian_pullbackForgetTwoSquare _
 
-/-- A morphism from a polynomial `P` to a polynomial `Q` is a pair of morphisms `e : E ⟶ E'`
-and `b : B ⟶ B'` such that the diagram
+/-- A morphism from a polynomial `P` to a polynomial `Q` consists of a base morphism `δ : B ⟶ D`
+and a backward morphism `ρ : pullback δ Q.p ⟶ E` over `B` (implementing `sinhp/Poly#39` without
+bundling an arbitrary pullback object, so that `UvPoly.Total C` forms a strict 1-category):
 ```
       E -- P.p ->  B
       ^            |
    ρ  |            |
-      |     ψ      |
-      Pb --------> B
+      |   fst      |
+ pullback δ Q.p -> B
       |            |
-   φ  |            | δ
+  snd |            | δ
       v            v
       F -- Q.p ->  D
 ```
-is a pullback square. -/
+-/
 structure Hom {F D : C} (P : UvPoly E B) (Q : UvPoly F D) where
-  Pb : C
   δ : B ⟶ D
-  φ : Pb ⟶ F
-  ψ : Pb ⟶ B
-  ρ : Pb ⟶ E
-  is_pb : IsPullback ψ φ δ Q.p
-  w : ρ ≫ P.p = ψ
+  ρ : pullback δ Q.p ⟶ E
+  w : ρ ≫ P.p = pullback.fst δ Q.p
 
 namespace Hom
 
 open IsPullback
 
-/-- The identity morphism in the category of polynomials. -/
-def id (P : UvPoly E B) : Hom P P := ⟨E, 𝟙 B, 𝟙 _ , P.p , 𝟙 _, IsPullback.of_id_snd, by simp⟩
+omit [HasTerminal C] in
+@[ext (iff := false)]
+theorem ext {F D : C} {P : UvPoly E B} {Q : UvPoly F D} {f g : Hom P Q}
+    (hδ : f.δ = g.δ)
+    (hρ : eqToHom (congrArg (fun d => pullback d Q.p) hδ) ≫ g.ρ = f.ρ) : f = g := by
+  cases f; cases g
+  dsimp at hδ hρ
+  cases hδ
+  simp only [eqToHom_refl, Category.id_comp] at hρ
+  cases hρ
+  rfl
 
--- def vertCartExchange
+/-- The identity morphism in the category of polynomials. -/
+def id (P : UvPoly E B) : Hom P P where
+  δ := 𝟙 B
+  ρ := pullback.snd (𝟙 B) P.p
+  w := by rw [← pullback.condition, Category.comp_id]
+
+omit [HasTerminal C] in
+def pbPaste {X Y Z W : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : W ⟶ Z) :
+    pullback (f ≫ g) h ⟶ pullback g h :=
+  pullback.lift (pullback.fst (f ≫ g) h ≫ f) (pullback.snd (f ≫ g) h)
+    ((Category.assoc _ _ _).trans pullback.condition)
+
+omit [HasTerminal C] in
+@[reassoc (attr := simp)]
+theorem pbPaste_fst {X Y Z W : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : W ⟶ Z) :
+    pbPaste f g h ≫ pullback.fst g h = pullback.fst (f ≫ g) h ≫ f :=
+  pullback.lift_fst _ _ _
+
+omit [HasTerminal C] in
+@[reassoc (attr := simp)]
+theorem pbPaste_snd {X Y Z W : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : W ⟶ Z) :
+    pbPaste f g h ≫ pullback.snd g h = pullback.snd (f ≫ g) h :=
+  pullback.lift_snd _ _ _
+
+omit [HasTerminal C] in
+def pbBack {F D N M : C} (Q : UvPoly F D) (R : UvPoly N M) {B : C}
+    (δ₁ : B ⟶ D) (δ₂ : D ⟶ M) (ρ₂ : pullback δ₂ R.p ⟶ F) (w₂ : ρ₂ ≫ Q.p = pullback.fst δ₂ R.p) :
+    pullback (δ₁ ≫ δ₂) R.p ⟶ pullback δ₁ Q.p :=
+  pullback.lift (pullback.fst (δ₁ ≫ δ₂) R.p) (pbPaste δ₁ δ₂ R.p ≫ ρ₂)
+    (by rw [Category.assoc, w₂, pbPaste_fst])
+
+omit [HasTerminal C] in
+@[reassoc (attr := simp)]
+theorem pbBack_fst {F D N M : C} (Q : UvPoly F D) (R : UvPoly N M) {B : C}
+    (δ₁ : B ⟶ D) (δ₂ : D ⟶ M) (ρ₂ : pullback δ₂ R.p ⟶ F) (w₂ : ρ₂ ≫ Q.p = pullback.fst δ₂ R.p) :
+    pbBack Q R δ₁ δ₂ ρ₂ w₂ ≫ pullback.fst δ₁ Q.p = pullback.fst (δ₁ ≫ δ₂) R.p :=
+  pullback.lift_fst _ _ _
+
+omit [HasTerminal C] in
+@[reassoc (attr := simp)]
+theorem pbBack_snd {F D N M : C} (Q : UvPoly F D) (R : UvPoly N M) {B : C}
+    (δ₁ : B ⟶ D) (δ₂ : D ⟶ M) (ρ₂ : pullback δ₂ R.p ⟶ F) (w₂ : ρ₂ ≫ Q.p = pullback.fst δ₂ R.p) :
+    pbBack Q R δ₁ δ₂ ρ₂ w₂ ≫ pullback.snd δ₁ Q.p = pbPaste δ₁ δ₂ R.p ≫ ρ₂ :=
+  pullback.lift_snd _ _ _
 
 /-- The composition of morphisms in the category of polynomials. -/
 def comp {E B F D N M : C} {P : UvPoly E B} {Q : UvPoly F D} {R : UvPoly N M}
-    (f : Hom P Q) (g : Hom Q R) : Hom P R := sorry
+    (f : Hom P Q) (g : Hom Q R) : Hom P R where
+  δ := f.δ ≫ g.δ
+  ρ := pbBack Q R f.δ g.δ g.ρ g.w ≫ f.ρ
+  w := by rw [Category.assoc, f.w, pbBack_fst]
 
 end Hom
 
 variable (C) in
-/-- Bundling up the the polynomials over different bases to form the underlying type of the
+/-- Bundling up the polynomials over different bases to form the underlying type of the
 category of polynomials. -/
 structure Total where
   {E B : C}
@@ -247,22 +305,79 @@ end UvPoly
 
 open UvPoly
 
+@[reassoc]
+private theorem eqToHom_pullback_fst {C : Type u} [Category.{v} C] [HasPullbacks C]
+    {X Y Z : C} {f f' : X ⟶ Z} {g : Y ⟶ Z} (h : f = f') :
+    eqToHom (congrArg (fun d => pullback d g) h) ≫ pullback.fst f' g = pullback.fst f g := by
+  subst h; simp
+
+@[reassoc]
+private theorem eqToHom_pullback_snd {C : Type u} [Category.{v} C] [HasPullbacks C]
+    {X Y Z : C} {f f' : X ⟶ Z} {g : Y ⟶ Z} (h : f = f') :
+    eqToHom (congrArg (fun d => pullback d g) h) ≫ pullback.snd f' g = pullback.snd f g := by
+  subst h; simp
+
 /-- The category of polynomial functors in a single variable. -/
 instance : Category (UvPoly.Total C) where
   Hom P Q := UvPoly.Hom P.poly Q.poly
   id P := UvPoly.Hom.id P.poly
   comp := UvPoly.Hom.comp
-  id_comp := by
-    simp [UvPoly.Hom.comp]
-    sorry
-  comp_id := by
-    simp [UvPoly.Hom.comp]
-    sorry
-  assoc := by
-    simp [UvPoly.Hom.comp]
+  id_comp {P Q} f := by
+    apply UvPoly.Hom.ext (Category.id_comp f.δ)
+    have hpb : eqToHom (congrArg (fun d => pullback d Q.poly.p) (Category.id_comp f.δ)) =
+        UvPoly.Hom.pbPaste (𝟙 P.B) f.δ Q.poly.p := by
+      apply pullback.hom_ext
+      · rw [eqToHom_pullback_fst (Category.id_comp f.δ), UvPoly.Hom.pbPaste_fst, Category.comp_id]
+      · rw [eqToHom_pullback_snd (Category.id_comp f.δ), UvPoly.Hom.pbPaste_snd]
+    exact (congrArg (· ≫ f.ρ) hpb).trans
+      (UvPoly.Hom.pbBack_snd P.poly Q.poly (𝟙 P.B) f.δ f.ρ f.w).symm
+  comp_id {P Q} f := by
+    apply UvPoly.Hom.ext (Category.comp_id f.δ)
+    have hpb : eqToHom (congrArg (fun d => pullback d Q.poly.p) (Category.comp_id f.δ)) =
+        UvPoly.Hom.pbBack Q.poly Q.poly f.δ (𝟙 Q.B) (pullback.snd (𝟙 Q.B) Q.poly.p)
+          (by rw [← pullback.condition, Category.comp_id]) := by
+      apply pullback.hom_ext
+      · rw [eqToHom_pullback_fst (Category.comp_id f.δ), UvPoly.Hom.pbBack_fst]
+      · rw [eqToHom_pullback_snd (Category.comp_id f.δ), UvPoly.Hom.pbBack_snd,
+          UvPoly.Hom.pbPaste_snd]
+    exact congrArg (· ≫ f.ρ) hpb
+  assoc {P Q R S} f g h := by
+    apply UvPoly.Hom.ext (Category.assoc f.δ g.δ h.δ)
+    have hpb3 :
+        eqToHom (congrArg (fun d => pullback d S.poly.p) (Category.assoc f.δ g.δ h.δ)) ≫
+          UvPoly.Hom.pbPaste f.δ (g.δ ≫ h.δ) S.poly.p ≫
+          UvPoly.Hom.pbPaste g.δ h.δ S.poly.p =
+        UvPoly.Hom.pbPaste (f.δ ≫ g.δ) h.δ S.poly.p := by
+      apply pullback.hom_ext
+      · simp only [Category.assoc, UvPoly.Hom.pbPaste_fst, UvPoly.Hom.pbPaste_fst_assoc,
+          eqToHom_pullback_fst_assoc]
+      · simp only [Category.assoc, UvPoly.Hom.pbPaste_snd, eqToHom_pullback_snd]
+    have hpb2 :
+        eqToHom (congrArg (fun d => pullback d S.poly.p) (Category.assoc f.δ g.δ h.δ)) ≫
+          UvPoly.Hom.pbPaste f.δ (g.δ ≫ h.δ) S.poly.p ≫
+          UvPoly.Hom.pbBack R.poly S.poly g.δ h.δ h.ρ h.w =
+        UvPoly.Hom.pbBack R.poly S.poly (f.δ ≫ g.δ) h.δ h.ρ h.w ≫
+          UvPoly.Hom.pbPaste f.δ g.δ R.poly.p := by
+      apply pullback.hom_ext
+      · simp only [Category.assoc, UvPoly.Hom.pbBack_fst, UvPoly.Hom.pbBack_fst_assoc,
+          UvPoly.Hom.pbPaste_fst, eqToHom_pullback_fst_assoc]
+      · simp only [Category.assoc, UvPoly.Hom.pbBack_snd, UvPoly.Hom.pbPaste_snd]
+        simpa only [Category.assoc] using congrArg (· ≫ h.ρ) hpb3
+    have hpb :
+        eqToHom (congrArg (fun d => pullback d S.poly.p) (Category.assoc f.δ g.δ h.δ)) ≫
+          UvPoly.Hom.pbBack Q.poly S.poly f.δ (g.δ ≫ h.δ)
+            (UvPoly.Hom.pbBack R.poly S.poly g.δ h.δ h.ρ h.w ≫ g.ρ)
+            (by rw [Category.assoc, g.w, UvPoly.Hom.pbBack_fst]) =
+        UvPoly.Hom.pbBack R.poly S.poly (f.δ ≫ g.δ) h.δ h.ρ h.w ≫
+          UvPoly.Hom.pbBack Q.poly R.poly f.δ g.δ g.ρ g.w := by
+      apply pullback.hom_ext
+      · simp only [Category.assoc, UvPoly.Hom.pbBack_fst, eqToHom_pullback_fst]
+      · simp only [Category.assoc, UvPoly.Hom.pbBack_snd]
+        simpa only [Category.assoc] using congrArg (· ≫ g.ρ) hpb2
+    simpa only [Category.assoc, UvPoly.Hom.comp] using congrArg (· ≫ f.ρ) hpb
 
 def Total.ofHom {E' B' : C} (P : UvPoly E B) (Q : UvPoly E' B') (α : P.Hom Q) :
-    Total.of P ⟶ Total.of Q := sorry
+    Total.of P ⟶ Total.of Q := α
 
 namespace UvPoly
 

@@ -4,12 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Steve Awodey, Sina Hazratpour
 -/
 
-import Mathlib.CategoryTheory.Monoidal.Closed.Types
-import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
-import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
-import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
-import Mathlib.CategoryTheory.Monoidal.Closed.FunctorCategory.Basic
+module
 
+public import Mathlib.CategoryTheory.Monoidal.Closed.Types
+public import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
+public import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
+public import Mathlib.CategoryTheory.Monoidal.Closed.FunctorCategory.Basic
+
+
+
+@[expose] public section
 
 noncomputable section
 

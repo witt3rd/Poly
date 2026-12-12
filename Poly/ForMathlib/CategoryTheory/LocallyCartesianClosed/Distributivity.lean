@@ -3,10 +3,12 @@ Copyright (c) 2025 Sina Hazratpour. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sina Hazratpour, Mario Carneiro
 -/
-import Mathlib.CategoryTheory.Adjunction.Lifting.Right
-import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
-import Poly.ForMathlib.CategoryTheory.NatTrans
-import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley
+module
+
+public import Mathlib.CategoryTheory.Adjunction.Lifting.Right
+public import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
+public import Poly.ForMathlib.CategoryTheory.NatTrans
+public import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley
 
 /-!
 # Pentagon distributivity
@@ -25,6 +27,9 @@ and `e` is the component of the counit of the adjunction `pullback f ⊣ pushfor
 We construct a natural isomorphism
 `Over.map u ⋙ pushforward f ≅ pullback e ⋙ pushforward g ⋙  Over.map v`
 -/
+
+
+@[expose] public section
 
 noncomputable section
 namespace CategoryTheory

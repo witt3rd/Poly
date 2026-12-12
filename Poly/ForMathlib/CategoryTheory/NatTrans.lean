@@ -4,9 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sina Hazratpour
 -/
 
-import Mathlib.CategoryTheory.NatTrans
-import Mathlib.CategoryTheory.Functor.TwoSquare
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+module
+
+public import Mathlib.CategoryTheory.NatTrans
+public import Mathlib.CategoryTheory.Functor.TwoSquare
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+
+
+@[expose] public section
 
 open CategoryTheory Limits IsPullback
 
@@ -78,7 +83,7 @@ theorem hcomp {K : Type*} [Category K] {F G : J ⥤ C} {M N : C ⥤ K} {α : F �
   simp only [Functor.comp_obj, Functor.comp_map, comp_app,
     whiskerRight_app, whiskerLeft_app,
     naturality] at hc
-  exact hc
+  simpa [NatTrans.hcomp_app] using hc
 
 open TwoSquare
 

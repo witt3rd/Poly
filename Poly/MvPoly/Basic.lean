@@ -8,12 +8,14 @@ Authors: Sina Hazratpour
 -- import Poly.LCCC.Basic
 -- import Poly.ForMathlib.CategoryTheory.Comma.Over.Basic
 -- import Poly.ForMathlib.CategoryTheory.Comma.Over.Pullback
-import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
-import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley
-import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
-import Mathlib.CategoryTheory.Extensive
-import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Extensive
-import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+module
+
+public import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
+public import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.BeckChevalley
+public import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Distributivity
+public import Mathlib.CategoryTheory.Extensive
+public import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Extensive
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 --import Poly.UvPoly
 
 /-!
@@ -23,6 +25,9 @@ import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 `ExponentiableMorphism` for various constructions on morphisms. They need to be defined in
 `Poly.Exponentiable`.
 -/
+
+
+@[expose] public section
 
 noncomputable section
 

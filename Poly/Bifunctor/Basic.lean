@@ -3,12 +3,17 @@ Copyright (c) 2025 Wojciech Nawrocki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wojciech Nawrocki
 -/
-import Mathlib.CategoryTheory.Adjunction.Basic
+module
 
-import Poly.ForMathlib.CategoryTheory.NatIso
-import Poly.ForMathlib.CategoryTheory.Types
+public import Mathlib.CategoryTheory.Adjunction.Basic
+
+public import Poly.ForMathlib.CategoryTheory.NatIso
+public import Poly.ForMathlib.CategoryTheory.Types
 
 /-! ## Composition of bifunctors -/
+
+
+@[expose] public section
 
 namespace CategoryTheory.Functor
 

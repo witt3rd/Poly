@@ -3,11 +3,13 @@ Copyright (c) 2025 Sina Hazratpour. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sina Hazratpour
 -/
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-import Mathlib.CategoryTheory.Comma.Over.Pullback
-import Poly.ForMathlib.CategoryTheory.Comma.Over.Pullback
-import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
-import Mathlib.CategoryTheory.EqToHom
+module
+
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+public import Mathlib.CategoryTheory.Comma.Over.Pullback
+public import Poly.ForMathlib.CategoryTheory.Comma.Over.Pullback
+public import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
+public import Mathlib.CategoryTheory.EqToHom
 
 /-! ## Partial Products
 A partial product is a simultaneous generalization of a product and an exponential object.
@@ -16,6 +18,9 @@ A partial product of an object `X` over a morphism `s : E ⟶ B` is is an object
 with morphisms `fst : P —> A` and `snd : pullback fst s —> X`  which is universal among
 such data.
 -/
+
+
+@[expose] public section
 
 noncomputable section
 

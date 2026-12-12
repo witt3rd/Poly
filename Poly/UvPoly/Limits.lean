@@ -4,9 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sina Hazratpour
 -/
 
-import Poly.UvPoly.Basic
+module
+
+public import Poly.UvPoly.Basic
 
 /-!  We show that the polynomial functor preserve connected limits. -/
+
+
+@[expose] public section
 
 universe v₁ u₁
 

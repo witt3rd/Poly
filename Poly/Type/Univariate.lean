@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sina Hazratpour
 -/
 
-import Mathlib.CategoryTheory.Types.Basic
+module
+
+public import Mathlib.CategoryTheory.Types.Basic
+
+
+@[expose] public section
 
 open CategoryTheory Category Functor
 
@@ -236,8 +241,11 @@ def comp.functor : Poly.functor (Q.comp P) ≅ Poly.functor Q ⋙ Poly.functor P
     naturality := by aesop_cat
   }
 
-example : (Poly.functor Q ⋙ Poly.functor P).obj PUnit = P Q.B := by
-  sorry
+def comp.baseEquiv : (Poly.functor Q ⋙ Poly.functor P).obj PUnit ≃ P Q.B where
+  toFun := fun ⟨b, f⟩ => ⟨b, fun x => (f x).1⟩
+  invFun := fun ⟨b, f⟩ => ⟨b, fun x => ⟨f x, fun _ => PUnit.unit⟩⟩
+  left_inv := fun ⟨_, _⟩ => rfl
+  right_inv := fun ⟨_, _⟩ => rfl
 
 -- def comp.baseEquiv : (comp P Q) Unit ≃ P Q.B := by
 -- TODO: classify linear polynomial functors as the ones which preserve colimits.

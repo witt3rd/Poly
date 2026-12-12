@@ -3,8 +3,10 @@ Copyright (c) 2025 Sina Hazratpour. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sina Hazratpour, Emily Riehl
 -/
-import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+module
+
+public import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 /-!
 # Beck-Chevalley natural transformations and natural isomorphisms
@@ -45,6 +47,9 @@ natural transformations and isomorphisms are based on the following paper:
 in Mathematical Structures in Computer Science, 2024][Hazratpour_Riehl_2024]
 
 -/
+
+
+@[expose] public section
 
 noncomputable section
 namespace CategoryTheory

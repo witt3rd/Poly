@@ -1,7 +1,9 @@
-import Mathlib.CategoryTheory.Extensive
-import Mathlib.CategoryTheory.Comma.Over.Pullback
-import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
-import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
+module
+
+public import Mathlib.CategoryTheory.Extensive
+public import Mathlib.CategoryTheory.Comma.Over.Pullback
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
+public import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
 
 /-!
 # Exponentiable maps and finite coproducts
@@ -17,6 +19,9 @@ maps is exponentiable.
 * `pullback_inl_inr_bijective`: pulling back along coprojections is jointly fully faithful.
 * `coprod_desc_exponentiable`: a coproduct of exponentiable maps is exponentiable.
 -/
+
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 

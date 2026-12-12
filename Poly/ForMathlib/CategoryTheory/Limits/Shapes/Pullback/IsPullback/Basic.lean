@@ -3,8 +3,13 @@ Copyright (c) 2025 Wojciech Nawrocki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wojciech Nawrocki
 -/
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-import Poly.ForMathlib.CategoryTheory.CommSq
+module
+
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+public import Poly.ForMathlib.CategoryTheory.CommSq
+
+
+@[expose] public section
 
 namespace CategoryTheory.Functor
 open Limits
