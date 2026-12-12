@@ -46,8 +46,6 @@ variable {A B M : C} (f : B ⟶ A) (u : M ⟶ B)
 
 abbrev v := Pi' f u
 
-abbrev P := Limits.pullback f (v f u)  -- not really needed
-
 def g := pullback.fst (v f u) f
 
 /-- This should not be an instance because it's not usually how we want to construct
@@ -93,12 +91,6 @@ theorem cellLeftTriangle : e f u ≫ u = w f u := by
   unfold e w v
   have := ((ev f).app (Over.mk u)).w
   aesop_cat
-
-def cellLeft : pullback (e f u) ⋙ map (w f u) ⟶ map u :=
-  pullbackMapTriangle _ _ _ (cellLeftTriangle f u)
-
-theorem cellRightCommSq : CommSq (g f u) (w f u) (v f u) f :=
-  IsPullback.toCommSq (IsPullback.of_hasPullback _ _)
 
 section Pentagon
 
