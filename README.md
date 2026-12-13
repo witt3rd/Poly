@@ -2,13 +2,22 @@
 [![Documentation](https://img.shields.io/badge/Documentation-blue)](https://sinhp.github.io/Poly/docs/)
 [![Blueprint](https://img.shields.io/badge/Blueprint-WIP-blue)](https://sinhp.github.io/Poly/blueprint/)
 
-[Built with Lean 4.34.1](lean-toolchain)
+[Built with Lean 4.36.0](lean-toolchain)
 
 # Lean 4 Formalization of Polynomial Functors
 
 This repository is a [Lean 4](https://github.com/leanprover/lean4) formalization of the theory of Polynomial Functors. Polynomial Functors categorify polynomial functions.
 
-We use this repository as a dependency in the [HoTTLean](https://github.com/sinhp/groupoid_model_in_lean4) project.
+We use this repository as a dependency in the [HoTTLean](https://github.com/witt3rd/HoTTLean) project (fork of [sinhp/HoTTLean](https://github.com/sinhp/HoTTLean)).
+
+## Fork Updates (`witt3rd/Poly`)
+
+Since upstream `sinhp/Poly` (`cc08a1f`), this fork includes:
+
+- **Lean `4.36.0` & Mathlib `v4.36.0`:** Upgraded toolchain, Mathlib, and `lake-manifest.json`, and migrated `Poly` to the Lean `4.36.0` `module` system (`@[expose] public section`), eliminating `TwoSquare.natTrans` deprecation warnings.
+- **Pullback-canonical `UvPoly.Hom` & `Category (UvPoly.Total C)` (`sinhp/Poly#39`):** Replaced the bundled-pullback morphism definition in `Poly/UvPoly/Basic.lean` with a canonical `HEq`-free `UvPoly.Hom` and proved `Category (UvPoly.Total C)` (`sorry`-free).
+- **Locally cartesian closed distributivity (`Poly/ForMathlib/CategoryTheory/LocallyCartesianClosed/Distributivity.lean`):** Proved `pentagonIso` via Yoneda equivalence (`sorry`-free, 0 warnings).
+- **Type-level univariate composition (`Poly/Type/Univariate.lean`):** Completed `comp.baseEquiv`.
 
 ## Content (under development)
 
@@ -21,9 +30,11 @@ As part of this formalization, we also formalize locally cartesian closed catego
   - [x] LCCC structure on types
   - [x] LCCC structure on presheaves of types
   - [x] Isomorphisms of partial-product fans (`PartialProduct.Fan.ext`)
+  - [x] Distributivity pentagon isomorphism (`Distributivity.pentagonIso`, `sorry`-free)
 
 - [ ] Univariate Polynomial Functors
   - [x] Definition of univariate polynomial functors
+  - [x] Pullback-canonical morphisms and `Category (UvPoly.Total C)` (`sorry`-free)
   - [x] The construction of associated polynomial functors
     - [x] Identity-polynomial evaluation `(id B) @ X ≅ B × X` (`UvPoly.idApplyIso`)
   - [x] Monomials
