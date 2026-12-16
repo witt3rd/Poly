@@ -11,6 +11,7 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 public import Poly.ForMathlib.CategoryTheory.LocallyCartesianClosed.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.FunctorCategory.Basic
+public import Mathlib.CategoryTheory.Comma.Presheaf.Basic
 
 
 

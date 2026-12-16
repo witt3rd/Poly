@@ -50,9 +50,9 @@ a functor `F'` s.t. `F'.Elements ≅ F.Elements × 𝒟`; very awkward.
 - known concrete instances are `𝒟 ∈ {Type, Cat, Grpd}` -/
 def Sigma {F : 𝒞 ⥤ Type w} (G : F.Elements ⥤ 𝒟 ⥤ Type v) : 𝒞 ⥤ 𝒟 ⥤ Type (max w v) := by
   refine curry.obj {
-    obj := fun (C, D) => (a : F.obj C) × (G.obj (F.elementsMk C a)).obj D
-    map := fun fg => TypeCat.ofHom fun ⟨a, b⟩ =>
-      ⟨F.map fg.1 a, (G.map ⟨fg.1, rfl⟩).app _ ((G.obj (F.elementsMk _ a)).map fg.2 b)⟩
+    obj := fun X => (a : F.obj X.1) × (G.obj (F.elementsMk X.1 a)).obj X.2
+    map := fun fg => TypeCat.ofHom fun x =>
+      ⟨F.map fg.1 x.1, (G.map ⟨fg.1, rfl⟩).app _ ((G.obj (F.elementsMk _ x.1)).map fg.2 x.2)⟩
     map_id := ?_
     map_comp := ?_
   } <;> {
@@ -122,8 +122,8 @@ theorem comp₂_Sigma {𝒟' : Type*} [Category 𝒟']
     . intros
       apply heq_of_eq
       apply ConcreteCategory.hom_ext
-      intro x
-      apply Sigma.ext <;> simp [comp₂, Sigma]
+      rintro ⟨a, b⟩
+      rfl
   . intros
     apply heq_of_eq
     ext D : 2

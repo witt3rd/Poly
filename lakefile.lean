@@ -9,7 +9,7 @@ package Poly where
   -- add any additional package configuration options here
 
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "v4.36.0"
+  "https://github.com/leanprover-community/mathlib4.git" @ "v4.37.0"
 
 @[default_target]
 lean_lib Poly where
@@ -19,4 +19,4 @@ require checkdecls from "vendor/checkdecls"
 
 meta if get_config? env = some "dev" then
 require «doc-gen4» from git
-  "https://github.com/leanprover/doc-gen4" @ "v4.36.0"
+  "https://github.com/leanprover/doc-gen4" @ "v4.37.0"
